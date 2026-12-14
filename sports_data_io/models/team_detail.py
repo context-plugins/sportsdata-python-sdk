@@ -4,11 +4,11 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
-from .player7 import Player7, Player7Dict
+from .player_soccer_api import PlayerSoccerApi, PlayerSoccerApiDict
 
 
 class TeamDetail(SdkBaseModel):
-    players: Optional[list[Player7]] = Field(default=UNSET, alias="Players")
+    players: Optional[list[PlayerSoccerApi]] = Field(default=UNSET, alias="Players")
     """The players who are current on this team's active roster/squad"""
 
     team_id: Optional[int] = Field(default=UNSET, alias="TeamId")
@@ -100,7 +100,7 @@ class TeamDetail(SdkBaseModel):
 
 
 class TeamDetailDict(TypedDict):
-    players: NotRequired[list[Player7Dict]]
+    players: NotRequired[list[PlayerSoccerApiDict]]
     team_id: NotRequired[int]
     area_id: NotRequired[int | None]
     venue_id: NotRequired[int | None]

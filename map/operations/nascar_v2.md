@@ -4,7 +4,7 @@
 
 Accessor: `client.nascar_v2` · Source: `sports_data_io/apis/nascar_v2.py` · 13 operations
 
-Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
+Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
 ### client.nascar_v2.nascar_v2_driver_driver_profiles_by_driver
 
@@ -219,15 +219,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Auth**: `api_key_header` OR `api_key_query`
 - **Signature**: `def nascar_v2_series_series(*, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `format_` — path `format`
-- **Returns (parsed)**: `list[Series1]`
-- **Returns (raw)**: `ApiResult[list[Series1], NascarV2SeriesSeriesErrorBody]`
+- **Returns (parsed)**: `list[SeriesNascarApi]`
+- **Returns (raw)**: `ApiResult[list[SeriesNascarApi], NascarV2SeriesSeriesErrorBody]`
 - **Error**: `NascarV2SeriesSeriesErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `Series1` | `sports_data_io/models/series1.py` |
+| `SeriesNascarApi` | `sports_data_io/models/series_nascar_api.py` |
 | `NascarV2SeriesSeriesErrorBody` | `sports_data_io/errors/nascar_v2_series_series_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 

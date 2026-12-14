@@ -4,7 +4,7 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
-from .stadium4 import Stadium4, Stadium4Dict
+from .stadium_team import StadiumTeam, StadiumTeamDict
 
 
 class Team(SdkBaseModel):
@@ -136,7 +136,7 @@ class Team(SdkBaseModel):
     yahoo_player_id: OptionalNullable[int] = Field(default=UNSET, alias="YahooPlayerID")
     """Team's D/ST player ID on Yahoo daily fantasy contests"""
 
-    stadium_details: Optional[Stadium4] = Field(default=UNSET, alias="StadiumDetails")
+    stadium_details: Optional[StadiumTeam] = Field(default=UNSET, alias="StadiumDetails")
     """The details of this team's home stadium"""
 
     average_draft_position2_qb: OptionalNullable[float] = Field(default=UNSET, alias="AverageDraftPosition2QB")
@@ -187,6 +187,6 @@ class TeamDict(TypedDict):
     fantasy_draft_player_id: NotRequired[int | None]
     yahoo_name: NotRequired[str | None]
     yahoo_player_id: NotRequired[int | None]
-    stadium_details: NotRequired[Stadium4Dict]
+    stadium_details: NotRequired[StadiumTeamDict]
     average_draft_position2_qb: NotRequired[float | None]
     average_draft_position_dynasty: NotRequired[float | None]

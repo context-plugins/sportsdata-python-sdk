@@ -6,6 +6,7 @@ from ..core import (
     ApiResult,
     AsyncAnySchemes,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -19,7 +20,7 @@ from ..errors.golf_v3_headshots_headshots_error import (
     golf_v3_headshots_headshots_error_mapper,
 )
 from ..models.enums.format import Format, FormatOrStr
-from ..models.headshot1 import Headshot1
+from ..models.headshot_golf_api import HeadshotGolfApi
 from ..server.server import Server
 
 
@@ -29,7 +30,7 @@ class GolfV3Headshots:
 
     def golf_v3_headshots_headshots(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Headshot1]:
+    ) -> list[HeadshotGolfApi]:
         """Headshots
 
         Args:
@@ -56,8 +57,8 @@ class AsyncGolfV3Headshots:
         self._with_raw_response = AsyncGolfV3HeadshotsWithRawResponse(client, server, auth)
 
     async def golf_v3_headshots_headshots(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Headshot1]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[HeadshotGolfApi]:
         """Headshots
 
         Args:
@@ -82,7 +83,7 @@ class AsyncGolfV3Headshots:
 class GolfV3HeadshotsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def golf_v3_headshots_headshots(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Headshot1], GolfV3HeadshotsHeadshotsErrorBody]:
+    ) -> ApiResult[list[HeadshotGolfApi], GolfV3HeadshotsHeadshotsErrorBody]:
         """Headshots
 
         Args:
@@ -97,7 +98,7 @@ class GolfV3HeadshotsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             url_template=self._server.default("/v3/golf/headshots/{format}/Headshots"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Headshot1]],
+            decoder=json_decoder[list[HeadshotGolfApi]],
             error_mapper=golf_v3_headshots_headshots_error_mapper,
             request_options=request_options,
         )
@@ -105,8 +106,8 @@ class GolfV3HeadshotsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
 
 class AsyncGolfV3HeadshotsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def golf_v3_headshots_headshots(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Headshot1], GolfV3HeadshotsHeadshotsErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[HeadshotGolfApi], GolfV3HeadshotsHeadshotsErrorBody]:
         """Headshots
 
         Args:
@@ -121,7 +122,7 @@ class AsyncGolfV3HeadshotsWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             url_template=self._server.default("/v3/golf/headshots/{format}/Headshots"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Headshot1]],
+            decoder=async_json_decoder[list[HeadshotGolfApi]],
             error_mapper=golf_v3_headshots_headshots_error_mapper,
             request_options=request_options,
         )

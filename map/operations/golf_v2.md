@@ -4,7 +4,7 @@
 
 Accessor: `client.golf_v2` · Source: `sports_data_io/apis/golf_v2.py` · 23 operations
 
-Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
+Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
 ### client.golf_v2.golf_v2_courses_courses
 
@@ -30,15 +30,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Auth**: `api_key_header` OR `api_key_query`
 - **Signature**: `def golf_v2_currentseason_season_current(*, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `format_` — path `format`
-- **Returns (parsed)**: `Season7`
-- **Returns (raw)**: `ApiResult[Season7, GolfV2CurrentseasonSeasonCurrentErrorBody]`
+- **Returns (parsed)**: `SeasonGolfApi`
+- **Returns (raw)**: `ApiResult[SeasonGolfApi, GolfV2CurrentseasonSeasonCurrentErrorBody]`
 - **Error**: `GolfV2CurrentseasonSeasonCurrentErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `Season7` | `sports_data_io/models/season7.py` |
+| `SeasonGolfApi` | `sports_data_io/models/season_golf_api.py` |
 | `GolfV2CurrentseasonSeasonCurrentErrorBody` | `sports_data_io/errors/golf_v2_currentseason_season_current_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -49,15 +49,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def golf_v2_dfsslateownershipprojectionsbyslateid_dfs_slate_ownership_projections_by_slate(slate_id: int, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `slate_id`
 - **Params**: `format_` — path `format` · `slate_id` — path `slateId`
-- **Returns (parsed)**: `DfsSlateWithOwnershipProjection`
-- **Returns (raw)**: `ApiResult[DfsSlateWithOwnershipProjection, GolfV2DfsslateownershipprojectionsbyslateidDfsSlateOwnershipProjectionsBySlateErrorBody]`
+- **Returns (parsed)**: `DfsSlateWithOwnershipProjectionGolfApi`
+- **Returns (raw)**: `ApiResult[DfsSlateWithOwnershipProjectionGolfApi, GolfV2DfsslateownershipprojectionsbyslateidDfsSlateOwnershipProjectionsBySlateErrorBody]`
 - **Error**: `GolfV2DfsslateownershipprojectionsbyslateidDfsSlateOwnershipProjectionsBySlateErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `DfsSlateWithOwnershipProjection` | `sports_data_io/models/dfs_slate_with_ownership_projection.py` |
+| `DfsSlateWithOwnershipProjectionGolfApi` | `sports_data_io/models/dfs_slate_with_ownership_projection_golf_api.py` |
 | `GolfV2DfsslateownershipprojectionsbyslateidDfsSlateOwnershipProjectionsBySlateErrorBody` | `sports_data_io/errors/golf_v2_dfsslateownershipprojectionsbyslateid_dfs_slate_ownership_projections_by_slate_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -68,15 +68,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def golf_v2_dfsslatesbytournament_dfs_slates_by_tournament(tournamentid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `tournamentid`
 - **Params**: `format_` — path `format` · `tournamentid` — path
-- **Returns (parsed)**: `list[DfsSlate2]`
-- **Returns (raw)**: `ApiResult[list[DfsSlate2], GolfV2DfsslatesbytournamentDfsSlatesByTournamentErrorBody]`
+- **Returns (parsed)**: `list[DfsSlateGolfApi]`
+- **Returns (raw)**: `ApiResult[list[DfsSlateGolfApi], GolfV2DfsslatesbytournamentDfsSlatesByTournamentErrorBody]`
 - **Error**: `GolfV2DfsslatesbytournamentDfsSlatesByTournamentErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `DfsSlate2` | `sports_data_io/models/dfs_slate2.py` |
+| `DfsSlateGolfApi` | `sports_data_io/models/dfs_slate_golf_api.py` |
 | `GolfV2DfsslatesbytournamentDfsSlatesByTournamentErrorBody` | `sports_data_io/errors/golf_v2_dfsslatesbytournament_dfs_slates_by_tournament_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -181,15 +181,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Auth**: `api_key_header` OR `api_key_query`
 - **Signature**: `def golf_v2_news_news(*, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `format_` — path `format`
-- **Returns (parsed)**: `list[News2]`
-- **Returns (raw)**: `ApiResult[list[News2], GolfV2NewsNewsErrorBody]`
+- **Returns (parsed)**: `list[NewsGolfApi]`
+- **Returns (raw)**: `ApiResult[list[NewsGolfApi], GolfV2NewsNewsErrorBody]`
 - **Error**: `GolfV2NewsNewsErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `News2` | `sports_data_io/models/news2.py` |
+| `NewsGolfApi` | `sports_data_io/models/news_golf_api.py` |
 | `GolfV2NewsNewsErrorBody` | `sports_data_io/errors/golf_v2_news_news_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -200,15 +200,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def golf_v2_newsbydate_news_by_date(date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `date`
 - **Params**: `format_` — path `format` · `date` — path
-- **Returns (parsed)**: `list[News2]`
-- **Returns (raw)**: `ApiResult[list[News2], GolfV2NewsbydateNewsByDateErrorBody]`
+- **Returns (parsed)**: `list[NewsGolfApi]`
+- **Returns (raw)**: `ApiResult[list[NewsGolfApi], GolfV2NewsbydateNewsByDateErrorBody]`
 - **Error**: `GolfV2NewsbydateNewsByDateErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `News2` | `sports_data_io/models/news2.py` |
+| `NewsGolfApi` | `sports_data_io/models/news_golf_api.py` |
 | `GolfV2NewsbydateNewsByDateErrorBody` | `sports_data_io/errors/golf_v2_newsbydate_news_by_date_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -219,15 +219,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def golf_v2_player_player(playerid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `playerid`
 - **Params**: `format_` — path `format` · `playerid` — path
-- **Returns (parsed)**: `Player8`
-- **Returns (raw)**: `ApiResult[Player8, GolfV2PlayerPlayerErrorBody]`
+- **Returns (parsed)**: `PlayerGolfApi`
+- **Returns (raw)**: `ApiResult[PlayerGolfApi, GolfV2PlayerPlayerErrorBody]`
 - **Error**: `GolfV2PlayerPlayerErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `Player8` | `sports_data_io/models/player8.py` |
+| `PlayerGolfApi` | `sports_data_io/models/player_golf_api.py` |
 | `GolfV2PlayerPlayerErrorBody` | `sports_data_io/errors/golf_v2_player_player_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -237,15 +237,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Auth**: `api_key_header` OR `api_key_query`
 - **Signature**: `def golf_v2_players_player_profiles_all(*, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `format_` — path `format`
-- **Returns (parsed)**: `list[Player8]`
-- **Returns (raw)**: `ApiResult[list[Player8], GolfV2PlayersPlayerProfilesAllErrorBody]`
+- **Returns (parsed)**: `list[PlayerGolfApi]`
+- **Returns (raw)**: `ApiResult[list[PlayerGolfApi], GolfV2PlayersPlayerProfilesAllErrorBody]`
 - **Error**: `GolfV2PlayersPlayerProfilesAllErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `Player8` | `sports_data_io/models/player8.py` |
+| `PlayerGolfApi` | `sports_data_io/models/player_golf_api.py` |
 | `GolfV2PlayersPlayerProfilesAllErrorBody` | `sports_data_io/errors/golf_v2_players_player_profiles_all_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -256,15 +256,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def golf_v2_playerseasonstats_player_season_stats(season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `season`
 - **Params**: `format_` — path `format` · `season` — path
-- **Returns (parsed)**: `list[PlayerSeason9]`
-- **Returns (raw)**: `ApiResult[list[PlayerSeason9], GolfV2PlayerseasonstatsPlayerSeasonStatsErrorBody]`
+- **Returns (parsed)**: `list[PlayerSeasonGolfApi]`
+- **Returns (raw)**: `ApiResult[list[PlayerSeasonGolfApi], GolfV2PlayerseasonstatsPlayerSeasonStatsErrorBody]`
 - **Error**: `GolfV2PlayerseasonstatsPlayerSeasonStatsErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `PlayerSeason9` | `sports_data_io/models/player_season9.py` |
+| `PlayerSeasonGolfApi` | `sports_data_io/models/player_season_golf_api.py` |
 | `GolfV2PlayerseasonstatsPlayerSeasonStatsErrorBody` | `sports_data_io/errors/golf_v2_playerseasonstats_player_season_stats_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -370,15 +370,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def golf_v2_rankings_rankings(season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `season`
 - **Params**: `format_` — path `format` · `season` — path
-- **Returns (parsed)**: `list[PlayerSeason9]`
-- **Returns (raw)**: `ApiResult[list[PlayerSeason9], GolfV2RankingsRankingsErrorBody]`
+- **Returns (parsed)**: `list[PlayerSeasonGolfApi]`
+- **Returns (raw)**: `ApiResult[list[PlayerSeasonGolfApi], GolfV2RankingsRankingsErrorBody]`
 - **Error**: `GolfV2RankingsRankingsErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `PlayerSeason9` | `sports_data_io/models/player_season9.py` |
+| `PlayerSeasonGolfApi` | `sports_data_io/models/player_season_golf_api.py` |
 | `GolfV2RankingsRankingsErrorBody` | `sports_data_io/errors/golf_v2_rankings_rankings_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -389,15 +389,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def golf_v2_tournaments_schedule_by_season(season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `season`
 - **Params**: `format_` — path `format` · `season` — path
-- **Returns (parsed)**: `list[Tournament1]`
-- **Returns (raw)**: `ApiResult[list[Tournament1], GolfV2TournamentsScheduleBySeasonErrorBody]`
+- **Returns (parsed)**: `list[TournamentGolfApi]`
+- **Returns (raw)**: `ApiResult[list[TournamentGolfApi], GolfV2TournamentsScheduleBySeasonErrorBody]`
 - **Error**: `GolfV2TournamentsScheduleBySeasonErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `Tournament1` | `sports_data_io/models/tournament1.py` |
+| `TournamentGolfApi` | `sports_data_io/models/tournament_golf_api.py` |
 | `GolfV2TournamentsScheduleBySeasonErrorBody` | `sports_data_io/errors/golf_v2_tournaments_schedule_by_season_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -407,15 +407,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Auth**: `api_key_header` OR `api_key_query`
 - **Signature**: `def golf_v2_tournaments_schedules(*, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `format_` — path `format`
-- **Returns (parsed)**: `list[Tournament1]`
-- **Returns (raw)**: `ApiResult[list[Tournament1], GolfV2TournamentsSchedulesErrorBody]`
+- **Returns (parsed)**: `list[TournamentGolfApi]`
+- **Returns (raw)**: `ApiResult[list[TournamentGolfApi], GolfV2TournamentsSchedulesErrorBody]`
 - **Error**: `GolfV2TournamentsSchedulesErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `Tournament1` | `sports_data_io/models/tournament1.py` |
+| `TournamentGolfApi` | `sports_data_io/models/tournament_golf_api.py` |
 | `GolfV2TournamentsSchedulesErrorBody` | `sports_data_io/errors/golf_v2_tournaments_schedules_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -425,15 +425,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Auth**: `api_key_header` OR `api_key_query`
 - **Signature**: `def golf_v2_upcomingdfsslateownershipprojections_dfs_slate_ownership_projections_upcoming(*, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `format_` — path `format`
-- **Returns (parsed)**: `list[DfsSlateWithOwnershipProjection]`
-- **Returns (raw)**: `ApiResult[list[DfsSlateWithOwnershipProjection], GolfV2UpcomingdfsslateownershipprojectionsDfsSlateOwnershipProjectionsUpcomingErrorBody]`
+- **Returns (parsed)**: `list[DfsSlateWithOwnershipProjectionGolfApi]`
+- **Returns (raw)**: `ApiResult[list[DfsSlateWithOwnershipProjectionGolfApi], GolfV2UpcomingdfsslateownershipprojectionsDfsSlateOwnershipProjectionsUpcomingErrorBody]`
 - **Error**: `GolfV2UpcomingdfsslateownershipprojectionsDfsSlateOwnershipProjectionsUpcomingErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `DfsSlateWithOwnershipProjection` | `sports_data_io/models/dfs_slate_with_ownership_projection.py` |
+| `DfsSlateWithOwnershipProjectionGolfApi` | `sports_data_io/models/dfs_slate_with_ownership_projection_golf_api.py` |
 | `GolfV2UpcomingdfsslateownershipprojectionsDfsSlateOwnershipProjectionsUpcomingErrorBody` | `sports_data_io/errors/golf_v2_upcomingdfsslateownershipprojections_dfs_slate_ownership_projections_upcoming_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 

@@ -4,20 +4,20 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
-from .game17 import Game17, Game17Dict
-from .season6 import Season6, Season6Dict
-from .season11 import Season11, Season11Dict
+from .game_soccer_api import GameSoccerApi, GameSoccerApiDict
+from .season_competition_detail import SeasonCompetitionDetail, SeasonCompetitionDetailDict
+from .season_soccer_api import SeasonSoccerApi, SeasonSoccerApiDict
 from .team_detail import TeamDetail, TeamDetailDict
 
 
 class CompetitionDetail(SdkBaseModel):
-    current_season: Optional[Season11] = Field(default=UNSET, alias="CurrentSeason")
+    current_season: Optional[SeasonCompetitionDetail] = Field(default=UNSET, alias="CurrentSeason")
     """The current active season for this competition/league"""
 
     teams: Optional[list[TeamDetail]] = Field(default=UNSET, alias="Teams")
     """The list of active teams associated with this competition"""
 
-    games: Optional[list[Game17]] = Field(default=UNSET, alias="Games")
+    games: Optional[list[GameSoccerApi]] = Field(default=UNSET, alias="Games")
     """The complete schedule for the current season of this competition/league"""
 
     competition_id: Optional[int] = Field(default=UNSET, alias="CompetitionId")
@@ -41,7 +41,7 @@ class CompetitionDetail(SdkBaseModel):
     format: OptionalNullable[str] = Field(default=UNSET, alias="Format")
     """The format of the competition/league. Possible values: Domestic League; International Cup"""
 
-    seasons: Optional[list[Season6]] = Field(default=UNSET, alias="Seasons")
+    seasons: Optional[list[SeasonSoccerApi]] = Field(default=UNSET, alias="Seasons")
     """The seasons associated with this competition/league"""
 
     key: OptionalNullable[str] = Field(default=UNSET, alias="Key")
@@ -49,9 +49,9 @@ class CompetitionDetail(SdkBaseModel):
 
 
 class CompetitionDetailDict(TypedDict):
-    current_season: NotRequired[Season11Dict]
+    current_season: NotRequired[SeasonCompetitionDetailDict]
     teams: NotRequired[list[TeamDetailDict]]
-    games: NotRequired[list[Game17Dict]]
+    games: NotRequired[list[GameSoccerApiDict]]
     competition_id: NotRequired[int]
     area_id: NotRequired[int]
     area_name: NotRequired[str | None]
@@ -59,5 +59,5 @@ class CompetitionDetailDict(TypedDict):
     gender: NotRequired[str | None]
     type_: NotRequired[str | None]
     format: NotRequired[str | None]
-    seasons: NotRequired[list[Season6Dict]]
+    seasons: NotRequired[list[SeasonSoccerApiDict]]
     key: NotRequired[str | None]

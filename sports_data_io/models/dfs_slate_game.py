@@ -4,7 +4,7 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
-from .schedule1 import Schedule1, Schedule1Dict
+from .schedule_dfs_slate_game import ScheduleDfsSlateGame, ScheduleDfsSlateGameDict
 
 
 class DfsSlateGame(SdkBaseModel):
@@ -26,7 +26,7 @@ class DfsSlateGame(SdkBaseModel):
     score_id: OptionalNullable[int] = Field(default=UNSET, alias="ScoreID")
     """Unique ID of the Score/Game"""
 
-    game: Optional[Schedule1] = Field(default=UNSET, alias="Game")
+    game: Optional[ScheduleDfsSlateGame] = Field(default=UNSET, alias="Game")
     """The details of the Score/Game that this SlateGame refers to"""
 
 
@@ -37,4 +37,4 @@ class DfsSlateGameDict(TypedDict):
     operator_game_id: NotRequired[int | None]
     removed_by_operator: NotRequired[bool | None]
     score_id: NotRequired[int | None]
-    game: NotRequired[Schedule1Dict]
+    game: NotRequired[ScheduleDfsSlateGameDict]

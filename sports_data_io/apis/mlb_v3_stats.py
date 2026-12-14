@@ -6,6 +6,7 @@ from ..core import (
     ApiResult,
     AsyncAnySchemes,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -82,12 +83,12 @@ from ..errors.mlb_v3_stats_team_hitting_vs_starting_pitcher_error import (
     MlbV3StatsTeamHittingVsStartingPitcherErrorBody,
     mlb_v3_stats_team_hitting_vs_starting_pitcher_error_mapper,
 )
-from ..models.box_score1 import BoxScore1
+from ..models.box_score_mlb_api import BoxScoreMlbApi
 from ..models.enums.format import Format, FormatOrStr
 from ..models.enums.split import Split, SplitOrStr
-from ..models.fantasy_game2 import FantasyGame2
-from ..models.player_game2 import PlayerGame2
-from ..models.player_season3 import PlayerSeason3
+from ..models.fantasy_game_mlb_api import FantasyGameMlbApi
+from ..models.player_game_mlb_api import PlayerGameMlbApi
+from ..models.player_season_mlb_api import PlayerSeasonMlbApi
 from ..server.server import Server
 
 
@@ -102,7 +103,7 @@ class MlbV3Stats:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[PlayerSeason3]:
+    ) -> list[PlayerSeasonMlbApi]:
         """Stat records for a given hitter and a given pitcher, called by PlayerId in both cases.
 
         Args:
@@ -125,7 +126,7 @@ class MlbV3Stats:
 
     def mlb_v3_stats_box_score_final(
         self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> BoxScore1:
+    ) -> BoxScoreMlbApi:
         """Full statistical information for a specified game, down to the team and player stat level, delivered after
         the game is complete.
 
@@ -149,7 +150,7 @@ class MlbV3Stats:
 
     def mlb_v3_stats_box_score_live_final(
         self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> BoxScore1:
+    ) -> BoxScoreMlbApi:
         """Full statistical information for a specified game, down to the team and player stat level, delivered live
         during the game, called per individual game.
 
@@ -173,7 +174,7 @@ class MlbV3Stats:
 
     def mlb_v3_stats_box_scores_by_date_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[BoxScore1]:
+    ) -> list[BoxScoreMlbApi]:
         """Full statistical information for a specified date for each game that took place, down to the team and player
         stat level, delivered after the game is complete.
 
@@ -196,7 +197,7 @@ class MlbV3Stats:
 
     def mlb_v3_stats_box_scores_by_date_live_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[BoxScore1]:
+    ) -> list[BoxScoreMlbApi]:
         """Full statistical information for a specified game, down to the team and player stat level, delivered live
         during the game, called for all games on a given date.
 
@@ -224,7 +225,7 @@ class MlbV3Stats:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BoxScore1]:
+    ) -> list[BoxScoreMlbApi]:
         """This method returns all box scores for a given date, but only returns player stats that have changed in the
         last X minutes as specified in your API call. By definition this is a live endpoint, not final.
 
@@ -249,7 +250,7 @@ class MlbV3Stats:
 
     def mlb_v3_stats_fantasy_points_by_date(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[FantasyGame2]:
+    ) -> list[FantasyGameMlbApi]:
         """Returns a simple list of fantasy points and stats for each player for a given date.
 
         Args:
@@ -277,7 +278,7 @@ class MlbV3Stats:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[PlayerGame2]:
+    ) -> list[PlayerGameMlbApi]:
         """Specify a season, a player, and number of games (either an integer or <code>all</code>) to see all of their
         box score logs. Refreshed after their most recent game is complete.
 
@@ -302,7 +303,7 @@ class MlbV3Stats:
 
     def mlb_v3_stats_player_game_stats_by_date_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerGame2]:
+    ) -> list[PlayerGameMlbApi]:
         """Returns the box score statistical record for all involved players across all teams' games on a given date
         after each game has concluded.
 
@@ -325,7 +326,7 @@ class MlbV3Stats:
 
     def mlb_v3_stats_player_game_stats_by_date_live_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerGame2]:
+    ) -> list[PlayerGameMlbApi]:
         """Returns the box score statistical record for all involved players across a given date, updated live as the
         game takes place.
 
@@ -353,7 +354,7 @@ class MlbV3Stats:
         format_: FormatOrStr = Format.JSON,
         split: SplitOrStr = Split.L,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[PlayerSeason3]:
+    ) -> list[PlayerSeasonMlbApi]:
         """All players' split stats for the season. Split stats are available for left, right, and switch-handed
         pitchers and hitters.
 
@@ -378,7 +379,7 @@ class MlbV3Stats:
 
     def mlb_v3_stats_player_season_stats(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerSeason3]:
+    ) -> list[PlayerSeasonMlbApi]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for all players for a
         given season.
 
@@ -401,7 +402,7 @@ class MlbV3Stats:
 
     def mlb_v3_stats_player_season_stats_by_away(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerSeason3]:
+    ) -> list[PlayerSeasonMlbApi]:
         """All players' stats for the season taken only from their road games.
 
         Args:
@@ -423,7 +424,7 @@ class MlbV3Stats:
 
     def mlb_v3_stats_player_season_stats_by_home(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerSeason3]:
+    ) -> list[PlayerSeasonMlbApi]:
         """All players' stats for the season taken only from their home games.
 
         Args:
@@ -450,7 +451,7 @@ class MlbV3Stats:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[PlayerSeason3]:
+    ) -> list[PlayerSeasonMlbApi]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for a given team's
         players in a given season.
 
@@ -474,7 +475,7 @@ class MlbV3Stats:
 
     def mlb_v3_stats_player_season_stats_split_by_team(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerSeason3]:
+    ) -> list[PlayerSeasonMlbApi]:
         """All a given team's players' split stats for the season. Split stats are available for left, right, and
         switch-handed pitchers and hitters.
 
@@ -502,7 +503,7 @@ class MlbV3Stats:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[PlayerSeason3]:
+    ) -> list[PlayerSeasonMlbApi]:
         """For a given game, returns a team's hitting record versus the projected or confirmed starting pitcher for the
         game in question.
 
@@ -540,8 +541,8 @@ class AsyncMlbV3Stats:
         pitcherid: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[PlayerSeason3]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[PlayerSeasonMlbApi]:
         """Stat records for a given hitter and a given pitcher, called by PlayerId in both cases.
 
         Args:
@@ -563,8 +564,12 @@ class AsyncMlbV3Stats:
         )
 
     async def mlb_v3_stats_box_score_final(
-        self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> BoxScore1:
+        self,
+        gameid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> BoxScoreMlbApi:
         """Full statistical information for a specified game, down to the team and player stat level, delivered after
         the game is complete.
 
@@ -587,8 +592,12 @@ class AsyncMlbV3Stats:
         )
 
     async def mlb_v3_stats_box_score_live_final(
-        self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> BoxScore1:
+        self,
+        gameid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> BoxScoreMlbApi:
         """Full statistical information for a specified game, down to the team and player stat level, delivered live
         during the game, called per individual game.
 
@@ -611,8 +620,8 @@ class AsyncMlbV3Stats:
         )
 
     async def mlb_v3_stats_box_scores_by_date_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[BoxScore1]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[BoxScoreMlbApi]:
         """Full statistical information for a specified date for each game that took place, down to the team and player
         stat level, delivered after the game is complete.
 
@@ -634,8 +643,8 @@ class AsyncMlbV3Stats:
         )
 
     async def mlb_v3_stats_box_scores_by_date_live_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[BoxScore1]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[BoxScoreMlbApi]:
         """Full statistical information for a specified game, down to the team and player stat level, delivered live
         during the game, called for all games on a given date.
 
@@ -662,8 +671,8 @@ class AsyncMlbV3Stats:
         minutes: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BoxScore1]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[BoxScoreMlbApi]:
         """This method returns all box scores for a given date, but only returns player stats that have changed in the
         last X minutes as specified in your API call. By definition this is a live endpoint, not final.
 
@@ -687,8 +696,8 @@ class AsyncMlbV3Stats:
         )
 
     async def mlb_v3_stats_fantasy_points_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[FantasyGame2]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[FantasyGameMlbApi]:
         """Returns a simple list of fantasy points and stats for each player for a given date.
 
         Args:
@@ -715,8 +724,8 @@ class AsyncMlbV3Stats:
         numberofgames: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[PlayerGame2]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[PlayerGameMlbApi]:
         """Specify a season, a player, and number of games (either an integer or <code>all</code>) to see all of their
         box score logs. Refreshed after their most recent game is complete.
 
@@ -740,8 +749,8 @@ class AsyncMlbV3Stats:
         )
 
     async def mlb_v3_stats_player_game_stats_by_date_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerGame2]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[PlayerGameMlbApi]:
         """Returns the box score statistical record for all involved players across all teams' games on a given date
         after each game has concluded.
 
@@ -763,8 +772,8 @@ class AsyncMlbV3Stats:
         )
 
     async def mlb_v3_stats_player_game_stats_by_date_live_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerGame2]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[PlayerGameMlbApi]:
         """Returns the box score statistical record for all involved players across a given date, updated live as the
         game takes place.
 
@@ -791,8 +800,8 @@ class AsyncMlbV3Stats:
         *,
         format_: FormatOrStr = Format.JSON,
         split: SplitOrStr = Split.L,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[PlayerSeason3]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[PlayerSeasonMlbApi]:
         """All players' split stats for the season. Split stats are available for left, right, and switch-handed
         pitchers and hitters.
 
@@ -816,8 +825,12 @@ class AsyncMlbV3Stats:
         )
 
     async def mlb_v3_stats_player_season_stats(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerSeason3]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[PlayerSeasonMlbApi]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for all players for a
         given season.
 
@@ -839,8 +852,12 @@ class AsyncMlbV3Stats:
         )
 
     async def mlb_v3_stats_player_season_stats_by_away(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerSeason3]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[PlayerSeasonMlbApi]:
         """All players' stats for the season taken only from their road games.
 
         Args:
@@ -861,8 +878,12 @@ class AsyncMlbV3Stats:
         )
 
     async def mlb_v3_stats_player_season_stats_by_home(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerSeason3]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[PlayerSeasonMlbApi]:
         """All players' stats for the season taken only from their home games.
 
         Args:
@@ -888,8 +909,8 @@ class AsyncMlbV3Stats:
         team: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[PlayerSeason3]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[PlayerSeasonMlbApi]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for a given team's
         players in a given season.
 
@@ -912,8 +933,12 @@ class AsyncMlbV3Stats:
         )
 
     async def mlb_v3_stats_player_season_stats_split_by_team(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerSeason3]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[PlayerSeasonMlbApi]:
         """All a given team's players' split stats for the season. Split stats are available for left, right, and
         switch-handed pitchers and hitters.
 
@@ -940,8 +965,8 @@ class AsyncMlbV3Stats:
         team: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[PlayerSeason3]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[PlayerSeasonMlbApi]:
         """For a given game, returns a team's hitting record versus the projected or confirmed starting pitcher for the
         game in question.
 
@@ -977,7 +1002,7 @@ class MlbV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[PlayerSeason3], MlbV3StatsBatterVsPitcherStatsErrorBody]:
+    ) -> ApiResult[list[PlayerSeasonMlbApi], MlbV3StatsBatterVsPitcherStatsErrorBody]:
         """Stat records for a given hitter and a given pitcher, called by PlayerId in both cases.
 
         Args:
@@ -998,14 +1023,14 @@ class MlbV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
                 param[str]("pitcherid", pitcherid),
             ],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[PlayerSeason3]],
+            decoder=json_decoder[list[PlayerSeasonMlbApi]],
             error_mapper=mlb_v3_stats_batter_vs_pitcher_stats_error_mapper,
             request_options=request_options,
         )
 
     def mlb_v3_stats_box_score_final(
         self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[BoxScore1, MlbV3StatsBoxScoreFinalErrorBody]:
+    ) -> ApiResult[BoxScoreMlbApi, MlbV3StatsBoxScoreFinalErrorBody]:
         """Full statistical information for a specified game, down to the team and player stat level, delivered after
         the game is complete.
 
@@ -1023,14 +1048,14 @@ class MlbV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             url_template=self._server.default("/v3/mlb/stats/{format}/BoxScoreFinal/{gameid}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("gameid", gameid)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[BoxScore1],
+            decoder=json_decoder[BoxScoreMlbApi],
             error_mapper=mlb_v3_stats_box_score_final_error_mapper,
             request_options=request_options,
         )
 
     def mlb_v3_stats_box_score_live_final(
         self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[BoxScore1, MlbV3StatsBoxScoreLiveFinalErrorBody]:
+    ) -> ApiResult[BoxScoreMlbApi, MlbV3StatsBoxScoreLiveFinalErrorBody]:
         """Full statistical information for a specified game, down to the team and player stat level, delivered live
         during the game, called per individual game.
 
@@ -1048,14 +1073,14 @@ class MlbV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             url_template=self._server.default("/v3/mlb/stats/{format}/BoxScore/{gameid}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("gameid", gameid)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[BoxScore1],
+            decoder=json_decoder[BoxScoreMlbApi],
             error_mapper=mlb_v3_stats_box_score_live_final_error_mapper,
             request_options=request_options,
         )
 
     def mlb_v3_stats_box_scores_by_date_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[BoxScore1], MlbV3StatsBoxScoresByDateFinalErrorBody]:
+    ) -> ApiResult[list[BoxScoreMlbApi], MlbV3StatsBoxScoresByDateFinalErrorBody]:
         """Full statistical information for a specified date for each game that took place, down to the team and player
         stat level, delivered after the game is complete.
 
@@ -1072,14 +1097,14 @@ class MlbV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             url_template=self._server.default("/v3/mlb/stats/{format}/BoxScoresFinal/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BoxScore1]],
+            decoder=json_decoder[list[BoxScoreMlbApi]],
             error_mapper=mlb_v3_stats_box_scores_by_date_final_error_mapper,
             request_options=request_options,
         )
 
     def mlb_v3_stats_box_scores_by_date_live_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[BoxScore1], MlbV3StatsBoxScoresByDateLiveFinalErrorBody]:
+    ) -> ApiResult[list[BoxScoreMlbApi], MlbV3StatsBoxScoresByDateLiveFinalErrorBody]:
         """Full statistical information for a specified game, down to the team and player stat level, delivered live
         during the game, called for all games on a given date.
 
@@ -1096,7 +1121,7 @@ class MlbV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             url_template=self._server.default("/v3/mlb/stats/{format}/BoxScores/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BoxScore1]],
+            decoder=json_decoder[list[BoxScoreMlbApi]],
             error_mapper=mlb_v3_stats_box_scores_by_date_live_final_error_mapper,
             request_options=request_options,
         )
@@ -1108,7 +1133,7 @@ class MlbV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BoxScore1], MlbV3StatsBoxScoresDeltaByDateErrorBody]:
+    ) -> ApiResult[list[BoxScoreMlbApi], MlbV3StatsBoxScoresDeltaByDateErrorBody]:
         """This method returns all box scores for a given date, but only returns player stats that have changed in the
         last X minutes as specified in your API call. By definition this is a live endpoint, not final.
 
@@ -1126,17 +1151,19 @@ class MlbV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             http_method="GET",
             url_template=self._server.default("/v3/mlb/stats/{format}/BoxScoresDelta/{date}/{minutes}"),
             path_params=[
-                param[FormatOrStr]("format", format_), param[str]("date", date), param[str]("minutes", minutes)
+                param[FormatOrStr]("format", format_),
+                param[str]("date", date),
+                param[str]("minutes", minutes),
             ],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BoxScore1]],
+            decoder=json_decoder[list[BoxScoreMlbApi]],
             error_mapper=mlb_v3_stats_box_scores_delta_by_date_error_mapper,
             request_options=request_options,
         )
 
     def mlb_v3_stats_fantasy_points_by_date(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[FantasyGame2], MlbV3StatsFantasyPointsByDateErrorBody]:
+    ) -> ApiResult[list[FantasyGameMlbApi], MlbV3StatsFantasyPointsByDateErrorBody]:
         """Returns a simple list of fantasy points and stats for each player for a given date.
 
         Args:
@@ -1152,7 +1179,7 @@ class MlbV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             url_template=self._server.default("/v3/mlb/stats/{format}/FantasyGameStatsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[FantasyGame2]],
+            decoder=json_decoder[list[FantasyGameMlbApi]],
             error_mapper=mlb_v3_stats_fantasy_points_by_date_error_mapper,
             request_options=request_options,
         )
@@ -1165,7 +1192,7 @@ class MlbV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[PlayerGame2], MlbV3StatsPlayerGameLogsBySeasonErrorBody]:
+    ) -> ApiResult[list[PlayerGameMlbApi], MlbV3StatsPlayerGameLogsBySeasonErrorBody]:
         """Specify a season, a player, and number of games (either an integer or <code>all</code>) to see all of their
         box score logs. Refreshed after their most recent game is complete.
 
@@ -1191,14 +1218,14 @@ class MlbV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
                 param[str]("numberofgames", numberofgames),
             ],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[PlayerGame2]],
+            decoder=json_decoder[list[PlayerGameMlbApi]],
             error_mapper=mlb_v3_stats_player_game_logs_by_season_error_mapper,
             request_options=request_options,
         )
 
     def mlb_v3_stats_player_game_stats_by_date_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerGame2], MlbV3StatsPlayerGameStatsByDateFinalErrorBody]:
+    ) -> ApiResult[list[PlayerGameMlbApi], MlbV3StatsPlayerGameStatsByDateFinalErrorBody]:
         """Returns the box score statistical record for all involved players across all teams' games on a given date
         after each game has concluded.
 
@@ -1215,14 +1242,14 @@ class MlbV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             url_template=self._server.default("/v3/mlb/stats/{format}/PlayerGameStatsByDateFinal/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[PlayerGame2]],
+            decoder=json_decoder[list[PlayerGameMlbApi]],
             error_mapper=mlb_v3_stats_player_game_stats_by_date_final_error_mapper,
             request_options=request_options,
         )
 
     def mlb_v3_stats_player_game_stats_by_date_live_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerGame2], MlbV3StatsPlayerGameStatsByDateLiveFinalErrorBody]:
+    ) -> ApiResult[list[PlayerGameMlbApi], MlbV3StatsPlayerGameStatsByDateLiveFinalErrorBody]:
         """Returns the box score statistical record for all involved players across a given date, updated live as the
         game takes place.
 
@@ -1239,7 +1266,7 @@ class MlbV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             url_template=self._server.default("/v3/mlb/stats/{format}/PlayerGameStatsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[PlayerGame2]],
+            decoder=json_decoder[list[PlayerGameMlbApi]],
             error_mapper=mlb_v3_stats_player_game_stats_by_date_live_final_error_mapper,
             request_options=request_options,
         )
@@ -1251,7 +1278,7 @@ class MlbV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
         format_: FormatOrStr = Format.JSON,
         split: SplitOrStr = Split.L,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[PlayerSeason3], MlbV3StatsPlayerSeasonSplitStatsErrorBody]:
+    ) -> ApiResult[list[PlayerSeasonMlbApi], MlbV3StatsPlayerSeasonSplitStatsErrorBody]:
         """All players' split stats for the season. Split stats are available for left, right, and switch-handed
         pitchers and hitters.
 
@@ -1269,17 +1296,19 @@ class MlbV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             http_method="GET",
             url_template=self._server.default("/v3/mlb/stats/{format}/PlayerSeasonSplitStats/{season}/{split}"),
             path_params=[
-                param[FormatOrStr]("format", format_), param[str]("season", season), param[SplitOrStr]("split", split)
+                param[FormatOrStr]("format", format_),
+                param[str]("season", season),
+                param[SplitOrStr]("split", split),
             ],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[PlayerSeason3]],
+            decoder=json_decoder[list[PlayerSeasonMlbApi]],
             error_mapper=mlb_v3_stats_player_season_split_stats_error_mapper,
             request_options=request_options,
         )
 
     def mlb_v3_stats_player_season_stats(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerSeason3], MlbV3StatsPlayerSeasonStatsErrorBody]:
+    ) -> ApiResult[list[PlayerSeasonMlbApi], MlbV3StatsPlayerSeasonStatsErrorBody]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for all players for a
         given season.
 
@@ -1296,14 +1325,14 @@ class MlbV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             url_template=self._server.default("/v3/mlb/stats/{format}/PlayerSeasonStats/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[PlayerSeason3]],
+            decoder=json_decoder[list[PlayerSeasonMlbApi]],
             error_mapper=mlb_v3_stats_player_season_stats_error_mapper,
             request_options=request_options,
         )
 
     def mlb_v3_stats_player_season_stats_by_away(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerSeason3], MlbV3StatsPlayerSeasonStatsByAwayErrorBody]:
+    ) -> ApiResult[list[PlayerSeasonMlbApi], MlbV3StatsPlayerSeasonStatsByAwayErrorBody]:
         """All players' stats for the season taken only from their road games.
 
         Args:
@@ -1319,14 +1348,14 @@ class MlbV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             url_template=self._server.default("/v3/mlb/stats/{format}/PlayerSeasonAwayStats/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[PlayerSeason3]],
+            decoder=json_decoder[list[PlayerSeasonMlbApi]],
             error_mapper=mlb_v3_stats_player_season_stats_by_away_error_mapper,
             request_options=request_options,
         )
 
     def mlb_v3_stats_player_season_stats_by_home(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerSeason3], MlbV3StatsPlayerSeasonStatsByHomeErrorBody]:
+    ) -> ApiResult[list[PlayerSeasonMlbApi], MlbV3StatsPlayerSeasonStatsByHomeErrorBody]:
         """All players' stats for the season taken only from their home games.
 
         Args:
@@ -1342,7 +1371,7 @@ class MlbV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             url_template=self._server.default("/v3/mlb/stats/{format}/PlayerSeasonHomeStats/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[PlayerSeason3]],
+            decoder=json_decoder[list[PlayerSeasonMlbApi]],
             error_mapper=mlb_v3_stats_player_season_stats_by_home_error_mapper,
             request_options=request_options,
         )
@@ -1354,7 +1383,7 @@ class MlbV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[PlayerSeason3], MlbV3StatsPlayerSeasonStatsByTeamErrorBody]:
+    ) -> ApiResult[list[PlayerSeasonMlbApi], MlbV3StatsPlayerSeasonStatsByTeamErrorBody]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for a given team's
         players in a given season.
 
@@ -1372,14 +1401,14 @@ class MlbV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             url_template=self._server.default("/v3/mlb/stats/{format}/PlayerSeasonStatsByTeam/{season}/{team}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season), param[str]("team", team)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[PlayerSeason3]],
+            decoder=json_decoder[list[PlayerSeasonMlbApi]],
             error_mapper=mlb_v3_stats_player_season_stats_by_team_error_mapper,
             request_options=request_options,
         )
 
     def mlb_v3_stats_player_season_stats_split_by_team(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerSeason3], MlbV3StatsPlayerSeasonStatsSplitByTeamErrorBody]:
+    ) -> ApiResult[list[PlayerSeasonMlbApi], MlbV3StatsPlayerSeasonStatsSplitByTeamErrorBody]:
         """All a given team's players' split stats for the season. Split stats are available for left, right, and
         switch-handed pitchers and hitters.
 
@@ -1396,7 +1425,7 @@ class MlbV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             url_template=self._server.default("/v3/mlb/stats/{format}/PlayerSeasonStatsSplitByTeam/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[PlayerSeason3]],
+            decoder=json_decoder[list[PlayerSeasonMlbApi]],
             error_mapper=mlb_v3_stats_player_season_stats_split_by_team_error_mapper,
             request_options=request_options,
         )
@@ -1408,7 +1437,7 @@ class MlbV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[PlayerSeason3], MlbV3StatsTeamHittingVsStartingPitcherErrorBody]:
+    ) -> ApiResult[list[PlayerSeasonMlbApi], MlbV3StatsTeamHittingVsStartingPitcherErrorBody]:
         """For a given game, returns a team's hitting record versus the projected or confirmed starting pitcher for the
         game in question.
 
@@ -1427,7 +1456,7 @@ class MlbV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             url_template=self._server.default("/v3/mlb/stats/{format}/TeamHittersVsPitcher/{gameid}/{team}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("gameid", gameid), param[str]("team", team)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[PlayerSeason3]],
+            decoder=json_decoder[list[PlayerSeasonMlbApi]],
             error_mapper=mlb_v3_stats_team_hitting_vs_starting_pitcher_error_mapper,
             request_options=request_options,
         )
@@ -1440,8 +1469,8 @@ class AsyncMlbV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         pitcherid: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[PlayerSeason3], MlbV3StatsBatterVsPitcherStatsErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[PlayerSeasonMlbApi], MlbV3StatsBatterVsPitcherStatsErrorBody]:
         """Stat records for a given hitter and a given pitcher, called by PlayerId in both cases.
 
         Args:
@@ -1462,14 +1491,18 @@ class AsyncMlbV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
                 param[str]("pitcherid", pitcherid),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[PlayerSeason3]],
+            decoder=async_json_decoder[list[PlayerSeasonMlbApi]],
             error_mapper=mlb_v3_stats_batter_vs_pitcher_stats_error_mapper,
             request_options=request_options,
         )
 
     async def mlb_v3_stats_box_score_final(
-        self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[BoxScore1, MlbV3StatsBoxScoreFinalErrorBody]:
+        self,
+        gameid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[BoxScoreMlbApi, MlbV3StatsBoxScoreFinalErrorBody]:
         """Full statistical information for a specified game, down to the team and player stat level, delivered after
         the game is complete.
 
@@ -1487,14 +1520,18 @@ class AsyncMlbV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             url_template=self._server.default("/v3/mlb/stats/{format}/BoxScoreFinal/{gameid}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("gameid", gameid)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[BoxScore1],
+            decoder=async_json_decoder[BoxScoreMlbApi],
             error_mapper=mlb_v3_stats_box_score_final_error_mapper,
             request_options=request_options,
         )
 
     async def mlb_v3_stats_box_score_live_final(
-        self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[BoxScore1, MlbV3StatsBoxScoreLiveFinalErrorBody]:
+        self,
+        gameid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[BoxScoreMlbApi, MlbV3StatsBoxScoreLiveFinalErrorBody]:
         """Full statistical information for a specified game, down to the team and player stat level, delivered live
         during the game, called per individual game.
 
@@ -1512,14 +1549,14 @@ class AsyncMlbV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             url_template=self._server.default("/v3/mlb/stats/{format}/BoxScore/{gameid}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("gameid", gameid)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[BoxScore1],
+            decoder=async_json_decoder[BoxScoreMlbApi],
             error_mapper=mlb_v3_stats_box_score_live_final_error_mapper,
             request_options=request_options,
         )
 
     async def mlb_v3_stats_box_scores_by_date_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[BoxScore1], MlbV3StatsBoxScoresByDateFinalErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[BoxScoreMlbApi], MlbV3StatsBoxScoresByDateFinalErrorBody]:
         """Full statistical information for a specified date for each game that took place, down to the team and player
         stat level, delivered after the game is complete.
 
@@ -1536,14 +1573,14 @@ class AsyncMlbV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             url_template=self._server.default("/v3/mlb/stats/{format}/BoxScoresFinal/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BoxScore1]],
+            decoder=async_json_decoder[list[BoxScoreMlbApi]],
             error_mapper=mlb_v3_stats_box_scores_by_date_final_error_mapper,
             request_options=request_options,
         )
 
     async def mlb_v3_stats_box_scores_by_date_live_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[BoxScore1], MlbV3StatsBoxScoresByDateLiveFinalErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[BoxScoreMlbApi], MlbV3StatsBoxScoresByDateLiveFinalErrorBody]:
         """Full statistical information for a specified game, down to the team and player stat level, delivered live
         during the game, called for all games on a given date.
 
@@ -1560,7 +1597,7 @@ class AsyncMlbV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             url_template=self._server.default("/v3/mlb/stats/{format}/BoxScores/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BoxScore1]],
+            decoder=async_json_decoder[list[BoxScoreMlbApi]],
             error_mapper=mlb_v3_stats_box_scores_by_date_live_final_error_mapper,
             request_options=request_options,
         )
@@ -1571,8 +1608,8 @@ class AsyncMlbV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         minutes: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BoxScore1], MlbV3StatsBoxScoresDeltaByDateErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[BoxScoreMlbApi], MlbV3StatsBoxScoresDeltaByDateErrorBody]:
         """This method returns all box scores for a given date, but only returns player stats that have changed in the
         last X minutes as specified in your API call. By definition this is a live endpoint, not final.
 
@@ -1590,17 +1627,19 @@ class AsyncMlbV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             http_method="GET",
             url_template=self._server.default("/v3/mlb/stats/{format}/BoxScoresDelta/{date}/{minutes}"),
             path_params=[
-                param[FormatOrStr]("format", format_), param[str]("date", date), param[str]("minutes", minutes)
+                param[FormatOrStr]("format", format_),
+                param[str]("date", date),
+                param[str]("minutes", minutes),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BoxScore1]],
+            decoder=async_json_decoder[list[BoxScoreMlbApi]],
             error_mapper=mlb_v3_stats_box_scores_delta_by_date_error_mapper,
             request_options=request_options,
         )
 
     async def mlb_v3_stats_fantasy_points_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[FantasyGame2], MlbV3StatsFantasyPointsByDateErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[FantasyGameMlbApi], MlbV3StatsFantasyPointsByDateErrorBody]:
         """Returns a simple list of fantasy points and stats for each player for a given date.
 
         Args:
@@ -1616,7 +1655,7 @@ class AsyncMlbV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             url_template=self._server.default("/v3/mlb/stats/{format}/FantasyGameStatsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[FantasyGame2]],
+            decoder=async_json_decoder[list[FantasyGameMlbApi]],
             error_mapper=mlb_v3_stats_fantasy_points_by_date_error_mapper,
             request_options=request_options,
         )
@@ -1628,8 +1667,8 @@ class AsyncMlbV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         numberofgames: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[PlayerGame2], MlbV3StatsPlayerGameLogsBySeasonErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[PlayerGameMlbApi], MlbV3StatsPlayerGameLogsBySeasonErrorBody]:
         """Specify a season, a player, and number of games (either an integer or <code>all</code>) to see all of their
         box score logs. Refreshed after their most recent game is complete.
 
@@ -1655,14 +1694,14 @@ class AsyncMlbV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
                 param[str]("numberofgames", numberofgames),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[PlayerGame2]],
+            decoder=async_json_decoder[list[PlayerGameMlbApi]],
             error_mapper=mlb_v3_stats_player_game_logs_by_season_error_mapper,
             request_options=request_options,
         )
 
     async def mlb_v3_stats_player_game_stats_by_date_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerGame2], MlbV3StatsPlayerGameStatsByDateFinalErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[PlayerGameMlbApi], MlbV3StatsPlayerGameStatsByDateFinalErrorBody]:
         """Returns the box score statistical record for all involved players across all teams' games on a given date
         after each game has concluded.
 
@@ -1679,14 +1718,14 @@ class AsyncMlbV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             url_template=self._server.default("/v3/mlb/stats/{format}/PlayerGameStatsByDateFinal/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[PlayerGame2]],
+            decoder=async_json_decoder[list[PlayerGameMlbApi]],
             error_mapper=mlb_v3_stats_player_game_stats_by_date_final_error_mapper,
             request_options=request_options,
         )
 
     async def mlb_v3_stats_player_game_stats_by_date_live_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerGame2], MlbV3StatsPlayerGameStatsByDateLiveFinalErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[PlayerGameMlbApi], MlbV3StatsPlayerGameStatsByDateLiveFinalErrorBody]:
         """Returns the box score statistical record for all involved players across a given date, updated live as the
         game takes place.
 
@@ -1703,7 +1742,7 @@ class AsyncMlbV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             url_template=self._server.default("/v3/mlb/stats/{format}/PlayerGameStatsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[PlayerGame2]],
+            decoder=async_json_decoder[list[PlayerGameMlbApi]],
             error_mapper=mlb_v3_stats_player_game_stats_by_date_live_final_error_mapper,
             request_options=request_options,
         )
@@ -1714,8 +1753,8 @@ class AsyncMlbV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         *,
         format_: FormatOrStr = Format.JSON,
         split: SplitOrStr = Split.L,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[PlayerSeason3], MlbV3StatsPlayerSeasonSplitStatsErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[PlayerSeasonMlbApi], MlbV3StatsPlayerSeasonSplitStatsErrorBody]:
         """All players' split stats for the season. Split stats are available for left, right, and switch-handed
         pitchers and hitters.
 
@@ -1733,17 +1772,23 @@ class AsyncMlbV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             http_method="GET",
             url_template=self._server.default("/v3/mlb/stats/{format}/PlayerSeasonSplitStats/{season}/{split}"),
             path_params=[
-                param[FormatOrStr]("format", format_), param[str]("season", season), param[SplitOrStr]("split", split)
+                param[FormatOrStr]("format", format_),
+                param[str]("season", season),
+                param[SplitOrStr]("split", split),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[PlayerSeason3]],
+            decoder=async_json_decoder[list[PlayerSeasonMlbApi]],
             error_mapper=mlb_v3_stats_player_season_split_stats_error_mapper,
             request_options=request_options,
         )
 
     async def mlb_v3_stats_player_season_stats(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerSeason3], MlbV3StatsPlayerSeasonStatsErrorBody]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[PlayerSeasonMlbApi], MlbV3StatsPlayerSeasonStatsErrorBody]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for all players for a
         given season.
 
@@ -1760,14 +1805,18 @@ class AsyncMlbV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             url_template=self._server.default("/v3/mlb/stats/{format}/PlayerSeasonStats/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[PlayerSeason3]],
+            decoder=async_json_decoder[list[PlayerSeasonMlbApi]],
             error_mapper=mlb_v3_stats_player_season_stats_error_mapper,
             request_options=request_options,
         )
 
     async def mlb_v3_stats_player_season_stats_by_away(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerSeason3], MlbV3StatsPlayerSeasonStatsByAwayErrorBody]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[PlayerSeasonMlbApi], MlbV3StatsPlayerSeasonStatsByAwayErrorBody]:
         """All players' stats for the season taken only from their road games.
 
         Args:
@@ -1783,14 +1832,18 @@ class AsyncMlbV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             url_template=self._server.default("/v3/mlb/stats/{format}/PlayerSeasonAwayStats/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[PlayerSeason3]],
+            decoder=async_json_decoder[list[PlayerSeasonMlbApi]],
             error_mapper=mlb_v3_stats_player_season_stats_by_away_error_mapper,
             request_options=request_options,
         )
 
     async def mlb_v3_stats_player_season_stats_by_home(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerSeason3], MlbV3StatsPlayerSeasonStatsByHomeErrorBody]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[PlayerSeasonMlbApi], MlbV3StatsPlayerSeasonStatsByHomeErrorBody]:
         """All players' stats for the season taken only from their home games.
 
         Args:
@@ -1806,7 +1859,7 @@ class AsyncMlbV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             url_template=self._server.default("/v3/mlb/stats/{format}/PlayerSeasonHomeStats/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[PlayerSeason3]],
+            decoder=async_json_decoder[list[PlayerSeasonMlbApi]],
             error_mapper=mlb_v3_stats_player_season_stats_by_home_error_mapper,
             request_options=request_options,
         )
@@ -1817,8 +1870,8 @@ class AsyncMlbV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         team: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[PlayerSeason3], MlbV3StatsPlayerSeasonStatsByTeamErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[PlayerSeasonMlbApi], MlbV3StatsPlayerSeasonStatsByTeamErrorBody]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for a given team's
         players in a given season.
 
@@ -1836,14 +1889,18 @@ class AsyncMlbV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             url_template=self._server.default("/v3/mlb/stats/{format}/PlayerSeasonStatsByTeam/{season}/{team}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season), param[str]("team", team)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[PlayerSeason3]],
+            decoder=async_json_decoder[list[PlayerSeasonMlbApi]],
             error_mapper=mlb_v3_stats_player_season_stats_by_team_error_mapper,
             request_options=request_options,
         )
 
     async def mlb_v3_stats_player_season_stats_split_by_team(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerSeason3], MlbV3StatsPlayerSeasonStatsSplitByTeamErrorBody]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[PlayerSeasonMlbApi], MlbV3StatsPlayerSeasonStatsSplitByTeamErrorBody]:
         """All a given team's players' split stats for the season. Split stats are available for left, right, and
         switch-handed pitchers and hitters.
 
@@ -1860,7 +1917,7 @@ class AsyncMlbV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             url_template=self._server.default("/v3/mlb/stats/{format}/PlayerSeasonStatsSplitByTeam/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[PlayerSeason3]],
+            decoder=async_json_decoder[list[PlayerSeasonMlbApi]],
             error_mapper=mlb_v3_stats_player_season_stats_split_by_team_error_mapper,
             request_options=request_options,
         )
@@ -1871,8 +1928,8 @@ class AsyncMlbV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         team: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[PlayerSeason3], MlbV3StatsTeamHittingVsStartingPitcherErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[PlayerSeasonMlbApi], MlbV3StatsTeamHittingVsStartingPitcherErrorBody]:
         """For a given game, returns a team's hitting record versus the projected or confirmed starting pitcher for the
         game in question.
 
@@ -1891,7 +1948,7 @@ class AsyncMlbV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             url_template=self._server.default("/v3/mlb/stats/{format}/TeamHittersVsPitcher/{gameid}/{team}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("gameid", gameid), param[str]("team", team)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[PlayerSeason3]],
+            decoder=async_json_decoder[list[PlayerSeasonMlbApi]],
             error_mapper=mlb_v3_stats_team_hitting_vs_starting_pitcher_error_mapper,
             request_options=request_options,
         )

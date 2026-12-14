@@ -6,6 +6,7 @@ from ..core import (
     ApiResult,
     AsyncAnySchemes,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -180,7 +181,11 @@ class AsyncMmaV3Scores:
         self._with_raw_response = AsyncMmaV3ScoresWithRawResponse(client, server, auth)
 
     async def mma_v3_scores_event(
-        self, eventid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        eventid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> EventDetail:
         """Returns all fights that will take place within a given EventId (fight card.)
 
@@ -200,7 +205,11 @@ class AsyncMmaV3Scores:
         )
 
     async def mma_v3_scores_fighter_profile_by_fighter(
-        self, fighterid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        fighterid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> Fighter:
         """An individual fighter profile.
 
@@ -223,7 +232,7 @@ class AsyncMmaV3Scores:
         )
 
     async def mma_v3_scores_fighter_profiles_all(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> list[Fighter]:
         """A list of all fighters with their basic biographical information and career records.
 
@@ -244,7 +253,7 @@ class AsyncMmaV3Scores:
         )
 
     async def mma_v3_scores_fighter_profiles_basic_all(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> list[FighterBasic]:
         """A stripped-down list of all fighters with basic profile information, ideal for simple applications.
 
@@ -265,7 +274,7 @@ class AsyncMmaV3Scores:
         )
 
     async def mma_v3_scores_leagues(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> list[League]:
         """A list of all leagues (currently this returns just UFC.)
 
@@ -289,7 +298,7 @@ class AsyncMmaV3Scores:
         season: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[Event]:
         """A list of all upcoming Events, from which the Fights can be discovered.
 
@@ -453,7 +462,9 @@ class MmaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             http_method="GET",
             url_template=self._server.default("/v3/mma/scores/{format}/Schedule/{league}/{season}"),
             path_params=[
-                param[FormatOrStr]("format", format_), param[str]("league", league), param[str]("season", season)
+                param[FormatOrStr]("format", format_),
+                param[str]("league", league),
+                param[str]("season", season),
             ],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
             decoder=json_decoder[list[Event]],
@@ -464,7 +475,11 @@ class MmaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
 
 class AsyncMmaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def mma_v3_scores_event(
-        self, eventid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        eventid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[EventDetail, MmaV3ScoresEventErrorBody]:
         """Returns all fights that will take place within a given EventId (fight card.)
 
@@ -487,7 +502,11 @@ class AsyncMmaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         )
 
     async def mma_v3_scores_fighter_profile_by_fighter(
-        self, fighterid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        fighterid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[Fighter, MmaV3ScoresFighterProfileByFighterErrorBody]:
         """An individual fighter profile.
 
@@ -511,7 +530,7 @@ class AsyncMmaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         )
 
     async def mma_v3_scores_fighter_profiles_all(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[list[Fighter], MmaV3ScoresFighterProfilesAllErrorBody]:
         """A list of all fighters with their basic biographical information and career records.
 
@@ -533,7 +552,7 @@ class AsyncMmaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         )
 
     async def mma_v3_scores_fighter_profiles_basic_all(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[list[FighterBasic], MmaV3ScoresFighterProfilesBasicAllErrorBody]:
         """A stripped-down list of all fighters with basic profile information, ideal for simple applications.
 
@@ -555,7 +574,7 @@ class AsyncMmaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         )
 
     async def mma_v3_scores_leagues(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[list[League], MmaV3ScoresLeaguesErrorBody]:
         """A list of all leagues (currently this returns just UFC.)
 
@@ -582,7 +601,7 @@ class AsyncMmaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         season: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[Event], MmaV3ScoresSchedulesErrorBody]:
         """A list of all upcoming Events, from which the Fights can be discovered.
 
@@ -599,7 +618,9 @@ class AsyncMmaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             http_method="GET",
             url_template=self._server.default("/v3/mma/scores/{format}/Schedule/{league}/{season}"),
             path_params=[
-                param[FormatOrStr]("format", format_), param[str]("league", league), param[str]("season", season)
+                param[FormatOrStr]("format", format_),
+                param[str]("league", league),
+                param[str]("season", season),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
             decoder=async_json_decoder[list[Event]],

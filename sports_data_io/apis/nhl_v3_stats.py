@@ -6,6 +6,7 @@ from ..core import (
     ApiResult,
     AsyncAnySchemes,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -70,14 +71,14 @@ from ..errors.nhl_v3_stats_team_stats_allowed_by_position_error import (
     NhlV3StatsTeamStatsAllowedByPositionErrorBody,
     nhl_v3_stats_team_stats_allowed_by_position_error_mapper,
 )
-from ..models.box_score2 import BoxScore2
+from ..models.box_score_nhl_api import BoxScoreNhlApi
 from ..models.enums.format import Format, FormatOrStr
-from ..models.fantasy_game3 import FantasyGame3
-from ..models.player_game3 import PlayerGame3
-from ..models.player_season4 import PlayerSeason4
-from ..models.team_game3 import TeamGame3
+from ..models.fantasy_game_nhl_api import FantasyGameNhlApi
+from ..models.player_game_nhl_api import PlayerGameNhlApi
+from ..models.player_season_nhl_api import PlayerSeasonNhlApi
+from ..models.team_game_nhl_api import TeamGameNhlApi
 from ..models.team_line import TeamLine
-from ..models.team_season3 import TeamSeason3
+from ..models.team_season_nhl_api import TeamSeasonNhlApi
 from ..server.server import Server
 
 
@@ -87,7 +88,7 @@ class NhlV3Stats:
 
     def nhl_v3_stats_box_score_final(
         self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> BoxScore2:
+    ) -> BoxScoreNhlApi:
         """Full statistical information for a specified game, down to the team and player stat level, delivered after
         the game is complete.
 
@@ -111,7 +112,7 @@ class NhlV3Stats:
 
     def nhl_v3_stats_box_score_live_final(
         self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> BoxScore2:
+    ) -> BoxScoreNhlApi:
         """Full statistical information for a specified game, down to the team and player stat level, delivered live
         during the game, called per individual game.
 
@@ -135,7 +136,7 @@ class NhlV3Stats:
 
     def nhl_v3_stats_box_scores_by_date_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[BoxScore2]:
+    ) -> list[BoxScoreNhlApi]:
         """Full statistical information for a specified date for each game that took place, down to the team and player
         stat level, delivered after the game is complete.
 
@@ -158,7 +159,7 @@ class NhlV3Stats:
 
     def nhl_v3_stats_box_scores_by_date_live_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[BoxScore2]:
+    ) -> list[BoxScoreNhlApi]:
         """Full statistical information for a specified game, down to the team and player stat level, delivered live
         during the games, called for all games on a given date.
 
@@ -186,7 +187,7 @@ class NhlV3Stats:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BoxScore2]:
+    ) -> list[BoxScoreNhlApi]:
         """This method returns all box scores for a given date, but only returns player stats that have changed in the
         last X minutes as specified in your API call. By definition this is a live endpoint, not final.
 
@@ -211,7 +212,7 @@ class NhlV3Stats:
 
     def nhl_v3_stats_fantasy_points_by_date(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[FantasyGame3]:
+    ) -> list[FantasyGameNhlApi]:
         """Simple fantasy points awarded to each player who took part in a game on a given date.
 
         Args:
@@ -261,7 +262,7 @@ class NhlV3Stats:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[PlayerGame3]:
+    ) -> list[PlayerGameNhlApi]:
         """Specify a season, a player, and number of games (either an integer or <code>all</code>) to see all of their
         box score logs. Refreshed after their most recent game is complete.
 
@@ -286,7 +287,7 @@ class NhlV3Stats:
 
     def nhl_v3_stats_player_game_stats_by_date_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerGame3]:
+    ) -> list[PlayerGameNhlApi]:
         """Returns the box score statistical record for all involved players across all teams' games on a given date
         after each game has concluded.
 
@@ -309,7 +310,7 @@ class NhlV3Stats:
 
     def nhl_v3_stats_player_game_stats_by_date_live_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerGame3]:
+    ) -> list[PlayerGameNhlApi]:
         """Returns the box score statistical record for all involved players across a given date, updated live as the
         game takes place.
 
@@ -332,7 +333,7 @@ class NhlV3Stats:
 
     def nhl_v3_stats_player_season_stats(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerSeason4]:
+    ) -> list[PlayerSeasonNhlApi]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for all players for a
         given season.
 
@@ -360,7 +361,7 @@ class NhlV3Stats:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[PlayerSeason4]:
+    ) -> list[PlayerSeasonNhlApi]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for a given team's
         players in a given season.
 
@@ -384,7 +385,7 @@ class NhlV3Stats:
 
     def nhl_v3_stats_team_game_stats_by_date_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[TeamGame3]:
+    ) -> list[TeamGameNhlApi]:
         """Returns the box score statistical record team-wide (aggregated from all players) for a given team's game in a
         given week after the game has concluded.
 
@@ -407,7 +408,7 @@ class NhlV3Stats:
 
     def nhl_v3_stats_team_stats_allowed_by_position(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[TeamSeason3]:
+    ) -> list[TeamSeasonNhlApi]:
         """Aggregated season stats allowed by each team against a given position (e.g. C, LW.)
 
         Args:
@@ -437,8 +438,12 @@ class AsyncNhlV3Stats:
         self._with_raw_response = AsyncNhlV3StatsWithRawResponse(client, server, auth)
 
     async def nhl_v3_stats_box_score_final(
-        self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> BoxScore2:
+        self,
+        gameid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> BoxScoreNhlApi:
         """Full statistical information for a specified game, down to the team and player stat level, delivered after
         the game is complete.
 
@@ -461,8 +466,12 @@ class AsyncNhlV3Stats:
         )
 
     async def nhl_v3_stats_box_score_live_final(
-        self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> BoxScore2:
+        self,
+        gameid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> BoxScoreNhlApi:
         """Full statistical information for a specified game, down to the team and player stat level, delivered live
         during the game, called per individual game.
 
@@ -485,8 +494,8 @@ class AsyncNhlV3Stats:
         )
 
     async def nhl_v3_stats_box_scores_by_date_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[BoxScore2]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[BoxScoreNhlApi]:
         """Full statistical information for a specified date for each game that took place, down to the team and player
         stat level, delivered after the game is complete.
 
@@ -508,8 +517,8 @@ class AsyncNhlV3Stats:
         )
 
     async def nhl_v3_stats_box_scores_by_date_live_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[BoxScore2]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[BoxScoreNhlApi]:
         """Full statistical information for a specified game, down to the team and player stat level, delivered live
         during the games, called for all games on a given date.
 
@@ -536,8 +545,8 @@ class AsyncNhlV3Stats:
         minutes: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BoxScore2]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[BoxScoreNhlApi]:
         """This method returns all box scores for a given date, but only returns player stats that have changed in the
         last X minutes as specified in your API call. By definition this is a live endpoint, not final.
 
@@ -561,8 +570,8 @@ class AsyncNhlV3Stats:
         )
 
     async def nhl_v3_stats_fantasy_points_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[FantasyGame3]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[FantasyGameNhlApi]:
         """Simple fantasy points awarded to each player who took part in a game on a given date.
 
         Args:
@@ -583,7 +592,11 @@ class AsyncNhlV3Stats:
         )
 
     async def nhl_v3_stats_line_combinations_by_season(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[TeamLine]:
         """The line combinations - groups of skaters that play together - ordered and given by season.
 
@@ -611,8 +624,8 @@ class AsyncNhlV3Stats:
         numberofgames: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[PlayerGame3]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[PlayerGameNhlApi]:
         """Specify a season, a player, and number of games (either an integer or <code>all</code>) to see all of their
         box score logs. Refreshed after their most recent game is complete.
 
@@ -636,8 +649,8 @@ class AsyncNhlV3Stats:
         )
 
     async def nhl_v3_stats_player_game_stats_by_date_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerGame3]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[PlayerGameNhlApi]:
         """Returns the box score statistical record for all involved players across all teams' games on a given date
         after each game has concluded.
 
@@ -659,8 +672,8 @@ class AsyncNhlV3Stats:
         )
 
     async def nhl_v3_stats_player_game_stats_by_date_live_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerGame3]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[PlayerGameNhlApi]:
         """Returns the box score statistical record for all involved players across a given date, updated live as the
         game takes place.
 
@@ -682,8 +695,12 @@ class AsyncNhlV3Stats:
         )
 
     async def nhl_v3_stats_player_season_stats(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerSeason4]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[PlayerSeasonNhlApi]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for all players for a
         given season.
 
@@ -710,8 +727,8 @@ class AsyncNhlV3Stats:
         team: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[PlayerSeason4]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[PlayerSeasonNhlApi]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for a given team's
         players in a given season.
 
@@ -734,8 +751,8 @@ class AsyncNhlV3Stats:
         )
 
     async def nhl_v3_stats_team_game_stats_by_date_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[TeamGame3]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[TeamGameNhlApi]:
         """Returns the box score statistical record team-wide (aggregated from all players) for a given team's game in a
         given week after the game has concluded.
 
@@ -757,8 +774,12 @@ class AsyncNhlV3Stats:
         )
 
     async def nhl_v3_stats_team_stats_allowed_by_position(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[TeamSeason3]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[TeamSeasonNhlApi]:
         """Aggregated season stats allowed by each team against a given position (e.g. C, LW.)
 
         Args:
@@ -786,7 +807,7 @@ class AsyncNhlV3Stats:
 class NhlV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def nhl_v3_stats_box_score_final(
         self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[BoxScore2, NhlV3StatsBoxScoreFinalErrorBody]:
+    ) -> ApiResult[BoxScoreNhlApi, NhlV3StatsBoxScoreFinalErrorBody]:
         """Full statistical information for a specified game, down to the team and player stat level, delivered after
         the game is complete.
 
@@ -804,14 +825,14 @@ class NhlV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             url_template=self._server.default("/v3/nhl/stats/{format}/BoxScoreFinal/{gameid}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("gameid", gameid)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[BoxScore2],
+            decoder=json_decoder[BoxScoreNhlApi],
             error_mapper=nhl_v3_stats_box_score_final_error_mapper,
             request_options=request_options,
         )
 
     def nhl_v3_stats_box_score_live_final(
         self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[BoxScore2, NhlV3StatsBoxScoreLiveFinalErrorBody]:
+    ) -> ApiResult[BoxScoreNhlApi, NhlV3StatsBoxScoreLiveFinalErrorBody]:
         """Full statistical information for a specified game, down to the team and player stat level, delivered live
         during the game, called per individual game.
 
@@ -829,14 +850,14 @@ class NhlV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             url_template=self._server.default("/v3/nhl/stats/{format}/BoxScore/{gameid}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("gameid", gameid)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[BoxScore2],
+            decoder=json_decoder[BoxScoreNhlApi],
             error_mapper=nhl_v3_stats_box_score_live_final_error_mapper,
             request_options=request_options,
         )
 
     def nhl_v3_stats_box_scores_by_date_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[BoxScore2], NhlV3StatsBoxScoresByDateFinalErrorBody]:
+    ) -> ApiResult[list[BoxScoreNhlApi], NhlV3StatsBoxScoresByDateFinalErrorBody]:
         """Full statistical information for a specified date for each game that took place, down to the team and player
         stat level, delivered after the game is complete.
 
@@ -853,14 +874,14 @@ class NhlV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             url_template=self._server.default("/v3/nhl/stats/{format}/BoxScoresFinal/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BoxScore2]],
+            decoder=json_decoder[list[BoxScoreNhlApi]],
             error_mapper=nhl_v3_stats_box_scores_by_date_final_error_mapper,
             request_options=request_options,
         )
 
     def nhl_v3_stats_box_scores_by_date_live_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[BoxScore2], NhlV3StatsBoxScoresByDateLiveFinalErrorBody]:
+    ) -> ApiResult[list[BoxScoreNhlApi], NhlV3StatsBoxScoresByDateLiveFinalErrorBody]:
         """Full statistical information for a specified game, down to the team and player stat level, delivered live
         during the games, called for all games on a given date.
 
@@ -877,7 +898,7 @@ class NhlV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             url_template=self._server.default("/v3/nhl/stats/{format}/BoxScores/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BoxScore2]],
+            decoder=json_decoder[list[BoxScoreNhlApi]],
             error_mapper=nhl_v3_stats_box_scores_by_date_live_final_error_mapper,
             request_options=request_options,
         )
@@ -889,7 +910,7 @@ class NhlV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BoxScore2], NhlV3StatsBoxScoresDeltaByDateErrorBody]:
+    ) -> ApiResult[list[BoxScoreNhlApi], NhlV3StatsBoxScoresDeltaByDateErrorBody]:
         """This method returns all box scores for a given date, but only returns player stats that have changed in the
         last X minutes as specified in your API call. By definition this is a live endpoint, not final.
 
@@ -907,17 +928,19 @@ class NhlV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             http_method="GET",
             url_template=self._server.default("/v3/nhl/stats/{format}/BoxScoresDelta/{date}/{minutes}"),
             path_params=[
-                param[FormatOrStr]("format", format_), param[str]("date", date), param[str]("minutes", minutes)
+                param[FormatOrStr]("format", format_),
+                param[str]("date", date),
+                param[str]("minutes", minutes),
             ],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BoxScore2]],
+            decoder=json_decoder[list[BoxScoreNhlApi]],
             error_mapper=nhl_v3_stats_box_scores_delta_by_date_error_mapper,
             request_options=request_options,
         )
 
     def nhl_v3_stats_fantasy_points_by_date(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[FantasyGame3], NhlV3StatsFantasyPointsByDateErrorBody]:
+    ) -> ApiResult[list[FantasyGameNhlApi], NhlV3StatsFantasyPointsByDateErrorBody]:
         """Simple fantasy points awarded to each player who took part in a game on a given date.
 
         Args:
@@ -933,7 +956,7 @@ class NhlV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             url_template=self._server.default("/v3/nhl/stats/{format}/FantasyGameStatsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[FantasyGame3]],
+            decoder=json_decoder[list[FantasyGameNhlApi]],
             error_mapper=nhl_v3_stats_fantasy_points_by_date_error_mapper,
             request_options=request_options,
         )
@@ -969,7 +992,7 @@ class NhlV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[PlayerGame3], NhlV3StatsPlayerGameLogsBySeasonErrorBody]:
+    ) -> ApiResult[list[PlayerGameNhlApi], NhlV3StatsPlayerGameLogsBySeasonErrorBody]:
         """Specify a season, a player, and number of games (either an integer or <code>all</code>) to see all of their
         box score logs. Refreshed after their most recent game is complete.
 
@@ -995,14 +1018,14 @@ class NhlV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
                 param[str]("numberofgames", numberofgames),
             ],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[PlayerGame3]],
+            decoder=json_decoder[list[PlayerGameNhlApi]],
             error_mapper=nhl_v3_stats_player_game_logs_by_season_error_mapper,
             request_options=request_options,
         )
 
     def nhl_v3_stats_player_game_stats_by_date_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerGame3], NhlV3StatsPlayerGameStatsByDateFinalErrorBody]:
+    ) -> ApiResult[list[PlayerGameNhlApi], NhlV3StatsPlayerGameStatsByDateFinalErrorBody]:
         """Returns the box score statistical record for all involved players across all teams' games on a given date
         after each game has concluded.
 
@@ -1019,14 +1042,14 @@ class NhlV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             url_template=self._server.default("/v3/nhl/stats/{format}/PlayerGameStatsByDateFinal/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[PlayerGame3]],
+            decoder=json_decoder[list[PlayerGameNhlApi]],
             error_mapper=nhl_v3_stats_player_game_stats_by_date_final_error_mapper,
             request_options=request_options,
         )
 
     def nhl_v3_stats_player_game_stats_by_date_live_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerGame3], NhlV3StatsPlayerGameStatsByDateLiveFinalErrorBody]:
+    ) -> ApiResult[list[PlayerGameNhlApi], NhlV3StatsPlayerGameStatsByDateLiveFinalErrorBody]:
         """Returns the box score statistical record for all involved players across a given date, updated live as the
         game takes place.
 
@@ -1043,14 +1066,14 @@ class NhlV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             url_template=self._server.default("/v3/nhl/stats/{format}/PlayerGameStatsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[PlayerGame3]],
+            decoder=json_decoder[list[PlayerGameNhlApi]],
             error_mapper=nhl_v3_stats_player_game_stats_by_date_live_final_error_mapper,
             request_options=request_options,
         )
 
     def nhl_v3_stats_player_season_stats(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerSeason4], NhlV3StatsPlayerSeasonStatsErrorBody]:
+    ) -> ApiResult[list[PlayerSeasonNhlApi], NhlV3StatsPlayerSeasonStatsErrorBody]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for all players for a
         given season.
 
@@ -1067,7 +1090,7 @@ class NhlV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             url_template=self._server.default("/v3/nhl/stats/{format}/PlayerSeasonStats/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[PlayerSeason4]],
+            decoder=json_decoder[list[PlayerSeasonNhlApi]],
             error_mapper=nhl_v3_stats_player_season_stats_error_mapper,
             request_options=request_options,
         )
@@ -1079,7 +1102,7 @@ class NhlV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[PlayerSeason4], NhlV3StatsPlayerSeasonStatsByTeamErrorBody]:
+    ) -> ApiResult[list[PlayerSeasonNhlApi], NhlV3StatsPlayerSeasonStatsByTeamErrorBody]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for a given team's
         players in a given season.
 
@@ -1097,14 +1120,14 @@ class NhlV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             url_template=self._server.default("/v3/nhl/stats/{format}/PlayerSeasonStatsByTeam/{season}/{team}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season), param[str]("team", team)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[PlayerSeason4]],
+            decoder=json_decoder[list[PlayerSeasonNhlApi]],
             error_mapper=nhl_v3_stats_player_season_stats_by_team_error_mapper,
             request_options=request_options,
         )
 
     def nhl_v3_stats_team_game_stats_by_date_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[TeamGame3], NhlV3StatsTeamGameStatsByDateFinalErrorBody]:
+    ) -> ApiResult[list[TeamGameNhlApi], NhlV3StatsTeamGameStatsByDateFinalErrorBody]:
         """Returns the box score statistical record team-wide (aggregated from all players) for a given team's game in a
         given week after the game has concluded.
 
@@ -1121,14 +1144,14 @@ class NhlV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             url_template=self._server.default("/v3/nhl/stats/{format}/TeamGameStatsByDateFinal/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[TeamGame3]],
+            decoder=json_decoder[list[TeamGameNhlApi]],
             error_mapper=nhl_v3_stats_team_game_stats_by_date_final_error_mapper,
             request_options=request_options,
         )
 
     def nhl_v3_stats_team_stats_allowed_by_position(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[TeamSeason3], NhlV3StatsTeamStatsAllowedByPositionErrorBody]:
+    ) -> ApiResult[list[TeamSeasonNhlApi], NhlV3StatsTeamStatsAllowedByPositionErrorBody]:
         """Aggregated season stats allowed by each team against a given position (e.g. C, LW.)
 
         Args:
@@ -1144,7 +1167,7 @@ class NhlV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             url_template=self._server.default("/v3/nhl/stats/{format}/TeamStatsAllowedByPosition/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[TeamSeason3]],
+            decoder=json_decoder[list[TeamSeasonNhlApi]],
             error_mapper=nhl_v3_stats_team_stats_allowed_by_position_error_mapper,
             request_options=request_options,
         )
@@ -1152,8 +1175,12 @@ class NhlV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
 
 class AsyncNhlV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def nhl_v3_stats_box_score_final(
-        self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[BoxScore2, NhlV3StatsBoxScoreFinalErrorBody]:
+        self,
+        gameid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[BoxScoreNhlApi, NhlV3StatsBoxScoreFinalErrorBody]:
         """Full statistical information for a specified game, down to the team and player stat level, delivered after
         the game is complete.
 
@@ -1171,14 +1198,18 @@ class AsyncNhlV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             url_template=self._server.default("/v3/nhl/stats/{format}/BoxScoreFinal/{gameid}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("gameid", gameid)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[BoxScore2],
+            decoder=async_json_decoder[BoxScoreNhlApi],
             error_mapper=nhl_v3_stats_box_score_final_error_mapper,
             request_options=request_options,
         )
 
     async def nhl_v3_stats_box_score_live_final(
-        self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[BoxScore2, NhlV3StatsBoxScoreLiveFinalErrorBody]:
+        self,
+        gameid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[BoxScoreNhlApi, NhlV3StatsBoxScoreLiveFinalErrorBody]:
         """Full statistical information for a specified game, down to the team and player stat level, delivered live
         during the game, called per individual game.
 
@@ -1196,14 +1227,14 @@ class AsyncNhlV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             url_template=self._server.default("/v3/nhl/stats/{format}/BoxScore/{gameid}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("gameid", gameid)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[BoxScore2],
+            decoder=async_json_decoder[BoxScoreNhlApi],
             error_mapper=nhl_v3_stats_box_score_live_final_error_mapper,
             request_options=request_options,
         )
 
     async def nhl_v3_stats_box_scores_by_date_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[BoxScore2], NhlV3StatsBoxScoresByDateFinalErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[BoxScoreNhlApi], NhlV3StatsBoxScoresByDateFinalErrorBody]:
         """Full statistical information for a specified date for each game that took place, down to the team and player
         stat level, delivered after the game is complete.
 
@@ -1220,14 +1251,14 @@ class AsyncNhlV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             url_template=self._server.default("/v3/nhl/stats/{format}/BoxScoresFinal/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BoxScore2]],
+            decoder=async_json_decoder[list[BoxScoreNhlApi]],
             error_mapper=nhl_v3_stats_box_scores_by_date_final_error_mapper,
             request_options=request_options,
         )
 
     async def nhl_v3_stats_box_scores_by_date_live_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[BoxScore2], NhlV3StatsBoxScoresByDateLiveFinalErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[BoxScoreNhlApi], NhlV3StatsBoxScoresByDateLiveFinalErrorBody]:
         """Full statistical information for a specified game, down to the team and player stat level, delivered live
         during the games, called for all games on a given date.
 
@@ -1244,7 +1275,7 @@ class AsyncNhlV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             url_template=self._server.default("/v3/nhl/stats/{format}/BoxScores/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BoxScore2]],
+            decoder=async_json_decoder[list[BoxScoreNhlApi]],
             error_mapper=nhl_v3_stats_box_scores_by_date_live_final_error_mapper,
             request_options=request_options,
         )
@@ -1255,8 +1286,8 @@ class AsyncNhlV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         minutes: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BoxScore2], NhlV3StatsBoxScoresDeltaByDateErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[BoxScoreNhlApi], NhlV3StatsBoxScoresDeltaByDateErrorBody]:
         """This method returns all box scores for a given date, but only returns player stats that have changed in the
         last X minutes as specified in your API call. By definition this is a live endpoint, not final.
 
@@ -1274,17 +1305,19 @@ class AsyncNhlV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             http_method="GET",
             url_template=self._server.default("/v3/nhl/stats/{format}/BoxScoresDelta/{date}/{minutes}"),
             path_params=[
-                param[FormatOrStr]("format", format_), param[str]("date", date), param[str]("minutes", minutes)
+                param[FormatOrStr]("format", format_),
+                param[str]("date", date),
+                param[str]("minutes", minutes),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BoxScore2]],
+            decoder=async_json_decoder[list[BoxScoreNhlApi]],
             error_mapper=nhl_v3_stats_box_scores_delta_by_date_error_mapper,
             request_options=request_options,
         )
 
     async def nhl_v3_stats_fantasy_points_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[FantasyGame3], NhlV3StatsFantasyPointsByDateErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[FantasyGameNhlApi], NhlV3StatsFantasyPointsByDateErrorBody]:
         """Simple fantasy points awarded to each player who took part in a game on a given date.
 
         Args:
@@ -1300,13 +1333,17 @@ class AsyncNhlV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             url_template=self._server.default("/v3/nhl/stats/{format}/FantasyGameStatsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[FantasyGame3]],
+            decoder=async_json_decoder[list[FantasyGameNhlApi]],
             error_mapper=nhl_v3_stats_fantasy_points_by_date_error_mapper,
             request_options=request_options,
         )
 
     async def nhl_v3_stats_line_combinations_by_season(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[TeamLine], NhlV3StatsLineCombinationsBySeasonErrorBody]:
         """The line combinations - groups of skaters that play together - ordered and given by season.
 
@@ -1335,8 +1372,8 @@ class AsyncNhlV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         numberofgames: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[PlayerGame3], NhlV3StatsPlayerGameLogsBySeasonErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[PlayerGameNhlApi], NhlV3StatsPlayerGameLogsBySeasonErrorBody]:
         """Specify a season, a player, and number of games (either an integer or <code>all</code>) to see all of their
         box score logs. Refreshed after their most recent game is complete.
 
@@ -1362,14 +1399,14 @@ class AsyncNhlV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
                 param[str]("numberofgames", numberofgames),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[PlayerGame3]],
+            decoder=async_json_decoder[list[PlayerGameNhlApi]],
             error_mapper=nhl_v3_stats_player_game_logs_by_season_error_mapper,
             request_options=request_options,
         )
 
     async def nhl_v3_stats_player_game_stats_by_date_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerGame3], NhlV3StatsPlayerGameStatsByDateFinalErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[PlayerGameNhlApi], NhlV3StatsPlayerGameStatsByDateFinalErrorBody]:
         """Returns the box score statistical record for all involved players across all teams' games on a given date
         after each game has concluded.
 
@@ -1386,14 +1423,14 @@ class AsyncNhlV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             url_template=self._server.default("/v3/nhl/stats/{format}/PlayerGameStatsByDateFinal/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[PlayerGame3]],
+            decoder=async_json_decoder[list[PlayerGameNhlApi]],
             error_mapper=nhl_v3_stats_player_game_stats_by_date_final_error_mapper,
             request_options=request_options,
         )
 
     async def nhl_v3_stats_player_game_stats_by_date_live_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerGame3], NhlV3StatsPlayerGameStatsByDateLiveFinalErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[PlayerGameNhlApi], NhlV3StatsPlayerGameStatsByDateLiveFinalErrorBody]:
         """Returns the box score statistical record for all involved players across a given date, updated live as the
         game takes place.
 
@@ -1410,14 +1447,18 @@ class AsyncNhlV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             url_template=self._server.default("/v3/nhl/stats/{format}/PlayerGameStatsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[PlayerGame3]],
+            decoder=async_json_decoder[list[PlayerGameNhlApi]],
             error_mapper=nhl_v3_stats_player_game_stats_by_date_live_final_error_mapper,
             request_options=request_options,
         )
 
     async def nhl_v3_stats_player_season_stats(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerSeason4], NhlV3StatsPlayerSeasonStatsErrorBody]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[PlayerSeasonNhlApi], NhlV3StatsPlayerSeasonStatsErrorBody]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for all players for a
         given season.
 
@@ -1434,7 +1475,7 @@ class AsyncNhlV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             url_template=self._server.default("/v3/nhl/stats/{format}/PlayerSeasonStats/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[PlayerSeason4]],
+            decoder=async_json_decoder[list[PlayerSeasonNhlApi]],
             error_mapper=nhl_v3_stats_player_season_stats_error_mapper,
             request_options=request_options,
         )
@@ -1445,8 +1486,8 @@ class AsyncNhlV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         team: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[PlayerSeason4], NhlV3StatsPlayerSeasonStatsByTeamErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[PlayerSeasonNhlApi], NhlV3StatsPlayerSeasonStatsByTeamErrorBody]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for a given team's
         players in a given season.
 
@@ -1464,14 +1505,14 @@ class AsyncNhlV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             url_template=self._server.default("/v3/nhl/stats/{format}/PlayerSeasonStatsByTeam/{season}/{team}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season), param[str]("team", team)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[PlayerSeason4]],
+            decoder=async_json_decoder[list[PlayerSeasonNhlApi]],
             error_mapper=nhl_v3_stats_player_season_stats_by_team_error_mapper,
             request_options=request_options,
         )
 
     async def nhl_v3_stats_team_game_stats_by_date_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[TeamGame3], NhlV3StatsTeamGameStatsByDateFinalErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[TeamGameNhlApi], NhlV3StatsTeamGameStatsByDateFinalErrorBody]:
         """Returns the box score statistical record team-wide (aggregated from all players) for a given team's game in a
         given week after the game has concluded.
 
@@ -1488,14 +1529,18 @@ class AsyncNhlV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             url_template=self._server.default("/v3/nhl/stats/{format}/TeamGameStatsByDateFinal/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[TeamGame3]],
+            decoder=async_json_decoder[list[TeamGameNhlApi]],
             error_mapper=nhl_v3_stats_team_game_stats_by_date_final_error_mapper,
             request_options=request_options,
         )
 
     async def nhl_v3_stats_team_stats_allowed_by_position(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[TeamSeason3], NhlV3StatsTeamStatsAllowedByPositionErrorBody]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[TeamSeasonNhlApi], NhlV3StatsTeamStatsAllowedByPositionErrorBody]:
         """Aggregated season stats allowed by each team against a given position (e.g. C, LW.)
 
         Args:
@@ -1511,7 +1556,7 @@ class AsyncNhlV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             url_template=self._server.default("/v3/nhl/stats/{format}/TeamStatsAllowedByPosition/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[TeamSeason3]],
+            decoder=async_json_decoder[list[TeamSeasonNhlApi]],
             error_mapper=nhl_v3_stats_team_stats_allowed_by_position_error_mapper,
             request_options=request_options,
         )

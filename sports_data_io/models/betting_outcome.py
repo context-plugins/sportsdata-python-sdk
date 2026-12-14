@@ -4,7 +4,7 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
-from .sportsbook1 import Sportsbook1, Sportsbook1Dict
+from .sportsbook_variant_buopci import SportsbookVariantBuopci, SportsbookVariantBuopciDict
 
 
 class BettingOutcome(SdkBaseModel):
@@ -14,7 +14,7 @@ class BettingOutcome(SdkBaseModel):
     betting_market_id: OptionalNullable[int] = Field(default=UNSET, alias="BettingMarketID")
     """The unique ID associated with the betting market"""
 
-    sports_book: Optional[Sportsbook1] = Field(default=UNSET, alias="SportsBook")
+    sports_book: Optional[SportsbookVariantBuopci] = Field(default=UNSET, alias="SportsBook")
     """Name of sportsbook"""
 
     betting_outcome_type_id: OptionalNullable[int] = Field(default=UNSET, alias="BettingOutcomeTypeID")
@@ -81,7 +81,7 @@ class BettingOutcome(SdkBaseModel):
 class BettingOutcomeDict(TypedDict):
     betting_outcome_id: NotRequired[int | None]
     betting_market_id: NotRequired[int | None]
-    sports_book: NotRequired[Sportsbook1Dict]
+    sports_book: NotRequired[SportsbookVariantBuopciDict]
     betting_outcome_type_id: NotRequired[int | None]
     betting_outcome_type: NotRequired[str | None]
     payout_american: NotRequired[int | None]

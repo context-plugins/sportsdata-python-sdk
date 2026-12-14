@@ -6,6 +6,7 @@ from ..core import (
     ApiResult,
     AsyncAnySchemes,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -239,7 +240,7 @@ class AsyncNflV3PlayByPlay:
         hometeam: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> PlayByPlay:
         """Each invididual play, its type and outcome, complete with player and team stats down to the play level,
         delivered final (after the game ends), called by team.
@@ -272,7 +273,7 @@ class AsyncNflV3PlayByPlay:
         hometeam: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> PlayByPlay:
         """Each invididual play, its type and outcome, complete with player and team stats down to the play level,
         delivered live in real-time, called by team.
@@ -299,7 +300,11 @@ class AsyncNflV3PlayByPlay:
         )
 
     async def nfl_v3_pbp_play_by_play_final(
-        self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        gameid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> PlayByPlay:
         """Each invididual play, its type and outcome, complete with player and team stats down to the play level,
         delivered final (after the game ends), called by team.
@@ -323,7 +328,11 @@ class AsyncNflV3PlayByPlay:
         )
 
     async def nfl_v3_pbp_play_by_play_live_final(
-        self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        gameid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> PlayByPlay:
         """Each invididual play, its type and outcome, complete with player and team stats down to the play level,
         delivered live in real-time, called by game.
@@ -353,7 +362,7 @@ class AsyncNflV3PlayByPlay:
         minutes: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[PlayByPlay]:
         """This method returns all play-by-plays for a given season and week, but only returnsplays that have changed in
         the last X minutes as specified in your API call. by definition this is a live endpoint, not final.
@@ -385,7 +394,7 @@ class AsyncNflV3PlayByPlay:
         numberofplays: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[PlayByPlay]:
         """Gets simulated live play-by-play of NFL games, covering the Conference Championship games on January 21,
         2018.
@@ -620,7 +629,7 @@ class AsyncNflV3PlayByPlayWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         hometeam: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[PlayByPlay, NflV3PbpPlayByPlayByTeamFinalErrorBody]:
         """Each invididual play, its type and outcome, complete with player and team stats down to the play level,
         delivered final (after the game ends), called by team.
@@ -659,7 +668,7 @@ class AsyncNflV3PlayByPlayWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         hometeam: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[PlayByPlay, NflV3PbpPlayByPlayByTeamLiveFinalErrorBody]:
         """Each invididual play, its type and outcome, complete with player and team stats down to the play level,
         delivered live in real-time, called by team.
@@ -692,7 +701,11 @@ class AsyncNflV3PlayByPlayWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         )
 
     async def nfl_v3_pbp_play_by_play_final(
-        self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        gameid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[PlayByPlay, NflV3PbpPlayByPlayFinalErrorBody]:
         """Each invididual play, its type and outcome, complete with player and team stats down to the play level,
         delivered final (after the game ends), called by team.
@@ -717,7 +730,11 @@ class AsyncNflV3PlayByPlayWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         )
 
     async def nfl_v3_pbp_play_by_play_live_final(
-        self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        gameid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[PlayByPlay, NflV3PbpPlayByPlayLiveFinalErrorBody]:
         """Each invididual play, its type and outcome, complete with player and team stats down to the play level,
         delivered live in real-time, called by game.
@@ -748,7 +765,7 @@ class AsyncNflV3PlayByPlayWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         minutes: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[PlayByPlay], NflV3PbpPlayByPlayDeltaErrorBody]:
         """This method returns all play-by-plays for a given season and week, but only returnsplays that have changed in
         the last X minutes as specified in your API call. by definition this is a live endpoint, not final.
@@ -786,7 +803,7 @@ class AsyncNflV3PlayByPlayWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         numberofplays: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[PlayByPlay], NflV3PbpPlayByPlaySimulationErrorBody]:
         """Gets simulated live play-by-play of NFL games, covering the Conference Championship games on January 21,
         2018.

@@ -6,6 +6,7 @@ from ..core import (
     ApiResult,
     AsyncAnySchemes,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -109,20 +110,20 @@ from ..errors.nba_v3_scores_transactions_error import (
 )
 from ..models.enums.format import Format, FormatOrStr
 from ..models.game import Game
-from ..models.news import News
-from ..models.player1 import Player1
-from ..models.player_basic1 import PlayerBasic1
-from ..models.referee1 import Referee1
-from ..models.schedule_basic1 import ScheduleBasic1
-from ..models.score_basic1 import ScoreBasic1
+from ..models.news_nba_api import NewsNbaApi
+from ..models.player_basic_nba_api import PlayerBasicNbaApi
+from ..models.player_nba_api import PlayerNbaApi
+from ..models.referee_nba_api import RefereeNbaApi
+from ..models.schedule_basic_nba_api import ScheduleBasicNbaApi
+from ..models.score_basic_nba_api import ScoreBasicNbaApi
 from ..models.season import Season
-from ..models.stadium1 import Stadium1
-from ..models.standing1 import Standing1
-from ..models.team1 import Team1
-from ..models.team_depth_chart1 import TeamDepthChart1
-from ..models.team_game1 import TeamGame1
-from ..models.team_season1 import TeamSeason1
-from ..models.transaction import Transaction
+from ..models.stadium_nba_api import StadiumNbaApi
+from ..models.standing_nba_api import StandingNbaApi
+from ..models.team_depth_chart_nba_api import TeamDepthChartNbaApi
+from ..models.team_game_nba_api import TeamGameNbaApi
+from ..models.team_nba_api import TeamNbaApi
+from ..models.team_season_nba_api import TeamSeasonNbaApi
+from ..models.transaction_nba_api import TransactionNbaApi
 from ..server.server import Server
 
 
@@ -154,7 +155,7 @@ class NbaV3Scores:
 
     def nba_v3_scores_depth_charts(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[TeamDepthChart1]:
+    ) -> list[TeamDepthChartNbaApi]:
         """Returns the full list of NBA Depth Charts as of the time of the call.
 
         Args:
@@ -219,7 +220,7 @@ class NbaV3Scores:
 
     def nba_v3_scores_games_basic_by_date_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[ScoreBasic1]:
+    ) -> list[ScoreBasicNbaApi]:
         """A slimmed-down score endpoint, giving just the quarter scores and final score, for simple applications.
 
         Args:
@@ -241,7 +242,7 @@ class NbaV3Scores:
 
     def nba_v3_scores_games_basic_by_date_live_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[ScoreBasic1]:
+    ) -> list[ScoreBasicNbaApi]:
         """This endpoint simply delivers the quarter, time, quarter scores, and total score live; no gameday info is
         provided.
 
@@ -264,7 +265,7 @@ class NbaV3Scores:
 
     def nba_v3_scores_news(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[News]:
+    ) -> list[NewsNbaApi]:
         """Basic RotoBaller news feed, with limited stories available - usually 0-1 stories per day. Ideal for test
         purposes.
 
@@ -282,7 +283,7 @@ class NbaV3Scores:
 
     def nba_v3_scores_news_by_date(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[News]:
+    ) -> list[NewsNbaApi]:
         """Basic RotoBaller news feed, with limited stories available - usually 0-1 stories per day. Ideal for test
         purposes.
 
@@ -303,7 +304,7 @@ class NbaV3Scores:
 
     def nba_v3_scores_player_details_by_active(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Player1]:
+    ) -> list[PlayerNbaApi]:
         """Full player bio and details, including injury notes, for all active players.
 
         Args:
@@ -324,7 +325,7 @@ class NbaV3Scores:
 
     def nba_v3_scores_player_details_by_free_agent(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Player1]:
+    ) -> list[PlayerNbaApi]:
         """Full player bio and details, including injury notes, for all available free agents unattached to a team.
 
         Args:
@@ -345,7 +346,7 @@ class NbaV3Scores:
 
     def nba_v3_scores_player_details_by_team(
         self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Player1]:
+    ) -> list[PlayerNbaApi]:
         """Full player bio and details, including injury notes, for all available players by team.
 
         Args:
@@ -367,7 +368,7 @@ class NbaV3Scores:
 
     def nba_v3_scores_player_profiles_by_active(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerBasic1]:
+    ) -> list[PlayerBasicNbaApi]:
         """Player profiles include basic biographical information, position, college, and current team (if attached to a
         team.) This returns all players currently active.
 
@@ -389,7 +390,7 @@ class NbaV3Scores:
 
     def nba_v3_scores_player_profiles_by_free_agent(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerBasic1]:
+    ) -> list[PlayerBasicNbaApi]:
         """Player profiles include basic biographical information, position, college, and current team (if attached to a
         team.) This returns all free agents not currently attached to a team.
 
@@ -411,7 +412,7 @@ class NbaV3Scores:
 
     def nba_v3_scores_players_profiles_by_team(
         self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerBasic1]:
+    ) -> list[PlayerBasicNbaApi]:
         """Roster information for a given team. Player profiles include basic biographical information, position,
         college, and current team (if attached to a team.) Specify a team tricode parameter to receive all players
         currently on that team.
@@ -435,7 +436,7 @@ class NbaV3Scores:
 
     def nba_v3_scores_referees(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Referee1]:
+    ) -> list[RefereeNbaApi]:
         """Returns the full list of NBA Referees.
 
         Args:
@@ -475,7 +476,7 @@ class NbaV3Scores:
 
     def nba_v3_scores_schedules_basic(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[ScheduleBasic1]:
+    ) -> list[ScheduleBasicNbaApi]:
         """A lightweight schedule endpoint without gameday information. Home and away teams, the date and time of the
         game, and season type, week etc. are included. Ideal for the most basic information required to build a
         schedule.
@@ -520,7 +521,7 @@ class NbaV3Scores:
 
     def nba_v3_scores_stadiums(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Stadium1]:
+    ) -> list[StadiumNbaApi]:
         """Returns all stadiums in the league with capacity, surface, latitude/longitude, city and state (and where
         applicable country.)
 
@@ -538,7 +539,7 @@ class NbaV3Scores:
 
     def nba_v3_scores_standings(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Standing1]:
+    ) -> list[StandingNbaApi]:
         """Includes regular season standings in division and conference, from which postseason seeding can be derived.
 
         Args:
@@ -564,7 +565,7 @@ class NbaV3Scores:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[TeamGame1]:
+    ) -> list[TeamGameNbaApi]:
         """Game by game log of total team statistics.
 
         Args:
@@ -588,7 +589,7 @@ class NbaV3Scores:
 
     def nba_v3_scores_team_game_stats_by_date_live_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[TeamGame1]:
+    ) -> list[TeamGameNbaApi]:
         """Returns the box score statistical record team-wide (aggregated from all players) for all games on a given
         date, both live and post-game.
 
@@ -611,7 +612,7 @@ class NbaV3Scores:
 
     def nba_v3_scores_team_profiles_all(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Team1]:
+    ) -> list[TeamNbaApi]:
         """Full team information: team name and city, conference and division, and colors. Also contains basic fantasy
         info such as IDs as well as full stadium data. This endpoint returns all teams regardless of current active
         status.
@@ -632,7 +633,7 @@ class NbaV3Scores:
 
     def nba_v3_scores_team_profiles_by_active(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Team1]:
+    ) -> list[TeamNbaApi]:
         """Full team information: team name and city, conference and division, and colors. Also contains basic fantasy
         info such as IDs as well as full stadium data. This endpoint returns the teams currently active in the league.
 
@@ -654,7 +655,7 @@ class NbaV3Scores:
 
     def nba_v3_scores_team_profiles_by_season(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Team1]:
+    ) -> list[TeamNbaApi]:
         """Full team information: team name and city, conference and division, and colors. Also contains basic fantasy
         info such as IDs as well as full stadium data. This endpoint returns the active teams for a given season.
 
@@ -678,7 +679,7 @@ class NbaV3Scores:
 
     def nba_v3_scores_team_season_stats(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[TeamSeason1]:
+    ) -> list[TeamSeasonNbaApi]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for all teams
         (aggregated from all players) for a given season.
 
@@ -701,7 +702,7 @@ class NbaV3Scores:
 
     def nba_v3_scores_transactions(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Transaction]:
+    ) -> list[TransactionNbaApi]:
         """A list of transactions, such as player trades, injuries, assignments etc., delivered by date.
 
         Args:
@@ -729,7 +730,7 @@ class AsyncNbaV3Scores:
         self._with_raw_response = AsyncNbaV3ScoresWithRawResponse(client, server, auth)
 
     async def nba_v3_scores_are_games_in_progress(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> bool:
         """Returns <code>true</code> if there is at least one game being played at the time of the request or
         <code>false</code> if there are none.
@@ -751,8 +752,8 @@ class AsyncNbaV3Scores:
         )
 
     async def nba_v3_scores_depth_charts(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[TeamDepthChart1]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[TeamDepthChartNbaApi]:
         """Returns the full list of NBA Depth Charts as of the time of the call.
 
         Args:
@@ -770,7 +771,7 @@ class AsyncNbaV3Scores:
         )
 
     async def nba_v3_scores_games_by_date_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> list[Game]:
         """Full scores and gameday info, including referee, infotainment odds, as well as all of the quarter scores and
         full-time score, delivered as the game ends.
@@ -793,7 +794,7 @@ class AsyncNbaV3Scores:
         )
 
     async def nba_v3_scores_games_by_date_live_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> list[Game]:
         """Full scores and gameday info delivered live and post-game. Live data includes half and score info. Gameday
         info includes TV channel etc
@@ -816,8 +817,8 @@ class AsyncNbaV3Scores:
         )
 
     async def nba_v3_scores_games_basic_by_date_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[ScoreBasic1]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[ScoreBasicNbaApi]:
         """A slimmed-down score endpoint, giving just the quarter scores and final score, for simple applications.
 
         Args:
@@ -838,8 +839,8 @@ class AsyncNbaV3Scores:
         )
 
     async def nba_v3_scores_games_basic_by_date_live_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[ScoreBasic1]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[ScoreBasicNbaApi]:
         """This endpoint simply delivers the quarter, time, quarter scores, and total score live; no gameday info is
         provided.
 
@@ -861,8 +862,8 @@ class AsyncNbaV3Scores:
         )
 
     async def nba_v3_scores_news(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[News]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[NewsNbaApi]:
         """Basic RotoBaller news feed, with limited stories available - usually 0-1 stories per day. Ideal for test
         purposes.
 
@@ -881,8 +882,8 @@ class AsyncNbaV3Scores:
         )
 
     async def nba_v3_scores_news_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[News]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[NewsNbaApi]:
         """Basic RotoBaller news feed, with limited stories available - usually 0-1 stories per day. Ideal for test
         purposes.
 
@@ -904,8 +905,8 @@ class AsyncNbaV3Scores:
         )
 
     async def nba_v3_scores_player_details_by_active(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Player1]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[PlayerNbaApi]:
         """Full player bio and details, including injury notes, for all active players.
 
         Args:
@@ -925,8 +926,8 @@ class AsyncNbaV3Scores:
         )
 
     async def nba_v3_scores_player_details_by_free_agent(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Player1]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[PlayerNbaApi]:
         """Full player bio and details, including injury notes, for all available free agents unattached to a team.
 
         Args:
@@ -946,8 +947,8 @@ class AsyncNbaV3Scores:
         )
 
     async def nba_v3_scores_player_details_by_team(
-        self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Player1]:
+        self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[PlayerNbaApi]:
         """Full player bio and details, including injury notes, for all available players by team.
 
         Args:
@@ -968,8 +969,8 @@ class AsyncNbaV3Scores:
         )
 
     async def nba_v3_scores_player_profiles_by_active(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerBasic1]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[PlayerBasicNbaApi]:
         """Player profiles include basic biographical information, position, college, and current team (if attached to a
         team.) This returns all players currently active.
 
@@ -990,8 +991,8 @@ class AsyncNbaV3Scores:
         )
 
     async def nba_v3_scores_player_profiles_by_free_agent(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerBasic1]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[PlayerBasicNbaApi]:
         """Player profiles include basic biographical information, position, college, and current team (if attached to a
         team.) This returns all free agents not currently attached to a team.
 
@@ -1012,8 +1013,8 @@ class AsyncNbaV3Scores:
         )
 
     async def nba_v3_scores_players_profiles_by_team(
-        self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerBasic1]:
+        self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[PlayerBasicNbaApi]:
         """Roster information for a given team. Player profiles include basic biographical information, position,
         college, and current team (if attached to a team.) Specify a team tricode parameter to receive all players
         currently on that team.
@@ -1036,8 +1037,8 @@ class AsyncNbaV3Scores:
         )
 
     async def nba_v3_scores_referees(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Referee1]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[RefereeNbaApi]:
         """Returns the full list of NBA Referees.
 
         Args:
@@ -1055,7 +1056,11 @@ class AsyncNbaV3Scores:
         )
 
     async def nba_v3_scores_schedules(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[Game]:
         """Home and away teams, date and time, season type and week etc. are included. Also includes gameday
         information. This includes full stadium information (capacity, lat/long, surface etc.), top-line betting
@@ -1080,8 +1085,12 @@ class AsyncNbaV3Scores:
         )
 
     async def nba_v3_scores_schedules_basic(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[ScheduleBasic1]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[ScheduleBasicNbaApi]:
         """A lightweight schedule endpoint without gameday information. Home and away teams, the date and time of the
         game, and season type, week etc. are included. Ideal for the most basic information required to build a
         schedule.
@@ -1105,7 +1114,7 @@ class AsyncNbaV3Scores:
         )
 
     async def nba_v3_scores_season_current(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> Season:
         """Year of the current season. This value changes at the start of the new league year. For leagues that run over
         two years, this is the year the season starts, not ends.
@@ -1125,8 +1134,8 @@ class AsyncNbaV3Scores:
         )
 
     async def nba_v3_scores_stadiums(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Stadium1]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[StadiumNbaApi]:
         """Returns all stadiums in the league with capacity, surface, latitude/longitude, city and state (and where
         applicable country.)
 
@@ -1145,8 +1154,12 @@ class AsyncNbaV3Scores:
         )
 
     async def nba_v3_scores_standings(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Standing1]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[StandingNbaApi]:
         """Includes regular season standings in division and conference, from which postseason seeding can be derived.
 
         Args:
@@ -1173,8 +1186,8 @@ class AsyncNbaV3Scores:
         numberofgames: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[TeamGame1]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[TeamGameNbaApi]:
         """Game by game log of total team statistics.
 
         Args:
@@ -1197,8 +1210,8 @@ class AsyncNbaV3Scores:
         )
 
     async def nba_v3_scores_team_game_stats_by_date_live_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[TeamGame1]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[TeamGameNbaApi]:
         """Returns the box score statistical record team-wide (aggregated from all players) for all games on a given
         date, both live and post-game.
 
@@ -1220,8 +1233,8 @@ class AsyncNbaV3Scores:
         )
 
     async def nba_v3_scores_team_profiles_all(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Team1]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[TeamNbaApi]:
         """Full team information: team name and city, conference and division, and colors. Also contains basic fantasy
         info such as IDs as well as full stadium data. This endpoint returns all teams regardless of current active
         status.
@@ -1243,8 +1256,8 @@ class AsyncNbaV3Scores:
         )
 
     async def nba_v3_scores_team_profiles_by_active(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Team1]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[TeamNbaApi]:
         """Full team information: team name and city, conference and division, and colors. Also contains basic fantasy
         info such as IDs as well as full stadium data. This endpoint returns the teams currently active in the league.
 
@@ -1265,8 +1278,12 @@ class AsyncNbaV3Scores:
         )
 
     async def nba_v3_scores_team_profiles_by_season(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Team1]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[TeamNbaApi]:
         """Full team information: team name and city, conference and division, and colors. Also contains basic fantasy
         info such as IDs as well as full stadium data. This endpoint returns the active teams for a given season.
 
@@ -1289,8 +1306,12 @@ class AsyncNbaV3Scores:
         )
 
     async def nba_v3_scores_team_season_stats(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[TeamSeason1]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[TeamSeasonNbaApi]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for all teams
         (aggregated from all players) for a given season.
 
@@ -1312,8 +1333,8 @@ class AsyncNbaV3Scores:
         )
 
     async def nba_v3_scores_transactions(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Transaction]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[TransactionNbaApi]:
         """A list of transactions, such as player trades, injuries, assignments etc., delivered by date.
 
         Args:
@@ -1364,7 +1385,7 @@ class NbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
 
     def nba_v3_scores_depth_charts(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[TeamDepthChart1], NbaV3ScoresDepthChartsErrorBody]:
+    ) -> ApiResult[list[TeamDepthChartNbaApi], NbaV3ScoresDepthChartsErrorBody]:
         """Returns the full list of NBA Depth Charts as of the time of the call.
 
         Args:
@@ -1379,7 +1400,7 @@ class NbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/nba/scores/{format}/DepthCharts"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[TeamDepthChart1]],
+            decoder=json_decoder[list[TeamDepthChartNbaApi]],
             error_mapper=nba_v3_scores_depth_charts_error_mapper,
             request_options=request_options,
         )
@@ -1434,7 +1455,7 @@ class NbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
 
     def nba_v3_scores_games_basic_by_date_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[ScoreBasic1], NbaV3ScoresGamesBasicByDateFinalErrorBody]:
+    ) -> ApiResult[list[ScoreBasicNbaApi], NbaV3ScoresGamesBasicByDateFinalErrorBody]:
         """A slimmed-down score endpoint, giving just the quarter scores and final score, for simple applications.
 
         Args:
@@ -1450,14 +1471,14 @@ class NbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/nba/scores/{format}/ScoresBasicFinal/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[ScoreBasic1]],
+            decoder=json_decoder[list[ScoreBasicNbaApi]],
             error_mapper=nba_v3_scores_games_basic_by_date_final_error_mapper,
             request_options=request_options,
         )
 
     def nba_v3_scores_games_basic_by_date_live_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[ScoreBasic1], NbaV3ScoresGamesBasicByDateLiveFinalErrorBody]:
+    ) -> ApiResult[list[ScoreBasicNbaApi], NbaV3ScoresGamesBasicByDateLiveFinalErrorBody]:
         """This endpoint simply delivers the quarter, time, quarter scores, and total score live; no gameday info is
         provided.
 
@@ -1474,14 +1495,14 @@ class NbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/nba/scores/{format}/ScoresBasic/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[ScoreBasic1]],
+            decoder=json_decoder[list[ScoreBasicNbaApi]],
             error_mapper=nba_v3_scores_games_basic_by_date_live_final_error_mapper,
             request_options=request_options,
         )
 
     def nba_v3_scores_news(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[News], NbaV3ScoresNewsErrorBody]:
+    ) -> ApiResult[list[NewsNbaApi], NbaV3ScoresNewsErrorBody]:
         """Basic RotoBaller news feed, with limited stories available - usually 0-1 stories per day. Ideal for test
         purposes.
 
@@ -1497,14 +1518,14 @@ class NbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/nba/scores/{format}/News"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[News]],
+            decoder=json_decoder[list[NewsNbaApi]],
             error_mapper=nba_v3_scores_news_error_mapper,
             request_options=request_options,
         )
 
     def nba_v3_scores_news_by_date(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[News], NbaV3ScoresNewsByDateErrorBody]:
+    ) -> ApiResult[list[NewsNbaApi], NbaV3ScoresNewsByDateErrorBody]:
         """Basic RotoBaller news feed, with limited stories available - usually 0-1 stories per day. Ideal for test
         purposes.
 
@@ -1521,14 +1542,14 @@ class NbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/nba/scores/{format}/NewsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[News]],
+            decoder=json_decoder[list[NewsNbaApi]],
             error_mapper=nba_v3_scores_news_by_date_error_mapper,
             request_options=request_options,
         )
 
     def nba_v3_scores_player_details_by_active(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Player1], NbaV3ScoresPlayerDetailsByActiveErrorBody]:
+    ) -> ApiResult[list[PlayerNbaApi], NbaV3ScoresPlayerDetailsByActiveErrorBody]:
         """Full player bio and details, including injury notes, for all active players.
 
         Args:
@@ -1543,14 +1564,14 @@ class NbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/nba/scores/{format}/Players"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Player1]],
+            decoder=json_decoder[list[PlayerNbaApi]],
             error_mapper=nba_v3_scores_player_details_by_active_error_mapper,
             request_options=request_options,
         )
 
     def nba_v3_scores_player_details_by_free_agent(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Player1], NbaV3ScoresPlayerDetailsByFreeAgentErrorBody]:
+    ) -> ApiResult[list[PlayerNbaApi], NbaV3ScoresPlayerDetailsByFreeAgentErrorBody]:
         """Full player bio and details, including injury notes, for all available free agents unattached to a team.
 
         Args:
@@ -1565,14 +1586,14 @@ class NbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/nba/scores/{format}/FreeAgents"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Player1]],
+            decoder=json_decoder[list[PlayerNbaApi]],
             error_mapper=nba_v3_scores_player_details_by_free_agent_error_mapper,
             request_options=request_options,
         )
 
     def nba_v3_scores_player_details_by_team(
         self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Player1], NbaV3ScoresPlayerDetailsByTeamErrorBody]:
+    ) -> ApiResult[list[PlayerNbaApi], NbaV3ScoresPlayerDetailsByTeamErrorBody]:
         """Full player bio and details, including injury notes, for all available players by team.
 
         Args:
@@ -1588,14 +1609,14 @@ class NbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/nba/scores/{format}/Players/{team}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("team", team)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Player1]],
+            decoder=json_decoder[list[PlayerNbaApi]],
             error_mapper=nba_v3_scores_player_details_by_team_error_mapper,
             request_options=request_options,
         )
 
     def nba_v3_scores_player_profiles_by_active(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerBasic1], NbaV3ScoresPlayerProfilesByActiveErrorBody]:
+    ) -> ApiResult[list[PlayerBasicNbaApi], NbaV3ScoresPlayerProfilesByActiveErrorBody]:
         """Player profiles include basic biographical information, position, college, and current team (if attached to a
         team.) This returns all players currently active.
 
@@ -1611,14 +1632,14 @@ class NbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/nba/scores/{format}/PlayersActiveBasic"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[PlayerBasic1]],
+            decoder=json_decoder[list[PlayerBasicNbaApi]],
             error_mapper=nba_v3_scores_player_profiles_by_active_error_mapper,
             request_options=request_options,
         )
 
     def nba_v3_scores_player_profiles_by_free_agent(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerBasic1], NbaV3ScoresPlayerProfilesByFreeAgentErrorBody]:
+    ) -> ApiResult[list[PlayerBasicNbaApi], NbaV3ScoresPlayerProfilesByFreeAgentErrorBody]:
         """Player profiles include basic biographical information, position, college, and current team (if attached to a
         team.) This returns all free agents not currently attached to a team.
 
@@ -1634,14 +1655,14 @@ class NbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/nba/scores/{format}/PlayersByFreeAgents"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[PlayerBasic1]],
+            decoder=json_decoder[list[PlayerBasicNbaApi]],
             error_mapper=nba_v3_scores_player_profiles_by_free_agent_error_mapper,
             request_options=request_options,
         )
 
     def nba_v3_scores_players_profiles_by_team(
         self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerBasic1], NbaV3ScoresPlayersProfilesByTeamErrorBody]:
+    ) -> ApiResult[list[PlayerBasicNbaApi], NbaV3ScoresPlayersProfilesByTeamErrorBody]:
         """Roster information for a given team. Player profiles include basic biographical information, position,
         college, and current team (if attached to a team.) Specify a team tricode parameter to receive all players
         currently on that team.
@@ -1659,14 +1680,14 @@ class NbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/nba/scores/{format}/PlayersBasic/{team}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("team", team)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[PlayerBasic1]],
+            decoder=json_decoder[list[PlayerBasicNbaApi]],
             error_mapper=nba_v3_scores_players_profiles_by_team_error_mapper,
             request_options=request_options,
         )
 
     def nba_v3_scores_referees(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Referee1], NbaV3ScoresRefereesErrorBody]:
+    ) -> ApiResult[list[RefereeNbaApi], NbaV3ScoresRefereesErrorBody]:
         """Returns the full list of NBA Referees.
 
         Args:
@@ -1681,7 +1702,7 @@ class NbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/nba/scores/{format}/Referees"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Referee1]],
+            decoder=json_decoder[list[RefereeNbaApi]],
             error_mapper=nba_v3_scores_referees_error_mapper,
             request_options=request_options,
         )
@@ -1714,7 +1735,7 @@ class NbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
 
     def nba_v3_scores_schedules_basic(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[ScheduleBasic1], NbaV3ScoresSchedulesBasicErrorBody]:
+    ) -> ApiResult[list[ScheduleBasicNbaApi], NbaV3ScoresSchedulesBasicErrorBody]:
         """A lightweight schedule endpoint without gameday information. Home and away teams, the date and time of the
         game, and season type, week etc. are included. Ideal for the most basic information required to build a
         schedule.
@@ -1733,7 +1754,7 @@ class NbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/nba/scores/{format}/SchedulesBasic/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[ScheduleBasic1]],
+            decoder=json_decoder[list[ScheduleBasicNbaApi]],
             error_mapper=nba_v3_scores_schedules_basic_error_mapper,
             request_options=request_options,
         )
@@ -1763,7 +1784,7 @@ class NbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
 
     def nba_v3_scores_stadiums(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Stadium1], NbaV3ScoresStadiumsErrorBody]:
+    ) -> ApiResult[list[StadiumNbaApi], NbaV3ScoresStadiumsErrorBody]:
         """Returns all stadiums in the league with capacity, surface, latitude/longitude, city and state (and where
         applicable country.)
 
@@ -1779,14 +1800,14 @@ class NbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/nba/scores/{format}/Stadiums"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Stadium1]],
+            decoder=json_decoder[list[StadiumNbaApi]],
             error_mapper=nba_v3_scores_stadiums_error_mapper,
             request_options=request_options,
         )
 
     def nba_v3_scores_standings(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Standing1], NbaV3ScoresStandingsErrorBody]:
+    ) -> ApiResult[list[StandingNbaApi], NbaV3ScoresStandingsErrorBody]:
         """Includes regular season standings in division and conference, from which postseason seeding can be derived.
 
         Args:
@@ -1802,7 +1823,7 @@ class NbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/nba/scores/{format}/Standings/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Standing1]],
+            decoder=json_decoder[list[StandingNbaApi]],
             error_mapper=nba_v3_scores_standings_error_mapper,
             request_options=request_options,
         )
@@ -1815,7 +1836,7 @@ class NbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[TeamGame1], NbaV3ScoresTeamGameLogsBySeasonErrorBody]:
+    ) -> ApiResult[list[TeamGameNbaApi], NbaV3ScoresTeamGameLogsBySeasonErrorBody]:
         """Game by game log of total team statistics.
 
         Args:
@@ -1840,14 +1861,14 @@ class NbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
                 param[str]("numberofgames", numberofgames),
             ],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[TeamGame1]],
+            decoder=json_decoder[list[TeamGameNbaApi]],
             error_mapper=nba_v3_scores_team_game_logs_by_season_error_mapper,
             request_options=request_options,
         )
 
     def nba_v3_scores_team_game_stats_by_date_live_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[TeamGame1], NbaV3ScoresTeamGameStatsByDateLiveFinalErrorBody]:
+    ) -> ApiResult[list[TeamGameNbaApi], NbaV3ScoresTeamGameStatsByDateLiveFinalErrorBody]:
         """Returns the box score statistical record team-wide (aggregated from all players) for all games on a given
         date, both live and post-game.
 
@@ -1864,14 +1885,14 @@ class NbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/nba/scores/{format}/TeamGameStatsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[TeamGame1]],
+            decoder=json_decoder[list[TeamGameNbaApi]],
             error_mapper=nba_v3_scores_team_game_stats_by_date_live_final_error_mapper,
             request_options=request_options,
         )
 
     def nba_v3_scores_team_profiles_all(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Team1], NbaV3ScoresTeamProfilesAllErrorBody]:
+    ) -> ApiResult[list[TeamNbaApi], NbaV3ScoresTeamProfilesAllErrorBody]:
         """Full team information: team name and city, conference and division, and colors. Also contains basic fantasy
         info such as IDs as well as full stadium data. This endpoint returns all teams regardless of current active
         status.
@@ -1888,14 +1909,14 @@ class NbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/nba/scores/{format}/AllTeams"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Team1]],
+            decoder=json_decoder[list[TeamNbaApi]],
             error_mapper=nba_v3_scores_team_profiles_all_error_mapper,
             request_options=request_options,
         )
 
     def nba_v3_scores_team_profiles_by_active(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Team1], NbaV3ScoresTeamProfilesByActiveErrorBody]:
+    ) -> ApiResult[list[TeamNbaApi], NbaV3ScoresTeamProfilesByActiveErrorBody]:
         """Full team information: team name and city, conference and division, and colors. Also contains basic fantasy
         info such as IDs as well as full stadium data. This endpoint returns the teams currently active in the league.
 
@@ -1911,14 +1932,14 @@ class NbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/nba/scores/{format}/teams"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Team1]],
+            decoder=json_decoder[list[TeamNbaApi]],
             error_mapper=nba_v3_scores_team_profiles_by_active_error_mapper,
             request_options=request_options,
         )
 
     def nba_v3_scores_team_profiles_by_season(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Team1], NbaV3ScoresTeamProfilesBySeasonErrorBody]:
+    ) -> ApiResult[list[TeamNbaApi], NbaV3ScoresTeamProfilesBySeasonErrorBody]:
         """Full team information: team name and city, conference and division, and colors. Also contains basic fantasy
         info such as IDs as well as full stadium data. This endpoint returns the active teams for a given season.
 
@@ -1936,14 +1957,14 @@ class NbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/nba/scores/{format}/teams/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Team1]],
+            decoder=json_decoder[list[TeamNbaApi]],
             error_mapper=nba_v3_scores_team_profiles_by_season_error_mapper,
             request_options=request_options,
         )
 
     def nba_v3_scores_team_season_stats(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[TeamSeason1], NbaV3ScoresTeamSeasonStatsErrorBody]:
+    ) -> ApiResult[list[TeamSeasonNbaApi], NbaV3ScoresTeamSeasonStatsErrorBody]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for all teams
         (aggregated from all players) for a given season.
 
@@ -1960,14 +1981,14 @@ class NbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/nba/scores/{format}/TeamSeasonStats/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[TeamSeason1]],
+            decoder=json_decoder[list[TeamSeasonNbaApi]],
             error_mapper=nba_v3_scores_team_season_stats_error_mapper,
             request_options=request_options,
         )
 
     def nba_v3_scores_transactions(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Transaction], NbaV3ScoresTransactionsErrorBody]:
+    ) -> ApiResult[list[TransactionNbaApi], NbaV3ScoresTransactionsErrorBody]:
         """A list of transactions, such as player trades, injuries, assignments etc., delivered by date.
 
         Args:
@@ -1983,7 +2004,7 @@ class NbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/nba/scores/{format}/TransactionsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Transaction]],
+            decoder=json_decoder[list[TransactionNbaApi]],
             error_mapper=nba_v3_scores_transactions_error_mapper,
             request_options=request_options,
         )
@@ -1991,7 +2012,7 @@ class NbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
 
 class AsyncNbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def nba_v3_scores_are_games_in_progress(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[bool, NbaV3ScoresAreGamesInProgressErrorBody]:
         """Returns <code>true</code> if there is at least one game being played at the time of the request or
         <code>false</code> if there are none.
@@ -2014,8 +2035,8 @@ class AsyncNbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         )
 
     async def nba_v3_scores_depth_charts(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[TeamDepthChart1], NbaV3ScoresDepthChartsErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[TeamDepthChartNbaApi], NbaV3ScoresDepthChartsErrorBody]:
         """Returns the full list of NBA Depth Charts as of the time of the call.
 
         Args:
@@ -2030,13 +2051,13 @@ class AsyncNbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/nba/scores/{format}/DepthCharts"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[TeamDepthChart1]],
+            decoder=async_json_decoder[list[TeamDepthChartNbaApi]],
             error_mapper=nba_v3_scores_depth_charts_error_mapper,
             request_options=request_options,
         )
 
     async def nba_v3_scores_games_by_date_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[list[Game], NbaV3ScoresGamesByDateFinalErrorBody]:
         """Full scores and gameday info, including referee, infotainment odds, as well as all of the quarter scores and
         full-time score, delivered as the game ends.
@@ -2060,7 +2081,7 @@ class AsyncNbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         )
 
     async def nba_v3_scores_games_by_date_live_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[list[Game], NbaV3ScoresGamesByDateLiveFinalErrorBody]:
         """Full scores and gameday info delivered live and post-game. Live data includes half and score info. Gameday
         info includes TV channel etc
@@ -2084,8 +2105,8 @@ class AsyncNbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         )
 
     async def nba_v3_scores_games_basic_by_date_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[ScoreBasic1], NbaV3ScoresGamesBasicByDateFinalErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[ScoreBasicNbaApi], NbaV3ScoresGamesBasicByDateFinalErrorBody]:
         """A slimmed-down score endpoint, giving just the quarter scores and final score, for simple applications.
 
         Args:
@@ -2101,14 +2122,14 @@ class AsyncNbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/nba/scores/{format}/ScoresBasicFinal/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[ScoreBasic1]],
+            decoder=async_json_decoder[list[ScoreBasicNbaApi]],
             error_mapper=nba_v3_scores_games_basic_by_date_final_error_mapper,
             request_options=request_options,
         )
 
     async def nba_v3_scores_games_basic_by_date_live_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[ScoreBasic1], NbaV3ScoresGamesBasicByDateLiveFinalErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[ScoreBasicNbaApi], NbaV3ScoresGamesBasicByDateLiveFinalErrorBody]:
         """This endpoint simply delivers the quarter, time, quarter scores, and total score live; no gameday info is
         provided.
 
@@ -2125,14 +2146,14 @@ class AsyncNbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/nba/scores/{format}/ScoresBasic/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[ScoreBasic1]],
+            decoder=async_json_decoder[list[ScoreBasicNbaApi]],
             error_mapper=nba_v3_scores_games_basic_by_date_live_final_error_mapper,
             request_options=request_options,
         )
 
     async def nba_v3_scores_news(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[News], NbaV3ScoresNewsErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[NewsNbaApi], NbaV3ScoresNewsErrorBody]:
         """Basic RotoBaller news feed, with limited stories available - usually 0-1 stories per day. Ideal for test
         purposes.
 
@@ -2148,14 +2169,14 @@ class AsyncNbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/nba/scores/{format}/News"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[News]],
+            decoder=async_json_decoder[list[NewsNbaApi]],
             error_mapper=nba_v3_scores_news_error_mapper,
             request_options=request_options,
         )
 
     async def nba_v3_scores_news_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[News], NbaV3ScoresNewsByDateErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[NewsNbaApi], NbaV3ScoresNewsByDateErrorBody]:
         """Basic RotoBaller news feed, with limited stories available - usually 0-1 stories per day. Ideal for test
         purposes.
 
@@ -2172,14 +2193,14 @@ class AsyncNbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/nba/scores/{format}/NewsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[News]],
+            decoder=async_json_decoder[list[NewsNbaApi]],
             error_mapper=nba_v3_scores_news_by_date_error_mapper,
             request_options=request_options,
         )
 
     async def nba_v3_scores_player_details_by_active(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Player1], NbaV3ScoresPlayerDetailsByActiveErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[PlayerNbaApi], NbaV3ScoresPlayerDetailsByActiveErrorBody]:
         """Full player bio and details, including injury notes, for all active players.
 
         Args:
@@ -2194,14 +2215,14 @@ class AsyncNbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/nba/scores/{format}/Players"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Player1]],
+            decoder=async_json_decoder[list[PlayerNbaApi]],
             error_mapper=nba_v3_scores_player_details_by_active_error_mapper,
             request_options=request_options,
         )
 
     async def nba_v3_scores_player_details_by_free_agent(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Player1], NbaV3ScoresPlayerDetailsByFreeAgentErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[PlayerNbaApi], NbaV3ScoresPlayerDetailsByFreeAgentErrorBody]:
         """Full player bio and details, including injury notes, for all available free agents unattached to a team.
 
         Args:
@@ -2216,14 +2237,14 @@ class AsyncNbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/nba/scores/{format}/FreeAgents"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Player1]],
+            decoder=async_json_decoder[list[PlayerNbaApi]],
             error_mapper=nba_v3_scores_player_details_by_free_agent_error_mapper,
             request_options=request_options,
         )
 
     async def nba_v3_scores_player_details_by_team(
-        self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Player1], NbaV3ScoresPlayerDetailsByTeamErrorBody]:
+        self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[PlayerNbaApi], NbaV3ScoresPlayerDetailsByTeamErrorBody]:
         """Full player bio and details, including injury notes, for all available players by team.
 
         Args:
@@ -2239,14 +2260,14 @@ class AsyncNbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/nba/scores/{format}/Players/{team}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("team", team)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Player1]],
+            decoder=async_json_decoder[list[PlayerNbaApi]],
             error_mapper=nba_v3_scores_player_details_by_team_error_mapper,
             request_options=request_options,
         )
 
     async def nba_v3_scores_player_profiles_by_active(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerBasic1], NbaV3ScoresPlayerProfilesByActiveErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[PlayerBasicNbaApi], NbaV3ScoresPlayerProfilesByActiveErrorBody]:
         """Player profiles include basic biographical information, position, college, and current team (if attached to a
         team.) This returns all players currently active.
 
@@ -2262,14 +2283,14 @@ class AsyncNbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/nba/scores/{format}/PlayersActiveBasic"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[PlayerBasic1]],
+            decoder=async_json_decoder[list[PlayerBasicNbaApi]],
             error_mapper=nba_v3_scores_player_profiles_by_active_error_mapper,
             request_options=request_options,
         )
 
     async def nba_v3_scores_player_profiles_by_free_agent(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerBasic1], NbaV3ScoresPlayerProfilesByFreeAgentErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[PlayerBasicNbaApi], NbaV3ScoresPlayerProfilesByFreeAgentErrorBody]:
         """Player profiles include basic biographical information, position, college, and current team (if attached to a
         team.) This returns all free agents not currently attached to a team.
 
@@ -2285,14 +2306,14 @@ class AsyncNbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/nba/scores/{format}/PlayersByFreeAgents"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[PlayerBasic1]],
+            decoder=async_json_decoder[list[PlayerBasicNbaApi]],
             error_mapper=nba_v3_scores_player_profiles_by_free_agent_error_mapper,
             request_options=request_options,
         )
 
     async def nba_v3_scores_players_profiles_by_team(
-        self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerBasic1], NbaV3ScoresPlayersProfilesByTeamErrorBody]:
+        self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[PlayerBasicNbaApi], NbaV3ScoresPlayersProfilesByTeamErrorBody]:
         """Roster information for a given team. Player profiles include basic biographical information, position,
         college, and current team (if attached to a team.) Specify a team tricode parameter to receive all players
         currently on that team.
@@ -2310,14 +2331,14 @@ class AsyncNbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/nba/scores/{format}/PlayersBasic/{team}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("team", team)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[PlayerBasic1]],
+            decoder=async_json_decoder[list[PlayerBasicNbaApi]],
             error_mapper=nba_v3_scores_players_profiles_by_team_error_mapper,
             request_options=request_options,
         )
 
     async def nba_v3_scores_referees(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Referee1], NbaV3ScoresRefereesErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[RefereeNbaApi], NbaV3ScoresRefereesErrorBody]:
         """Returns the full list of NBA Referees.
 
         Args:
@@ -2332,13 +2353,17 @@ class AsyncNbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/nba/scores/{format}/Referees"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Referee1]],
+            decoder=async_json_decoder[list[RefereeNbaApi]],
             error_mapper=nba_v3_scores_referees_error_mapper,
             request_options=request_options,
         )
 
     async def nba_v3_scores_schedules(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[Game], NbaV3ScoresSchedulesErrorBody]:
         """Home and away teams, date and time, season type and week etc. are included. Also includes gameday
         information. This includes full stadium information (capacity, lat/long, surface etc.), top-line betting
@@ -2364,8 +2389,12 @@ class AsyncNbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         )
 
     async def nba_v3_scores_schedules_basic(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[ScheduleBasic1], NbaV3ScoresSchedulesBasicErrorBody]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[ScheduleBasicNbaApi], NbaV3ScoresSchedulesBasicErrorBody]:
         """A lightweight schedule endpoint without gameday information. Home and away teams, the date and time of the
         game, and season type, week etc. are included. Ideal for the most basic information required to build a
         schedule.
@@ -2384,13 +2413,13 @@ class AsyncNbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/nba/scores/{format}/SchedulesBasic/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[ScheduleBasic1]],
+            decoder=async_json_decoder[list[ScheduleBasicNbaApi]],
             error_mapper=nba_v3_scores_schedules_basic_error_mapper,
             request_options=request_options,
         )
 
     async def nba_v3_scores_season_current(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[Season, NbaV3ScoresSeasonCurrentErrorBody]:
         """Year of the current season. This value changes at the start of the new league year. For leagues that run over
         two years, this is the year the season starts, not ends.
@@ -2413,8 +2442,8 @@ class AsyncNbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         )
 
     async def nba_v3_scores_stadiums(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Stadium1], NbaV3ScoresStadiumsErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[StadiumNbaApi], NbaV3ScoresStadiumsErrorBody]:
         """Returns all stadiums in the league with capacity, surface, latitude/longitude, city and state (and where
         applicable country.)
 
@@ -2430,14 +2459,18 @@ class AsyncNbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/nba/scores/{format}/Stadiums"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Stadium1]],
+            decoder=async_json_decoder[list[StadiumNbaApi]],
             error_mapper=nba_v3_scores_stadiums_error_mapper,
             request_options=request_options,
         )
 
     async def nba_v3_scores_standings(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Standing1], NbaV3ScoresStandingsErrorBody]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[StandingNbaApi], NbaV3ScoresStandingsErrorBody]:
         """Includes regular season standings in division and conference, from which postseason seeding can be derived.
 
         Args:
@@ -2453,7 +2486,7 @@ class AsyncNbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/nba/scores/{format}/Standings/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Standing1]],
+            decoder=async_json_decoder[list[StandingNbaApi]],
             error_mapper=nba_v3_scores_standings_error_mapper,
             request_options=request_options,
         )
@@ -2465,8 +2498,8 @@ class AsyncNbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         numberofgames: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[TeamGame1], NbaV3ScoresTeamGameLogsBySeasonErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[TeamGameNbaApi], NbaV3ScoresTeamGameLogsBySeasonErrorBody]:
         """Game by game log of total team statistics.
 
         Args:
@@ -2491,14 +2524,14 @@ class AsyncNbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
                 param[str]("numberofgames", numberofgames),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[TeamGame1]],
+            decoder=async_json_decoder[list[TeamGameNbaApi]],
             error_mapper=nba_v3_scores_team_game_logs_by_season_error_mapper,
             request_options=request_options,
         )
 
     async def nba_v3_scores_team_game_stats_by_date_live_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[TeamGame1], NbaV3ScoresTeamGameStatsByDateLiveFinalErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[TeamGameNbaApi], NbaV3ScoresTeamGameStatsByDateLiveFinalErrorBody]:
         """Returns the box score statistical record team-wide (aggregated from all players) for all games on a given
         date, both live and post-game.
 
@@ -2515,14 +2548,14 @@ class AsyncNbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/nba/scores/{format}/TeamGameStatsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[TeamGame1]],
+            decoder=async_json_decoder[list[TeamGameNbaApi]],
             error_mapper=nba_v3_scores_team_game_stats_by_date_live_final_error_mapper,
             request_options=request_options,
         )
 
     async def nba_v3_scores_team_profiles_all(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Team1], NbaV3ScoresTeamProfilesAllErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[TeamNbaApi], NbaV3ScoresTeamProfilesAllErrorBody]:
         """Full team information: team name and city, conference and division, and colors. Also contains basic fantasy
         info such as IDs as well as full stadium data. This endpoint returns all teams regardless of current active
         status.
@@ -2539,14 +2572,14 @@ class AsyncNbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/nba/scores/{format}/AllTeams"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Team1]],
+            decoder=async_json_decoder[list[TeamNbaApi]],
             error_mapper=nba_v3_scores_team_profiles_all_error_mapper,
             request_options=request_options,
         )
 
     async def nba_v3_scores_team_profiles_by_active(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Team1], NbaV3ScoresTeamProfilesByActiveErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[TeamNbaApi], NbaV3ScoresTeamProfilesByActiveErrorBody]:
         """Full team information: team name and city, conference and division, and colors. Also contains basic fantasy
         info such as IDs as well as full stadium data. This endpoint returns the teams currently active in the league.
 
@@ -2562,14 +2595,18 @@ class AsyncNbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/nba/scores/{format}/teams"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Team1]],
+            decoder=async_json_decoder[list[TeamNbaApi]],
             error_mapper=nba_v3_scores_team_profiles_by_active_error_mapper,
             request_options=request_options,
         )
 
     async def nba_v3_scores_team_profiles_by_season(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Team1], NbaV3ScoresTeamProfilesBySeasonErrorBody]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[TeamNbaApi], NbaV3ScoresTeamProfilesBySeasonErrorBody]:
         """Full team information: team name and city, conference and division, and colors. Also contains basic fantasy
         info such as IDs as well as full stadium data. This endpoint returns the active teams for a given season.
 
@@ -2587,14 +2624,18 @@ class AsyncNbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/nba/scores/{format}/teams/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Team1]],
+            decoder=async_json_decoder[list[TeamNbaApi]],
             error_mapper=nba_v3_scores_team_profiles_by_season_error_mapper,
             request_options=request_options,
         )
 
     async def nba_v3_scores_team_season_stats(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[TeamSeason1], NbaV3ScoresTeamSeasonStatsErrorBody]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[TeamSeasonNbaApi], NbaV3ScoresTeamSeasonStatsErrorBody]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for all teams
         (aggregated from all players) for a given season.
 
@@ -2611,14 +2652,14 @@ class AsyncNbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/nba/scores/{format}/TeamSeasonStats/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[TeamSeason1]],
+            decoder=async_json_decoder[list[TeamSeasonNbaApi]],
             error_mapper=nba_v3_scores_team_season_stats_error_mapper,
             request_options=request_options,
         )
 
     async def nba_v3_scores_transactions(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Transaction], NbaV3ScoresTransactionsErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[TransactionNbaApi], NbaV3ScoresTransactionsErrorBody]:
         """A list of transactions, such as player trades, injuries, assignments etc., delivered by date.
 
         Args:
@@ -2634,7 +2675,7 @@ class AsyncNbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/nba/scores/{format}/TransactionsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Transaction]],
+            decoder=async_json_decoder[list[TransactionNbaApi]],
             error_mapper=nba_v3_scores_transactions_error_mapper,
             request_options=request_options,
         )

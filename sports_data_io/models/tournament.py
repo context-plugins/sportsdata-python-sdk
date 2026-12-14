@@ -4,7 +4,7 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
-from .game9 import Game9, Game9Dict
+from .game_cbb_api import GameCbbApi, GameCbbApiDict
 
 
 class Tournament(SdkBaseModel):
@@ -22,7 +22,7 @@ class Tournament(SdkBaseModel):
     location: OptionalNullable[str] = Field(default=UNSET, alias="Location")
     """Where the tournament in question is located/being played"""
 
-    games: Optional[list[Game9]] = Field(default=UNSET, alias="Games")
+    games: Optional[list[GameCbbApi]] = Field(default=UNSET, alias="Games")
     """Shows a list of games that are held within a tournament for a given season"""
 
     left_top_bracket_conference: OptionalNullable[str] = Field(default=UNSET, alias="LeftTopBracketConference")
@@ -43,7 +43,7 @@ class TournamentDict(TypedDict):
     season: NotRequired[int]
     name: NotRequired[str | None]
     location: NotRequired[str | None]
-    games: NotRequired[list[Game9Dict]]
+    games: NotRequired[list[GameCbbApiDict]]
     left_top_bracket_conference: NotRequired[str | None]
     left_bottom_bracket_conference: NotRequired[str | None]
     right_top_bracket_conference: NotRequired[str | None]

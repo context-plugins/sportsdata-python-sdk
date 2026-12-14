@@ -6,6 +6,7 @@ from ..core import (
     ApiResult,
     AsyncAnySchemes,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -30,10 +31,10 @@ from ..errors.nhl_v3_projections_starting_goaltenders_by_date_error import (
     NhlV3ProjectionsStartingGoaltendersByDateErrorBody,
     nhl_v3_projections_starting_goaltenders_by_date_error_mapper,
 )
-from ..models.dfs_slate import DfsSlate
+from ..models.dfs_slate_nhl_api import DfsSlateNhlApi
 from ..models.enums.format import Format, FormatOrStr
-from ..models.player3 import Player3
-from ..models.player_game_projection3 import PlayerGameProjection3
+from ..models.player_game_projection_nhl_api import PlayerGameProjectionNhlApi
+from ..models.player_nhl_api import PlayerNhlApi
 from ..models.starting_goaltenders import StartingGoaltenders
 from ..server.server import Server
 
@@ -44,7 +45,7 @@ class NhlV3Projections:
 
     def nhl_v3_projections_dfs_slates_by_date(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[DfsSlate]:
+    ) -> list[DfsSlateNhlApi]:
         """Returns DFS Slates which have not yet started, with their player and salary information.
 
         Args:
@@ -66,7 +67,7 @@ class NhlV3Projections:
 
     def nhl_v3_projections_player_details_by_injured(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Player3]:
+    ) -> list[PlayerNhlApi]:
         """This endpoint provides all currently injured NHL players, along with injury details.
 
         Args:
@@ -87,7 +88,7 @@ class NhlV3Projections:
 
     def nhl_v3_projections_projected_player_game_stats_by_date(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerGameProjection3]:
+    ) -> list[PlayerGameProjectionNhlApi]:
         """SportsDataIO's proprietary projections, including DFS salary information and injuries, for fantasy players,
         called by date.
 
@@ -140,8 +141,8 @@ class AsyncNhlV3Projections:
         self._with_raw_response = AsyncNhlV3ProjectionsWithRawResponse(client, server, auth)
 
     async def nhl_v3_projections_dfs_slates_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[DfsSlate]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[DfsSlateNhlApi]:
         """Returns DFS Slates which have not yet started, with their player and salary information.
 
         Args:
@@ -162,8 +163,8 @@ class AsyncNhlV3Projections:
         )
 
     async def nhl_v3_projections_player_details_by_injured(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Player3]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[PlayerNhlApi]:
         """This endpoint provides all currently injured NHL players, along with injury details.
 
         Args:
@@ -183,8 +184,8 @@ class AsyncNhlV3Projections:
         )
 
     async def nhl_v3_projections_projected_player_game_stats_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerGameProjection3]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[PlayerGameProjectionNhlApi]:
         """SportsDataIO's proprietary projections, including DFS salary information and injuries, for fantasy players,
         called by date.
 
@@ -206,7 +207,7 @@ class AsyncNhlV3Projections:
         )
 
     async def nhl_v3_projections_starting_goaltenders_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> list[StartingGoaltenders]:
         """This endpoint provides the projected and confirmed starting goaltenders for NHL games on a given date.
 
@@ -235,7 +236,7 @@ class AsyncNhlV3Projections:
 class NhlV3ProjectionsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def nhl_v3_projections_dfs_slates_by_date(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[DfsSlate], NhlV3ProjectionsDfsSlatesByDateErrorBody]:
+    ) -> ApiResult[list[DfsSlateNhlApi], NhlV3ProjectionsDfsSlatesByDateErrorBody]:
         """Returns DFS Slates which have not yet started, with their player and salary information.
 
         Args:
@@ -251,14 +252,14 @@ class NhlV3ProjectionsWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
             url_template=self._server.default("/v3/nhl/projections/{format}/DfsSlatesByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[DfsSlate]],
+            decoder=json_decoder[list[DfsSlateNhlApi]],
             error_mapper=nhl_v3_projections_dfs_slates_by_date_error_mapper,
             request_options=request_options,
         )
 
     def nhl_v3_projections_player_details_by_injured(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Player3], NhlV3ProjectionsPlayerDetailsByInjuredErrorBody]:
+    ) -> ApiResult[list[PlayerNhlApi], NhlV3ProjectionsPlayerDetailsByInjuredErrorBody]:
         """This endpoint provides all currently injured NHL players, along with injury details.
 
         Args:
@@ -273,14 +274,14 @@ class NhlV3ProjectionsWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
             url_template=self._server.default("/v3/nhl/projections/{format}/InjuredPlayers"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Player3]],
+            decoder=json_decoder[list[PlayerNhlApi]],
             error_mapper=nhl_v3_projections_player_details_by_injured_error_mapper,
             request_options=request_options,
         )
 
     def nhl_v3_projections_projected_player_game_stats_by_date(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerGameProjection3], NhlV3ProjectionsProjectedPlayerGameStatsByDateErrorBody]:
+    ) -> ApiResult[list[PlayerGameProjectionNhlApi], NhlV3ProjectionsProjectedPlayerGameStatsByDateErrorBody]:
         """SportsDataIO's proprietary projections, including DFS salary information and injuries, for fantasy players,
         called by date.
 
@@ -297,7 +298,7 @@ class NhlV3ProjectionsWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
             url_template=self._server.default("/v3/nhl/projections/{format}/PlayerGameProjectionStatsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[PlayerGameProjection3]],
+            decoder=json_decoder[list[PlayerGameProjectionNhlApi]],
             error_mapper=nhl_v3_projections_projected_player_game_stats_by_date_error_mapper,
             request_options=request_options,
         )
@@ -328,8 +329,8 @@ class NhlV3ProjectionsWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
 
 class AsyncNhlV3ProjectionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def nhl_v3_projections_dfs_slates_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[DfsSlate], NhlV3ProjectionsDfsSlatesByDateErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[DfsSlateNhlApi], NhlV3ProjectionsDfsSlatesByDateErrorBody]:
         """Returns DFS Slates which have not yet started, with their player and salary information.
 
         Args:
@@ -345,14 +346,14 @@ class AsyncNhlV3ProjectionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             url_template=self._server.default("/v3/nhl/projections/{format}/DfsSlatesByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[DfsSlate]],
+            decoder=async_json_decoder[list[DfsSlateNhlApi]],
             error_mapper=nhl_v3_projections_dfs_slates_by_date_error_mapper,
             request_options=request_options,
         )
 
     async def nhl_v3_projections_player_details_by_injured(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Player3], NhlV3ProjectionsPlayerDetailsByInjuredErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[PlayerNhlApi], NhlV3ProjectionsPlayerDetailsByInjuredErrorBody]:
         """This endpoint provides all currently injured NHL players, along with injury details.
 
         Args:
@@ -367,14 +368,14 @@ class AsyncNhlV3ProjectionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             url_template=self._server.default("/v3/nhl/projections/{format}/InjuredPlayers"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Player3]],
+            decoder=async_json_decoder[list[PlayerNhlApi]],
             error_mapper=nhl_v3_projections_player_details_by_injured_error_mapper,
             request_options=request_options,
         )
 
     async def nhl_v3_projections_projected_player_game_stats_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerGameProjection3], NhlV3ProjectionsProjectedPlayerGameStatsByDateErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[PlayerGameProjectionNhlApi], NhlV3ProjectionsProjectedPlayerGameStatsByDateErrorBody]:
         """SportsDataIO's proprietary projections, including DFS salary information and injuries, for fantasy players,
         called by date.
 
@@ -391,13 +392,13 @@ class AsyncNhlV3ProjectionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             url_template=self._server.default("/v3/nhl/projections/{format}/PlayerGameProjectionStatsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[PlayerGameProjection3]],
+            decoder=async_json_decoder[list[PlayerGameProjectionNhlApi]],
             error_mapper=nhl_v3_projections_projected_player_game_stats_by_date_error_mapper,
             request_options=request_options,
         )
 
     async def nhl_v3_projections_starting_goaltenders_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[list[StartingGoaltenders], NhlV3ProjectionsStartingGoaltendersByDateErrorBody]:
         """This endpoint provides the projected and confirmed starting goaltenders for NHL games on a given date.
 

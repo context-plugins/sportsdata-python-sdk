@@ -4,7 +4,7 @@
 
 Accessor: `client.cfb_v3_scores` · Source: `sports_data_io/apis/cfb_v3_scores.py` · 26 operations
 
-Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
+Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
 ### client.cfb_v3_scores.cfb_v3_scores_are_games_in_progress
 
@@ -48,15 +48,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def cfb_v3_scores_games_by_date_live_final(date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `date`
 - **Params**: `format_` — path `format` · `date` — path
-- **Returns (parsed)**: `list[Game8]`
-- **Returns (raw)**: `ApiResult[list[Game8], CfbV3ScoresGamesByDateLiveFinalErrorBody]`
+- **Returns (parsed)**: `list[GameCfbApi]`
+- **Returns (raw)**: `ApiResult[list[GameCfbApi], CfbV3ScoresGamesByDateLiveFinalErrorBody]`
 - **Error**: `CfbV3ScoresGamesByDateLiveFinalErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `Game8` | `sports_data_io/models/game8.py` |
+| `GameCfbApi` | `sports_data_io/models/game_cfb_api.py` |
 | `CfbV3ScoresGamesByDateLiveFinalErrorBody` | `sports_data_io/errors/cfb_v3_scores_games_by_date_live_final_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -67,15 +67,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def cfb_v3_scores_games_by_week_final(season: str, week: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `season`, `week`
 - **Params**: `format_` — path `format` · `season` — path · `week` — path
-- **Returns (parsed)**: `list[Game8]`
-- **Returns (raw)**: `ApiResult[list[Game8], CfbV3ScoresGamesByWeekFinalErrorBody]`
+- **Returns (parsed)**: `list[GameCfbApi]`
+- **Returns (raw)**: `ApiResult[list[GameCfbApi], CfbV3ScoresGamesByWeekFinalErrorBody]`
 - **Error**: `CfbV3ScoresGamesByWeekFinalErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `Game8` | `sports_data_io/models/game8.py` |
+| `GameCfbApi` | `sports_data_io/models/game_cfb_api.py` |
 | `CfbV3ScoresGamesByWeekFinalErrorBody` | `sports_data_io/errors/cfb_v3_scores_games_by_week_final_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -86,15 +86,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def cfb_v3_scores_games_by_week_live_final(season: str, week: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `season`, `week`
 - **Params**: `format_` — path `format` · `season` — path · `week` — path
-- **Returns (parsed)**: `list[Game8]`
-- **Returns (raw)**: `ApiResult[list[Game8], CfbV3ScoresGamesByWeekLiveFinalErrorBody]`
+- **Returns (parsed)**: `list[GameCfbApi]`
+- **Returns (raw)**: `ApiResult[list[GameCfbApi], CfbV3ScoresGamesByWeekLiveFinalErrorBody]`
 - **Error**: `CfbV3ScoresGamesByWeekLiveFinalErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `Game8` | `sports_data_io/models/game8.py` |
+| `GameCfbApi` | `sports_data_io/models/game_cfb_api.py` |
 | `CfbV3ScoresGamesByWeekLiveFinalErrorBody` | `sports_data_io/errors/cfb_v3_scores_games_by_week_live_final_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -105,15 +105,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def cfb_v3_scores_games_basic_by_date_live_final(date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `date`
 - **Params**: `format_` — path `format` · `date` — path
-- **Returns (parsed)**: `list[ScoreBasic4]`
-- **Returns (raw)**: `ApiResult[list[ScoreBasic4], CfbV3ScoresGamesBasicByDateLiveFinalErrorBody]`
+- **Returns (parsed)**: `list[ScoreBasicCfbApi]`
+- **Returns (raw)**: `ApiResult[list[ScoreBasicCfbApi], CfbV3ScoresGamesBasicByDateLiveFinalErrorBody]`
 - **Error**: `CfbV3ScoresGamesBasicByDateLiveFinalErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `ScoreBasic4` | `sports_data_io/models/score_basic4.py` |
+| `ScoreBasicCfbApi` | `sports_data_io/models/score_basic_cfb_api.py` |
 | `CfbV3ScoresGamesBasicByDateLiveFinalErrorBody` | `sports_data_io/errors/cfb_v3_scores_games_basic_by_date_live_final_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -124,15 +124,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def cfb_v3_scores_games_basic_by_week_final(season: str, week: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `season`, `week`
 - **Params**: `format_` — path `format` · `season` — path · `week` — path
-- **Returns (parsed)**: `list[ScoreBasic4]`
-- **Returns (raw)**: `ApiResult[list[ScoreBasic4], CfbV3ScoresGamesBasicByWeekFinalErrorBody]`
+- **Returns (parsed)**: `list[ScoreBasicCfbApi]`
+- **Returns (raw)**: `ApiResult[list[ScoreBasicCfbApi], CfbV3ScoresGamesBasicByWeekFinalErrorBody]`
 - **Error**: `CfbV3ScoresGamesBasicByWeekFinalErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `ScoreBasic4` | `sports_data_io/models/score_basic4.py` |
+| `ScoreBasicCfbApi` | `sports_data_io/models/score_basic_cfb_api.py` |
 | `CfbV3ScoresGamesBasicByWeekFinalErrorBody` | `sports_data_io/errors/cfb_v3_scores_games_basic_by_week_final_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -143,15 +143,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def cfb_v3_scores_games_basic_by_date_final(date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `date`
 - **Params**: `format_` — path `format` · `date` — path
-- **Returns (parsed)**: `list[ScoreBasic4]`
-- **Returns (raw)**: `ApiResult[list[ScoreBasic4], CfbV3ScoresGamesBasicByDateFinalErrorBody]`
+- **Returns (parsed)**: `list[ScoreBasicCfbApi]`
+- **Returns (raw)**: `ApiResult[list[ScoreBasicCfbApi], CfbV3ScoresGamesBasicByDateFinalErrorBody]`
 - **Error**: `CfbV3ScoresGamesBasicByDateFinalErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `ScoreBasic4` | `sports_data_io/models/score_basic4.py` |
+| `ScoreBasicCfbApi` | `sports_data_io/models/score_basic_cfb_api.py` |
 | `CfbV3ScoresGamesBasicByDateFinalErrorBody` | `sports_data_io/errors/cfb_v3_scores_games_basic_by_date_final_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -162,15 +162,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def cfb_v3_scores_games_by_date_final(date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `date`
 - **Params**: `format_` — path `format` · `date` — path
-- **Returns (parsed)**: `list[Game8]`
-- **Returns (raw)**: `ApiResult[list[Game8], CfbV3ScoresGamesByDateFinalErrorBody]`
+- **Returns (parsed)**: `list[GameCfbApi]`
+- **Returns (raw)**: `ApiResult[list[GameCfbApi], CfbV3ScoresGamesByDateFinalErrorBody]`
 - **Error**: `CfbV3ScoresGamesByDateFinalErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `Game8` | `sports_data_io/models/game8.py` |
+| `GameCfbApi` | `sports_data_io/models/game_cfb_api.py` |
 | `CfbV3ScoresGamesByDateFinalErrorBody` | `sports_data_io/errors/cfb_v3_scores_games_by_date_final_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -180,15 +180,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Auth**: `api_key_header` OR `api_key_query`
 - **Signature**: `def cfb_v3_scores_player_details_by_active(*, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `format_` — path `format`
-- **Returns (parsed)**: `list[Player4]`
-- **Returns (raw)**: `ApiResult[list[Player4], CfbV3ScoresPlayerDetailsByActiveErrorBody]`
+- **Returns (parsed)**: `list[PlayerCfbApi]`
+- **Returns (raw)**: `ApiResult[list[PlayerCfbApi], CfbV3ScoresPlayerDetailsByActiveErrorBody]`
 - **Error**: `CfbV3ScoresPlayerDetailsByActiveErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `Player4` | `sports_data_io/models/player4.py` |
+| `PlayerCfbApi` | `sports_data_io/models/player_cfb_api.py` |
 | `CfbV3ScoresPlayerDetailsByActiveErrorBody` | `sports_data_io/errors/cfb_v3_scores_player_details_by_active_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -198,15 +198,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Auth**: `api_key_header` OR `api_key_query`
 - **Signature**: `def cfb_v3_scores_player_details_by_active2(*, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `format_` — path `format`
-- **Returns (parsed)**: `list[PlayerBasic4]`
-- **Returns (raw)**: `ApiResult[list[PlayerBasic4], CfbV3ScoresPlayerDetailsByActive2ErrorBody]`
+- **Returns (parsed)**: `list[PlayerBasicCfbApi]`
+- **Returns (raw)**: `ApiResult[list[PlayerBasicCfbApi], CfbV3ScoresPlayerDetailsByActive2ErrorBody]`
 - **Error**: `CfbV3ScoresPlayerDetailsByActive2ErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `PlayerBasic4` | `sports_data_io/models/player_basic4.py` |
+| `PlayerBasicCfbApi` | `sports_data_io/models/player_basic_cfb_api.py` |
 | `CfbV3ScoresPlayerDetailsByActive2ErrorBody` | `sports_data_io/errors/cfb_v3_scores_player_details_by_active2_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -216,15 +216,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Auth**: `api_key_header` OR `api_key_query`
 - **Signature**: `def cfb_v3_scores_player_details_by_injured(*, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `format_` — path `format`
-- **Returns (parsed)**: `list[Player4]`
-- **Returns (raw)**: `ApiResult[list[Player4], CfbV3ScoresPlayerDetailsByInjuredErrorBody]`
+- **Returns (parsed)**: `list[PlayerCfbApi]`
+- **Returns (raw)**: `ApiResult[list[PlayerCfbApi], CfbV3ScoresPlayerDetailsByInjuredErrorBody]`
 - **Error**: `CfbV3ScoresPlayerDetailsByInjuredErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `Player4` | `sports_data_io/models/player4.py` |
+| `PlayerCfbApi` | `sports_data_io/models/player_cfb_api.py` |
 | `CfbV3ScoresPlayerDetailsByInjuredErrorBody` | `sports_data_io/errors/cfb_v3_scores_player_details_by_injured_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -235,15 +235,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def cfb_v3_scores_player_details_by_team(team: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `team`
 - **Params**: `format_` — path `format` · `team` — path
-- **Returns (parsed)**: `list[Player4]`
-- **Returns (raw)**: `ApiResult[list[Player4], CfbV3ScoresPlayerDetailsByTeamErrorBody]`
+- **Returns (parsed)**: `list[PlayerCfbApi]`
+- **Returns (raw)**: `ApiResult[list[PlayerCfbApi], CfbV3ScoresPlayerDetailsByTeamErrorBody]`
 - **Error**: `CfbV3ScoresPlayerDetailsByTeamErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `Player4` | `sports_data_io/models/player4.py` |
+| `PlayerCfbApi` | `sports_data_io/models/player_cfb_api.py` |
 | `CfbV3ScoresPlayerDetailsByTeamErrorBody` | `sports_data_io/errors/cfb_v3_scores_player_details_by_team_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -254,15 +254,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def cfb_v3_scores_player_profiles_by_team(team: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `team`
 - **Params**: `format_` — path `format` · `team` — path
-- **Returns (parsed)**: `list[PlayerBasic4]`
-- **Returns (raw)**: `ApiResult[list[PlayerBasic4], CfbV3ScoresPlayerProfilesByTeamErrorBody]`
+- **Returns (parsed)**: `list[PlayerBasicCfbApi]`
+- **Returns (raw)**: `ApiResult[list[PlayerBasicCfbApi], CfbV3ScoresPlayerProfilesByTeamErrorBody]`
 - **Error**: `CfbV3ScoresPlayerProfilesByTeamErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `PlayerBasic4` | `sports_data_io/models/player_basic4.py` |
+| `PlayerBasicCfbApi` | `sports_data_io/models/player_basic_cfb_api.py` |
 | `CfbV3ScoresPlayerProfilesByTeamErrorBody` | `sports_data_io/errors/cfb_v3_scores_player_profiles_by_team_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -273,15 +273,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def cfb_v3_scores_schedules(season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `season`
 - **Params**: `format_` — path `format` · `season` — path
-- **Returns (parsed)**: `list[Game8]`
-- **Returns (raw)**: `ApiResult[list[Game8], CfbV3ScoresSchedulesErrorBody]`
+- **Returns (parsed)**: `list[GameCfbApi]`
+- **Returns (raw)**: `ApiResult[list[GameCfbApi], CfbV3ScoresSchedulesErrorBody]`
 - **Error**: `CfbV3ScoresSchedulesErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `Game8` | `sports_data_io/models/game8.py` |
+| `GameCfbApi` | `sports_data_io/models/game_cfb_api.py` |
 | `CfbV3ScoresSchedulesErrorBody` | `sports_data_io/errors/cfb_v3_scores_schedules_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -292,15 +292,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def cfb_v3_scores_schedules_basic(season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `season`
 - **Params**: `format_` — path `format` · `season` — path
-- **Returns (parsed)**: `list[ScheduleBasic4]`
-- **Returns (raw)**: `ApiResult[list[ScheduleBasic4], CfbV3ScoresSchedulesBasicErrorBody]`
+- **Returns (parsed)**: `list[ScheduleBasicCfbApi]`
+- **Returns (raw)**: `ApiResult[list[ScheduleBasicCfbApi], CfbV3ScoresSchedulesBasicErrorBody]`
 - **Error**: `CfbV3ScoresSchedulesBasicErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `ScheduleBasic4` | `sports_data_io/models/schedule_basic4.py` |
+| `ScheduleBasicCfbApi` | `sports_data_io/models/schedule_basic_cfb_api.py` |
 | `CfbV3ScoresSchedulesBasicErrorBody` | `sports_data_io/errors/cfb_v3_scores_schedules_basic_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -327,15 +327,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Auth**: `api_key_header` OR `api_key_query`
 - **Signature**: `def cfb_v3_scores_season_current_details(*, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `format_` — path `format`
-- **Returns (parsed)**: `Season2`
-- **Returns (raw)**: `ApiResult[Season2, CfbV3ScoresSeasonCurrentDetailsErrorBody]`
+- **Returns (parsed)**: `SeasonCfbApi`
+- **Returns (raw)**: `ApiResult[SeasonCfbApi, CfbV3ScoresSeasonCurrentDetailsErrorBody]`
 - **Error**: `CfbV3ScoresSeasonCurrentDetailsErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `Season2` | `sports_data_io/models/season2.py` |
+| `SeasonCfbApi` | `sports_data_io/models/season_cfb_api.py` |
 | `CfbV3ScoresSeasonCurrentDetailsErrorBody` | `sports_data_io/errors/cfb_v3_scores_season_current_details_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -362,15 +362,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Auth**: `api_key_header` OR `api_key_query`
 - **Signature**: `def cfb_v3_scores_stadiums(*, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `format_` — path `format`
-- **Returns (parsed)**: `list[Stadium5]`
-- **Returns (raw)**: `ApiResult[list[Stadium5], CfbV3ScoresStadiumsErrorBody]`
+- **Returns (parsed)**: `list[StadiumCfbApi]`
+- **Returns (raw)**: `ApiResult[list[StadiumCfbApi], CfbV3ScoresStadiumsErrorBody]`
 - **Error**: `CfbV3ScoresStadiumsErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `Stadium5` | `sports_data_io/models/stadium5.py` |
+| `StadiumCfbApi` | `sports_data_io/models/stadium_cfb_api.py` |
 | `CfbV3ScoresStadiumsErrorBody` | `sports_data_io/errors/cfb_v3_scores_stadiums_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -381,15 +381,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def cfb_v3_scores_team_game_logs_by_season(season: str, teamid: str, numberofgames: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `season`, `teamid`, `numberofgames`
 - **Params**: `format_` — path `format` · `season` — path · `teamid` — path · `numberofgames` — path
-- **Returns (parsed)**: `list[TeamGame4]`
-- **Returns (raw)**: `ApiResult[list[TeamGame4], CfbV3ScoresTeamGameLogsBySeasonErrorBody]`
+- **Returns (parsed)**: `list[TeamGameCfbApi]`
+- **Returns (raw)**: `ApiResult[list[TeamGameCfbApi], CfbV3ScoresTeamGameLogsBySeasonErrorBody]`
 - **Error**: `CfbV3ScoresTeamGameLogsBySeasonErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `TeamGame4` | `sports_data_io/models/team_game4.py` |
+| `TeamGameCfbApi` | `sports_data_io/models/team_game_cfb_api.py` |
 | `CfbV3ScoresTeamGameLogsBySeasonErrorBody` | `sports_data_io/errors/cfb_v3_scores_team_game_logs_by_season_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -400,15 +400,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def cfb_v3_scores_team_game_stats_by_week_live_final(season: str, week: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `season`, `week`
 - **Params**: `format_` — path `format` · `season` — path · `week` — path
-- **Returns (parsed)**: `list[TeamGame4]`
-- **Returns (raw)**: `ApiResult[list[TeamGame4], CfbV3ScoresTeamGameStatsByWeekLiveFinalErrorBody]`
+- **Returns (parsed)**: `list[TeamGameCfbApi]`
+- **Returns (raw)**: `ApiResult[list[TeamGameCfbApi], CfbV3ScoresTeamGameStatsByWeekLiveFinalErrorBody]`
 - **Error**: `CfbV3ScoresTeamGameStatsByWeekLiveFinalErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `TeamGame4` | `sports_data_io/models/team_game4.py` |
+| `TeamGameCfbApi` | `sports_data_io/models/team_game_cfb_api.py` |
 | `CfbV3ScoresTeamGameStatsByWeekLiveFinalErrorBody` | `sports_data_io/errors/cfb_v3_scores_team_game_stats_by_week_live_final_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -418,15 +418,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Auth**: `api_key_header` OR `api_key_query`
 - **Signature**: `def cfb_v3_scores_team_profiles_all(*, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `format_` — path `format`
-- **Returns (parsed)**: `list[Team4]`
-- **Returns (raw)**: `ApiResult[list[Team4], CfbV3ScoresTeamProfilesAllErrorBody]`
+- **Returns (parsed)**: `list[TeamCfbApi]`
+- **Returns (raw)**: `ApiResult[list[TeamCfbApi], CfbV3ScoresTeamProfilesAllErrorBody]`
 - **Error**: `CfbV3ScoresTeamProfilesAllErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `Team4` | `sports_data_io/models/team4.py` |
+| `TeamCfbApi` | `sports_data_io/models/team_cfb_api.py` |
 | `CfbV3ScoresTeamProfilesAllErrorBody` | `sports_data_io/errors/cfb_v3_scores_team_profiles_all_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -437,15 +437,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def cfb_v3_scores_team_season_stats_standings(season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `season`
 - **Params**: `format_` — path `format` · `season` — path
-- **Returns (parsed)**: `list[TeamSeason4]`
-- **Returns (raw)**: `ApiResult[list[TeamSeason4], CfbV3ScoresTeamSeasonStatsStandingsErrorBody]`
+- **Returns (parsed)**: `list[TeamSeasonCfbApi]`
+- **Returns (raw)**: `ApiResult[list[TeamSeasonCfbApi], CfbV3ScoresTeamSeasonStatsStandingsErrorBody]`
 - **Error**: `CfbV3ScoresTeamSeasonStatsStandingsErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `TeamSeason4` | `sports_data_io/models/team_season4.py` |
+| `TeamSeasonCfbApi` | `sports_data_io/models/team_season_cfb_api.py` |
 | `CfbV3ScoresTeamSeasonStatsStandingsErrorBody` | `sports_data_io/errors/cfb_v3_scores_team_season_stats_standings_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -455,15 +455,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Auth**: `api_key_header` OR `api_key_query`
 - **Signature**: `def cfb_v3_scores_teams_basic_all(*, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `format_` — path `format`
-- **Returns (parsed)**: `list[TeamBasic1]`
-- **Returns (raw)**: `ApiResult[list[TeamBasic1], CfbV3ScoresTeamsBasicAllErrorBody]`
+- **Returns (parsed)**: `list[TeamBasicCfbApi]`
+- **Returns (raw)**: `ApiResult[list[TeamBasicCfbApi], CfbV3ScoresTeamsBasicAllErrorBody]`
 - **Error**: `CfbV3ScoresTeamsBasicAllErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `TeamBasic1` | `sports_data_io/models/team_basic1.py` |
+| `TeamBasicCfbApi` | `sports_data_io/models/team_basic_cfb_api.py` |
 | `CfbV3ScoresTeamsBasicAllErrorBody` | `sports_data_io/errors/cfb_v3_scores_teams_basic_all_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 

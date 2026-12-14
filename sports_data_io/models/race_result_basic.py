@@ -5,11 +5,11 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
 from .driver_race_basic import DriverRaceBasic, DriverRaceBasicDict
-from .race_basic2 import RaceBasic2, RaceBasic2Dict
+from .race_basic_race_result_basic import RaceBasicRaceResultBasic, RaceBasicRaceResultBasicDict
 
 
 class RaceResultBasic(SdkBaseModel):
-    race: Optional[RaceBasic2] = Field(default=UNSET, alias="Race")
+    race: Optional[RaceBasicRaceResultBasic] = Field(default=UNSET, alias="Race")
     """RaceBasic object (Includes basic information such as RaceID, Day, DateTime, Updated, and Created)"""
 
     driver_races: Optional[list[DriverRaceBasic]] = Field(default=UNSET, alias="DriverRaces")
@@ -18,5 +18,5 @@ class RaceResultBasic(SdkBaseModel):
 
 
 class RaceResultBasicDict(TypedDict):
-    race: NotRequired[RaceBasic2Dict]
+    race: NotRequired[RaceBasicRaceResultBasicDict]
     driver_races: NotRequired[list[DriverRaceBasicDict]]

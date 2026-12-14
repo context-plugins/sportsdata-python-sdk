@@ -6,11 +6,11 @@ from typing_extensions import NotRequired, TypedDict
 from ..core import UNSET, Optional, SdkBaseModel
 from .play import Play, PlayDict
 from .quarter import Quarter, QuarterDict
-from .score4 import Score4, Score4Dict
+from .score_play_by_play import ScorePlayByPlay, ScorePlayByPlayDict
 
 
 class PlayByPlay(SdkBaseModel):
-    score: Optional[Score4] = Field(default=UNSET, alias="Score")
+    score: Optional[ScorePlayByPlay] = Field(default=UNSET, alias="Score")
     """The score object and other game details of the given game"""
 
     quarters: Optional[list[Quarter]] = Field(default=UNSET, alias="Quarters")
@@ -21,6 +21,6 @@ class PlayByPlay(SdkBaseModel):
 
 
 class PlayByPlayDict(TypedDict):
-    score: NotRequired[Score4Dict]
+    score: NotRequired[ScorePlayByPlayDict]
     quarters: NotRequired[list[QuarterDict]]
     plays: NotRequired[list[PlayDict]]

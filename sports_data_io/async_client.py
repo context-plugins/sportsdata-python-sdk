@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import os
+from collections.abc import Awaitable, Callable, Sequence
 from functools import cached_property
 from types import TracebackType
 
@@ -60,13 +62,16 @@ from .base_client import DEFAULT_TIMEOUT, BaseSportsDataIoClient
 from .core import (
     OPERATING_SYSTEM,
     PYTHON_RUNTIME,
-    ApiKeyHeaderScheme,
-    ApiKeyQueryScheme,
+    AsyncApiKeyHeaderScheme,
+    AsyncApiKeyQueryScheme,
     AsyncHttpClient,
     AsyncHttpx2Client,
     AsyncRawClient,
+    AsyncSdkHook,
+    AsyncSdkHooksDict,
+    LoggingOptionsOrDict,
     RetryOptionsOrDict,
-    no_auth,
+    UnconfiguredAuthScheme,
     param,
 )
 
@@ -78,16 +83,22 @@ class AsyncSportsDataIoClient(BaseSportsDataIoClient[AsyncRawClient]):
         base_url: str | None = None,
         timeout: float = DEFAULT_TIMEOUT,
         retry_options: int | RetryOptionsOrDict | None = None,
+        logging_options: LoggingOptionsOrDict | None = None,
+        hooks: Sequence[AsyncSdkHook] | AsyncSdkHooksDict | None = None,
         custom_async_http_client: AsyncHttpClient | None = None,
-        api_key_header: str | None = None,
-        api_key_query: str | None = None,
+        api_key_header: str | Callable[[], Awaitable[str]] | None = None,
+        api_key_query: str | Callable[[], Awaitable[str]] | None = None,
     ) -> None:
-        super().__init__(base_url=base_url, timeout=timeout, retry_options=retry_options)
+        super().__init__(
+            base_url=base_url, timeout=timeout, retry_options=retry_options, logging_options=logging_options
+        )
         self._raw_client = AsyncRawClient(
             http_client=(
                 custom_async_http_client if custom_async_http_client is not None else AsyncHttpx2Client(timeout=timeout)
             ),
             retry_options=self._retry_options,
+            logging_options=self._logging_options,
+            hooks=hooks if hooks is not None else [],
             global_headers=[
                 param[str]("User-Agent", "SportsDataIoClient/1.0 Python"),
                 param[str]("X-APIMatic-Lang", "Python"),
@@ -97,13 +108,21 @@ class AsyncSportsDataIoClient(BaseSportsDataIoClient[AsyncRawClient]):
                 param[str]("X-APIMatic-Runtime", PYTHON_RUNTIME),
             ],
         )
+        if api_key_header is None:
+            api_key_header = os.environ.get("SPORTS_DATA_IO_API_KEY_HEADER", "").strip() or None
+        if api_key_query is None:
+            api_key_query = os.environ.get("SPORTS_DATA_IO_API_KEY_QUERY", "").strip() or None
         self._auth = AsyncAuthSchemes(
             api_key_header=(
-                ApiKeyHeaderScheme("Ocp-Apim-Subscription-Key", api_key_header)
+                AsyncApiKeyHeaderScheme("Ocp-Apim-Subscription-Key", api_key_header)
                 if api_key_header is not None
-                else no_auth
+                else UnconfiguredAuthScheme("api_key_header")
             ),
-            api_key_query=ApiKeyQueryScheme("key", api_key_query) if api_key_query is not None else no_auth,
+            api_key_query=(
+                AsyncApiKeyQueryScheme("key", api_key_query)
+                if api_key_query is not None
+                else UnconfiguredAuthScheme("api_key_query")
+            ),
         )
 
     @cached_property

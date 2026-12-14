@@ -6,6 +6,7 @@ from ..core import (
     ApiResult,
     AsyncAnySchemes,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -19,7 +20,7 @@ from ..errors.nba_v3_headshots_headshots_error import (
     nba_v3_headshots_headshots_error_mapper,
 )
 from ..models.enums.format import Format, FormatOrStr
-from ..models.headshot import Headshot
+from ..models.headshot_nba_api import HeadshotNbaApi
 from ..server.server import Server
 
 
@@ -29,7 +30,7 @@ class NbaV3Headshots:
 
     def nba_v3_headshots_headshots(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Headshot]:
+    ) -> list[HeadshotNbaApi]:
         """Headshots
 
         Args:
@@ -56,8 +57,8 @@ class AsyncNbaV3Headshots:
         self._with_raw_response = AsyncNbaV3HeadshotsWithRawResponse(client, server, auth)
 
     async def nba_v3_headshots_headshots(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Headshot]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[HeadshotNbaApi]:
         """Headshots
 
         Args:
@@ -82,7 +83,7 @@ class AsyncNbaV3Headshots:
 class NbaV3HeadshotsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def nba_v3_headshots_headshots(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Headshot], NbaV3HeadshotsHeadshotsErrorBody]:
+    ) -> ApiResult[list[HeadshotNbaApi], NbaV3HeadshotsHeadshotsErrorBody]:
         """Headshots
 
         Args:
@@ -97,7 +98,7 @@ class NbaV3HeadshotsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             url_template=self._server.default("/v3/nba/headshots/{format}/Headshots"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Headshot]],
+            decoder=json_decoder[list[HeadshotNbaApi]],
             error_mapper=nba_v3_headshots_headshots_error_mapper,
             request_options=request_options,
         )
@@ -105,8 +106,8 @@ class NbaV3HeadshotsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
 
 class AsyncNbaV3HeadshotsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def nba_v3_headshots_headshots(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Headshot], NbaV3HeadshotsHeadshotsErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[HeadshotNbaApi], NbaV3HeadshotsHeadshotsErrorBody]:
         """Headshots
 
         Args:
@@ -121,7 +122,7 @@ class AsyncNbaV3HeadshotsWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             url_template=self._server.default("/v3/nba/headshots/{format}/Headshots"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Headshot]],
+            decoder=async_json_decoder[list[HeadshotNbaApi]],
             error_mapper=nba_v3_headshots_headshots_error_mapper,
             request_options=request_options,
         )

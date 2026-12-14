@@ -7,14 +7,14 @@ from ..core import UNSET, Optional, SdkBaseModel
 from .fantasy_defense_game import FantasyDefenseGame, FantasyDefenseGameDict
 from .player_game import PlayerGame, PlayerGameDict
 from .quarter import Quarter, QuarterDict
-from .score3 import Score3, Score3Dict
+from .score_box_score_v3 import ScoreBoxScoreV3, ScoreBoxScoreV3Dict
 from .scoring_detail import ScoringDetail, ScoringDetailDict
 from .scoring_play import ScoringPlay, ScoringPlayDict
 from .team_game import TeamGame, TeamGameDict
 
 
 class BoxScoreV3(SdkBaseModel):
-    score: Optional[Score3] = Field(default=UNSET, alias="Score")
+    score: Optional[ScoreBoxScoreV3] = Field(default=UNSET, alias="Score")
     """The Score object related to this game"""
 
     quarters: Optional[list[Quarter]] = Field(default=UNSET, alias="Quarters")
@@ -37,7 +37,7 @@ class BoxScoreV3(SdkBaseModel):
 
 
 class BoxScoreV3Dict(TypedDict):
-    score: NotRequired[Score3Dict]
+    score: NotRequired[ScoreBoxScoreV3Dict]
     quarters: NotRequired[list[QuarterDict]]
     team_games: NotRequired[list[TeamGameDict]]
     player_games: NotRequired[list[PlayerGameDict]]

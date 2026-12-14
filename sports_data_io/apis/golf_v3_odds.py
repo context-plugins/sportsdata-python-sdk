@@ -6,6 +6,7 @@ from ..core import (
     ApiResult,
     AsyncAnySchemes,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -98,12 +99,12 @@ from ..errors.golf_v3_odds_tournament_odds_sportsbook_group_error import (
     GolfV3OddsTournamentOddsSportsbookGroupErrorBody,
     golf_v3_odds_tournament_odds_sportsbook_group_error_mapper,
 )
-from ..models.betting_entity_metadata_collection2 import BettingEntityMetadataCollection2
-from ..models.betting_event4 import BettingEvent4
-from ..models.betting_market2 import BettingMarket2
+from ..models.betting_entity_metadata_collection_golf_api import BettingEntityMetadataCollectionGolfApi
+from ..models.betting_event_golf_api import BettingEventGolfApi
+from ..models.betting_market_golf_api import BettingMarketGolfApi
 from ..models.enums.format import Format, FormatOrStr
 from ..models.enums.include import Include, IncludeOrStr
-from ..models.sportsbook import Sportsbook
+from ..models.sportsbook_golf_api import SportsbookGolfApi
 from ..models.tournament_odds import TournamentOdds
 from ..server.server import Server
 
@@ -114,7 +115,7 @@ class GolfV3Odds:
 
     def golf_v3_odds_betting_events_by_date(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[BettingEvent4]:
+    ) -> list[BettingEventGolfApi]:
         """The list of current BettingEvents for the given date, from which Betting Market data can be gathered via the
         Betting Markets by Event endpoint, for all available Betting Market types (e.g. Player Props, Team Props.)
 
@@ -138,7 +139,7 @@ class GolfV3Odds:
 
     def golf_v3_odds_betting_events_by_season(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[BettingEvent4]:
+    ) -> list[BettingEventGolfApi]:
         """The list of current BettingEvents for the given season, from which Betting Market data can be gathered via
         the Betting Markets by Event endpoint, for all available Betting Market types (e.g. Player Props, Team Props.)
 
@@ -161,7 +162,7 @@ class GolfV3Odds:
 
     def golf_v3_odds_betting_market(
         self, market_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> BettingMarket2:
+    ) -> BettingMarketGolfApi:
         """Betting MarketReturns full line movement for a given BettingMarket. Due to the sheer size of the output and
         the level of detail, it is intended for historical data purposes and not for the most up-to-the-second lines.
 
@@ -189,7 +190,7 @@ class GolfV3Odds:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> BettingMarket2:
+    ) -> BettingMarketGolfApi:
         """Returns full line movement for a given BettingMarket. Due to the sheer size of the output and the level of
         detail, it is intended for historical data purposes and not for the most up-to-the-second lines. A Sportsbook
         Group must be specified as a URL parameter.
@@ -219,7 +220,7 @@ class GolfV3Odds:
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket2]:
+    ) -> list[BettingMarketGolfApi]:
         """Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given
         BettingEventID.
 
@@ -260,7 +261,7 @@ class GolfV3Odds:
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket2]:
+    ) -> list[BettingMarketGolfApi]:
         """Returns the markets and available outcomes for a given BettingEventID. A Sportsbook Group must be specified
         as a URL parameter.
 
@@ -302,7 +303,7 @@ class GolfV3Odds:
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket2]:
+    ) -> list[BettingMarketGolfApi]:
         """Returns Markets and available outcomes for a given event and market type requested. A lighter call than by
         BettingEventID as it only includes markets tagged with the specific MarketType, a full list of which is
         available for each sport in its Betting Metadata endpoint.
@@ -347,7 +348,7 @@ class GolfV3Odds:
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket2]:
+    ) -> list[BettingMarketGolfApi]:
         """Returns Markets and available outcomes for a given event and market type requested. A lighter call than by
         BettingEventID as it only includes markets tagged with the specific MarketType, a full list of which is
         available for each sport in its Betting Metadata endpoint. A Sportsbook Group must be specified as a URL
@@ -397,7 +398,7 @@ class GolfV3Odds:
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket2]:
+    ) -> list[BettingMarketGolfApi]:
         """Returns the markets of all available types (e.g. Player Props) and available outcomes for a given
         TournamentID.
 
@@ -438,7 +439,7 @@ class GolfV3Odds:
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket2]:
+    ) -> list[BettingMarketGolfApi]:
         """Returns the markets of all available types (e.g. Player Props) and available outcomes for a given
         TournamentID. A Sportsbook Group must be specified as a URL parameter.
 
@@ -474,7 +475,7 @@ class GolfV3Odds:
 
     def golf_v3_odds_betting_metadata(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> BettingEntityMetadataCollection2:
+    ) -> BettingEntityMetadataCollectionGolfApi:
         """Returns the list of MarketTypes, BetTypes, PeriodTypes, OutcomeTypes, and ResultTypes to map the IDs to
         descriptive names. Also includes a list of the MarketType, BetType & PeriodType combinations which we will have
         resulting for.
@@ -501,7 +502,7 @@ class GolfV3Odds:
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket2]:
+    ) -> list[BettingMarketGolfApi]:
         """This works in the same way as Betting Markets by Market Type but is prefiltered to the Player Props type
         only. Ideal if your application will only ever require Player Props, but if you also want other types of props
         it is recommended to use the by Market Type endpoint.
@@ -655,7 +656,7 @@ class GolfV3Odds:
 
     def golf_v3_odds_sportsbooks_by_active(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Sportsbook]:
+    ) -> list[SportsbookGolfApi]:
         """A list of all available sportsbooks with their associated unique IDs.
 
         Args:
@@ -799,8 +800,8 @@ class AsyncGolfV3Odds:
         self._with_raw_response = AsyncGolfV3OddsWithRawResponse(client, server, auth)
 
     async def golf_v3_odds_betting_events_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[BettingEvent4]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[BettingEventGolfApi]:
         """The list of current BettingEvents for the given date, from which Betting Market data can be gathered via the
         Betting Markets by Event endpoint, for all available Betting Market types (e.g. Player Props, Team Props.)
 
@@ -823,8 +824,12 @@ class AsyncGolfV3Odds:
         )
 
     async def golf_v3_odds_betting_events_by_season(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[BettingEvent4]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[BettingEventGolfApi]:
         """The list of current BettingEvents for the given season, from which Betting Market data can be gathered via
         the Betting Markets by Event endpoint, for all available Betting Market types (e.g. Player Props, Team Props.)
 
@@ -846,8 +851,12 @@ class AsyncGolfV3Odds:
         )
 
     async def golf_v3_odds_betting_market(
-        self, market_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> BettingMarket2:
+        self,
+        market_id: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> BettingMarketGolfApi:
         """Betting MarketReturns full line movement for a given BettingMarket. Due to the sheer size of the output and
         the level of detail, it is intended for historical data purposes and not for the most up-to-the-second lines.
 
@@ -874,8 +883,8 @@ class AsyncGolfV3Odds:
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> BettingMarket2:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> BettingMarketGolfApi:
         """Returns full line movement for a given BettingMarket. Due to the sheer size of the output and the level of
         detail, it is intended for historical data purposes and not for the most up-to-the-second lines. A Sportsbook
         Group must be specified as a URL parameter.
@@ -904,8 +913,8 @@ class AsyncGolfV3Odds:
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket2]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[BettingMarketGolfApi]:
         """Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given
         BettingEventID.
 
@@ -945,8 +954,8 @@ class AsyncGolfV3Odds:
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket2]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[BettingMarketGolfApi]:
         """Returns the markets and available outcomes for a given BettingEventID. A Sportsbook Group must be specified
         as a URL parameter.
 
@@ -987,8 +996,8 @@ class AsyncGolfV3Odds:
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket2]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[BettingMarketGolfApi]:
         """Returns Markets and available outcomes for a given event and market type requested. A lighter call than by
         BettingEventID as it only includes markets tagged with the specific MarketType, a full list of which is
         available for each sport in its Betting Metadata endpoint.
@@ -1032,8 +1041,8 @@ class AsyncGolfV3Odds:
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket2]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[BettingMarketGolfApi]:
         """Returns Markets and available outcomes for a given event and market type requested. A lighter call than by
         BettingEventID as it only includes markets tagged with the specific MarketType, a full list of which is
         available for each sport in its Betting Metadata endpoint. A Sportsbook Group must be specified as a URL
@@ -1082,8 +1091,8 @@ class AsyncGolfV3Odds:
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket2]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[BettingMarketGolfApi]:
         """Returns the markets of all available types (e.g. Player Props) and available outcomes for a given
         TournamentID.
 
@@ -1123,8 +1132,8 @@ class AsyncGolfV3Odds:
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket2]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[BettingMarketGolfApi]:
         """Returns the markets of all available types (e.g. Player Props) and available outcomes for a given
         TournamentID. A Sportsbook Group must be specified as a URL parameter.
 
@@ -1159,8 +1168,8 @@ class AsyncGolfV3Odds:
         )
 
     async def golf_v3_odds_betting_metadata(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> BettingEntityMetadataCollection2:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> BettingEntityMetadataCollectionGolfApi:
         """Returns the list of MarketTypes, BetTypes, PeriodTypes, OutcomeTypes, and ResultTypes to map the IDs to
         descriptive names. Also includes a list of the MarketType, BetType & PeriodType combinations which we will have
         resulting for.
@@ -1188,8 +1197,8 @@ class AsyncGolfV3Odds:
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket2]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[BettingMarketGolfApi]:
         """This works in the same way as Betting Markets by Market Type but is prefiltered to the Player Props type
         only. Ideal if your application will only ever require Player Props, but if you also want other types of props
         it is recommended to use the by Market Type endpoint.
@@ -1229,7 +1238,7 @@ class AsyncGolfV3Odds:
         tournamentid: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> TournamentOdds:
         """In-tournament odds, updating constantly throughout the tournament, without line movement.
 
@@ -1257,7 +1266,7 @@ class AsyncGolfV3Odds:
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> TournamentOdds:
         """Pre-tournament odds, updating constantly until the tournament begins, with line movement. As this is for
         historical line movement, the cache time is set slower than the normal Tournament Odds endpoint. Called by
@@ -1287,7 +1296,7 @@ class AsyncGolfV3Odds:
         tournamentid: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> TournamentOdds:
         """In-tournament odds, updating constantly throughout the tournament, with line movement. As this is for
         historical line movement, the cache time is set slower than the normal In-Play Tournament Odds endpoint.
@@ -1316,7 +1325,7 @@ class AsyncGolfV3Odds:
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> TournamentOdds:
         """Pre-tournament odds, updating constantly until the tournament begins, with line movement. As this is for
         historical line movement, the cache time is set slower than the normal Tournament Odds endpoint. Called by
@@ -1342,8 +1351,8 @@ class AsyncGolfV3Odds:
         )
 
     async def golf_v3_odds_sportsbooks_by_active(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Sportsbook]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[SportsbookGolfApi]:
         """A list of all available sportsbooks with their associated unique IDs.
 
         Args:
@@ -1367,7 +1376,7 @@ class AsyncGolfV3Odds:
         tournamentid: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> TournamentOdds:
         """Pre-tournament odds, updating constantly until the tournament begins, without line movement.
 
@@ -1395,7 +1404,7 @@ class AsyncGolfV3Odds:
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> TournamentOdds:
         """Pre-tournament odds, updating constantly until the tournament begins, with line movement. As this is for
         historical line movement, the cache time is set slower than the normal Tournament Odds endpoint. Called by
@@ -1425,7 +1434,7 @@ class AsyncGolfV3Odds:
         tournamentid: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> TournamentOdds:
         """Pre-tournament odds, updating constantly until the tournament begins, with line movement. As this is for
         historical line movement, the cache time is set slower than the normal Tournament Odds endpoint.
@@ -1454,7 +1463,7 @@ class AsyncGolfV3Odds:
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> TournamentOdds:
         """Pre-tournament odds, updating constantly until the tournament begins, with line movement. As this is for
         historical line movement, the cache time is set slower than the normal Tournament Odds endpoint. Called by
@@ -1487,7 +1496,7 @@ class AsyncGolfV3Odds:
 class GolfV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def golf_v3_odds_betting_events_by_date(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[BettingEvent4], GolfV3OddsBettingEventsByDateErrorBody]:
+    ) -> ApiResult[list[BettingEventGolfApi], GolfV3OddsBettingEventsByDateErrorBody]:
         """The list of current BettingEvents for the given date, from which Betting Market data can be gathered via the
         Betting Markets by Event endpoint, for all available Betting Market types (e.g. Player Props, Team Props.)
 
@@ -1505,14 +1514,14 @@ class GolfV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             url_template=self._server.default("/v3/golf/odds/{format}/BettingEventsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BettingEvent4]],
+            decoder=json_decoder[list[BettingEventGolfApi]],
             error_mapper=golf_v3_odds_betting_events_by_date_error_mapper,
             request_options=request_options,
         )
 
     def golf_v3_odds_betting_events_by_season(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[BettingEvent4], GolfV3OddsBettingEventsBySeasonErrorBody]:
+    ) -> ApiResult[list[BettingEventGolfApi], GolfV3OddsBettingEventsBySeasonErrorBody]:
         """The list of current BettingEvents for the given season, from which Betting Market data can be gathered via
         the Betting Markets by Event endpoint, for all available Betting Market types (e.g. Player Props, Team Props.)
 
@@ -1529,14 +1538,14 @@ class GolfV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             url_template=self._server.default("/v3/golf/odds/{format}/BettingEvents/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BettingEvent4]],
+            decoder=json_decoder[list[BettingEventGolfApi]],
             error_mapper=golf_v3_odds_betting_events_by_season_error_mapper,
             request_options=request_options,
         )
 
     def golf_v3_odds_betting_market(
         self, market_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[BettingMarket2, GolfV3OddsBettingMarketErrorBody]:
+    ) -> ApiResult[BettingMarketGolfApi, GolfV3OddsBettingMarketErrorBody]:
         """Betting MarketReturns full line movement for a given BettingMarket. Due to the sheer size of the output and
         the level of detail, it is intended for historical data purposes and not for the most up-to-the-second lines.
 
@@ -1553,7 +1562,7 @@ class GolfV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             url_template=self._server.default("/v3/golf/odds/{format}/BettingMarket/{marketId}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("marketId", market_id)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[BettingMarket2],
+            decoder=json_decoder[BettingMarketGolfApi],
             error_mapper=golf_v3_odds_betting_market_error_mapper,
             request_options=request_options,
         )
@@ -1565,7 +1574,7 @@ class GolfV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[BettingMarket2, GolfV3OddsBettingMarketSportsbookGroupErrorBody]:
+    ) -> ApiResult[BettingMarketGolfApi, GolfV3OddsBettingMarketSportsbookGroupErrorBody]:
         """Returns full line movement for a given BettingMarket. Due to the sheer size of the output and the level of
         detail, it is intended for historical data purposes and not for the most up-to-the-second lines. A Sportsbook
         Group must be specified as a URL parameter.
@@ -1588,7 +1597,7 @@ class GolfV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
                 param[str]("sportsbookgroup", sportsbookgroup),
             ],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[BettingMarket2],
+            decoder=json_decoder[BettingMarketGolfApi],
             error_mapper=golf_v3_odds_betting_market_sportsbook_group_error_mapper,
             request_options=request_options,
         )
@@ -1600,7 +1609,7 @@ class GolfV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket2], GolfV3OddsBettingMarketsByEventErrorBody]:
+    ) -> ApiResult[list[BettingMarketGolfApi], GolfV3OddsBettingMarketsByEventErrorBody]:
         """Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given
         BettingEventID.
 
@@ -1630,7 +1639,7 @@ class GolfV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             path_params=[param[FormatOrStr]("format", format_), param[str]("eventId", event_id)],
             query_params=[param[IncludeOrStr | None]("include", include)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BettingMarket2]],
+            decoder=json_decoder[list[BettingMarketGolfApi]],
             error_mapper=golf_v3_odds_betting_markets_by_event_error_mapper,
             request_options=request_options,
         )
@@ -1643,7 +1652,7 @@ class GolfV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket2], GolfV3OddsBettingMarketsByEventSportsbookGroupErrorBody]:
+    ) -> ApiResult[list[BettingMarketGolfApi], GolfV3OddsBettingMarketsByEventSportsbookGroupErrorBody]:
         """Returns the markets and available outcomes for a given BettingEventID. A Sportsbook Group must be specified
         as a URL parameter.
 
@@ -1680,7 +1689,7 @@ class GolfV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             ],
             query_params=[param[IncludeOrStr | None]("include", include)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BettingMarket2]],
+            decoder=json_decoder[list[BettingMarketGolfApi]],
             error_mapper=golf_v3_odds_betting_markets_by_event_sportsbook_group_error_mapper,
             request_options=request_options,
         )
@@ -1693,7 +1702,7 @@ class GolfV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket2], GolfV3OddsBettingMarketsByMarketTypeErrorBody]:
+    ) -> ApiResult[list[BettingMarketGolfApi], GolfV3OddsBettingMarketsByMarketTypeErrorBody]:
         """Returns Markets and available outcomes for a given event and market type requested. A lighter call than by
         BettingEventID as it only includes markets tagged with the specific MarketType, a full list of which is
         available for each sport in its Betting Metadata endpoint.
@@ -1732,7 +1741,7 @@ class GolfV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             ],
             query_params=[param[IncludeOrStr | None]("include", include)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BettingMarket2]],
+            decoder=json_decoder[list[BettingMarketGolfApi]],
             error_mapper=golf_v3_odds_betting_markets_by_market_type_error_mapper,
             request_options=request_options,
         )
@@ -1746,7 +1755,7 @@ class GolfV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket2], GolfV3OddsBettingMarketsByMarketTypeSportsbookGroupErrorBody]:
+    ) -> ApiResult[list[BettingMarketGolfApi], GolfV3OddsBettingMarketsByMarketTypeSportsbookGroupErrorBody]:
         """Returns Markets and available outcomes for a given event and market type requested. A lighter call than by
         BettingEventID as it only includes markets tagged with the specific MarketType, a full list of which is
         available for each sport in its Betting Metadata endpoint. A Sportsbook Group must be specified as a URL
@@ -1788,7 +1797,7 @@ class GolfV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             ],
             query_params=[param[IncludeOrStr | None]("include", include)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BettingMarket2]],
+            decoder=json_decoder[list[BettingMarketGolfApi]],
             error_mapper=golf_v3_odds_betting_markets_by_market_type_sportsbook_group_error_mapper,
             request_options=request_options,
         )
@@ -1800,7 +1809,7 @@ class GolfV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket2], GolfV3OddsBettingMarketsByTournamentErrorBody]:
+    ) -> ApiResult[list[BettingMarketGolfApi], GolfV3OddsBettingMarketsByTournamentErrorBody]:
         """Returns the markets of all available types (e.g. Player Props) and available outcomes for a given
         TournamentID.
 
@@ -1830,7 +1839,7 @@ class GolfV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             path_params=[param[FormatOrStr]("format", format_), param[str]("tournamentid", tournamentid)],
             query_params=[param[IncludeOrStr | None]("include", include)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BettingMarket2]],
+            decoder=json_decoder[list[BettingMarketGolfApi]],
             error_mapper=golf_v3_odds_betting_markets_by_tournament_error_mapper,
             request_options=request_options,
         )
@@ -1843,7 +1852,7 @@ class GolfV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket2], GolfV3OddsBettingMarketsByTournamentSportsbookGroupErrorBody]:
+    ) -> ApiResult[list[BettingMarketGolfApi], GolfV3OddsBettingMarketsByTournamentSportsbookGroupErrorBody]:
         """Returns the markets of all available types (e.g. Player Props) and available outcomes for a given
         TournamentID. A Sportsbook Group must be specified as a URL parameter.
 
@@ -1880,14 +1889,14 @@ class GolfV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             ],
             query_params=[param[IncludeOrStr | None]("include", include)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BettingMarket2]],
+            decoder=json_decoder[list[BettingMarketGolfApi]],
             error_mapper=golf_v3_odds_betting_markets_by_tournament_sportsbook_group_error_mapper,
             request_options=request_options,
         )
 
     def golf_v3_odds_betting_metadata(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[BettingEntityMetadataCollection2, GolfV3OddsBettingMetadataErrorBody]:
+    ) -> ApiResult[BettingEntityMetadataCollectionGolfApi, GolfV3OddsBettingMetadataErrorBody]:
         """Returns the list of MarketTypes, BetTypes, PeriodTypes, OutcomeTypes, and ResultTypes to map the IDs to
         descriptive names. Also includes a list of the MarketType, BetType & PeriodType combinations which we will have
         resulting for.
@@ -1904,7 +1913,7 @@ class GolfV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             url_template=self._server.default("/v3/golf/odds/{format}/BettingMetadata"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[BettingEntityMetadataCollection2],
+            decoder=json_decoder[BettingEntityMetadataCollectionGolfApi],
             error_mapper=golf_v3_odds_betting_metadata_error_mapper,
             request_options=request_options,
         )
@@ -1917,7 +1926,7 @@ class GolfV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket2], GolfV3OddsBettingPlayerPropsByTournamentSportsbookGroupErrorBody]:
+    ) -> ApiResult[list[BettingMarketGolfApi], GolfV3OddsBettingPlayerPropsByTournamentSportsbookGroupErrorBody]:
         """This works in the same way as Betting Markets by Market Type but is prefiltered to the Player Props type
         only. Ideal if your application will only ever require Player Props, but if you also want other types of props
         it is recommended to use the by Market Type endpoint.
@@ -1955,7 +1964,7 @@ class GolfV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             ],
             query_params=[param[IncludeOrStr | None]("include", include)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BettingMarket2]],
+            decoder=json_decoder[list[BettingMarketGolfApi]],
             error_mapper=golf_v3_odds_betting_player_props_by_tournament_sportsbook_group_error_mapper,
             request_options=request_options,
         )
@@ -2095,7 +2104,7 @@ class GolfV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
 
     def golf_v3_odds_sportsbooks_by_active(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Sportsbook], GolfV3OddsSportsbooksByActiveErrorBody]:
+    ) -> ApiResult[list[SportsbookGolfApi], GolfV3OddsSportsbooksByActiveErrorBody]:
         """A list of all available sportsbooks with their associated unique IDs.
 
         Args:
@@ -2110,7 +2119,7 @@ class GolfV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             url_template=self._server.default("/v3/golf/odds/{format}/ActiveSportsbooks"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Sportsbook]],
+            decoder=json_decoder[list[SportsbookGolfApi]],
             error_mapper=golf_v3_odds_sportsbooks_by_active_error_mapper,
             request_options=request_options,
         )
@@ -2249,8 +2258,8 @@ class GolfV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
 
 class AsyncGolfV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def golf_v3_odds_betting_events_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[BettingEvent4], GolfV3OddsBettingEventsByDateErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[BettingEventGolfApi], GolfV3OddsBettingEventsByDateErrorBody]:
         """The list of current BettingEvents for the given date, from which Betting Market data can be gathered via the
         Betting Markets by Event endpoint, for all available Betting Market types (e.g. Player Props, Team Props.)
 
@@ -2268,14 +2277,18 @@ class AsyncGolfV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             url_template=self._server.default("/v3/golf/odds/{format}/BettingEventsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BettingEvent4]],
+            decoder=async_json_decoder[list[BettingEventGolfApi]],
             error_mapper=golf_v3_odds_betting_events_by_date_error_mapper,
             request_options=request_options,
         )
 
     async def golf_v3_odds_betting_events_by_season(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[BettingEvent4], GolfV3OddsBettingEventsBySeasonErrorBody]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[BettingEventGolfApi], GolfV3OddsBettingEventsBySeasonErrorBody]:
         """The list of current BettingEvents for the given season, from which Betting Market data can be gathered via
         the Betting Markets by Event endpoint, for all available Betting Market types (e.g. Player Props, Team Props.)
 
@@ -2292,14 +2305,18 @@ class AsyncGolfV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             url_template=self._server.default("/v3/golf/odds/{format}/BettingEvents/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BettingEvent4]],
+            decoder=async_json_decoder[list[BettingEventGolfApi]],
             error_mapper=golf_v3_odds_betting_events_by_season_error_mapper,
             request_options=request_options,
         )
 
     async def golf_v3_odds_betting_market(
-        self, market_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[BettingMarket2, GolfV3OddsBettingMarketErrorBody]:
+        self,
+        market_id: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[BettingMarketGolfApi, GolfV3OddsBettingMarketErrorBody]:
         """Betting MarketReturns full line movement for a given BettingMarket. Due to the sheer size of the output and
         the level of detail, it is intended for historical data purposes and not for the most up-to-the-second lines.
 
@@ -2316,7 +2333,7 @@ class AsyncGolfV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             url_template=self._server.default("/v3/golf/odds/{format}/BettingMarket/{marketId}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("marketId", market_id)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[BettingMarket2],
+            decoder=async_json_decoder[BettingMarketGolfApi],
             error_mapper=golf_v3_odds_betting_market_error_mapper,
             request_options=request_options,
         )
@@ -2327,8 +2344,8 @@ class AsyncGolfV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[BettingMarket2, GolfV3OddsBettingMarketSportsbookGroupErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[BettingMarketGolfApi, GolfV3OddsBettingMarketSportsbookGroupErrorBody]:
         """Returns full line movement for a given BettingMarket. Due to the sheer size of the output and the level of
         detail, it is intended for historical data purposes and not for the most up-to-the-second lines. A Sportsbook
         Group must be specified as a URL parameter.
@@ -2351,7 +2368,7 @@ class AsyncGolfV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
                 param[str]("sportsbookgroup", sportsbookgroup),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[BettingMarket2],
+            decoder=async_json_decoder[BettingMarketGolfApi],
             error_mapper=golf_v3_odds_betting_market_sportsbook_group_error_mapper,
             request_options=request_options,
         )
@@ -2362,8 +2379,8 @@ class AsyncGolfV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket2], GolfV3OddsBettingMarketsByEventErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[BettingMarketGolfApi], GolfV3OddsBettingMarketsByEventErrorBody]:
         """Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given
         BettingEventID.
 
@@ -2393,7 +2410,7 @@ class AsyncGolfV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             path_params=[param[FormatOrStr]("format", format_), param[str]("eventId", event_id)],
             query_params=[param[IncludeOrStr | None]("include", include)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BettingMarket2]],
+            decoder=async_json_decoder[list[BettingMarketGolfApi]],
             error_mapper=golf_v3_odds_betting_markets_by_event_error_mapper,
             request_options=request_options,
         )
@@ -2405,8 +2422,8 @@ class AsyncGolfV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket2], GolfV3OddsBettingMarketsByEventSportsbookGroupErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[BettingMarketGolfApi], GolfV3OddsBettingMarketsByEventSportsbookGroupErrorBody]:
         """Returns the markets and available outcomes for a given BettingEventID. A Sportsbook Group must be specified
         as a URL parameter.
 
@@ -2443,7 +2460,7 @@ class AsyncGolfV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             ],
             query_params=[param[IncludeOrStr | None]("include", include)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BettingMarket2]],
+            decoder=async_json_decoder[list[BettingMarketGolfApi]],
             error_mapper=golf_v3_odds_betting_markets_by_event_sportsbook_group_error_mapper,
             request_options=request_options,
         )
@@ -2455,8 +2472,8 @@ class AsyncGolfV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket2], GolfV3OddsBettingMarketsByMarketTypeErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[BettingMarketGolfApi], GolfV3OddsBettingMarketsByMarketTypeErrorBody]:
         """Returns Markets and available outcomes for a given event and market type requested. A lighter call than by
         BettingEventID as it only includes markets tagged with the specific MarketType, a full list of which is
         available for each sport in its Betting Metadata endpoint.
@@ -2495,7 +2512,7 @@ class AsyncGolfV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             ],
             query_params=[param[IncludeOrStr | None]("include", include)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BettingMarket2]],
+            decoder=async_json_decoder[list[BettingMarketGolfApi]],
             error_mapper=golf_v3_odds_betting_markets_by_market_type_error_mapper,
             request_options=request_options,
         )
@@ -2508,8 +2525,8 @@ class AsyncGolfV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket2], GolfV3OddsBettingMarketsByMarketTypeSportsbookGroupErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[BettingMarketGolfApi], GolfV3OddsBettingMarketsByMarketTypeSportsbookGroupErrorBody]:
         """Returns Markets and available outcomes for a given event and market type requested. A lighter call than by
         BettingEventID as it only includes markets tagged with the specific MarketType, a full list of which is
         available for each sport in its Betting Metadata endpoint. A Sportsbook Group must be specified as a URL
@@ -2551,7 +2568,7 @@ class AsyncGolfV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             ],
             query_params=[param[IncludeOrStr | None]("include", include)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BettingMarket2]],
+            decoder=async_json_decoder[list[BettingMarketGolfApi]],
             error_mapper=golf_v3_odds_betting_markets_by_market_type_sportsbook_group_error_mapper,
             request_options=request_options,
         )
@@ -2562,8 +2579,8 @@ class AsyncGolfV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket2], GolfV3OddsBettingMarketsByTournamentErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[BettingMarketGolfApi], GolfV3OddsBettingMarketsByTournamentErrorBody]:
         """Returns the markets of all available types (e.g. Player Props) and available outcomes for a given
         TournamentID.
 
@@ -2593,7 +2610,7 @@ class AsyncGolfV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             path_params=[param[FormatOrStr]("format", format_), param[str]("tournamentid", tournamentid)],
             query_params=[param[IncludeOrStr | None]("include", include)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BettingMarket2]],
+            decoder=async_json_decoder[list[BettingMarketGolfApi]],
             error_mapper=golf_v3_odds_betting_markets_by_tournament_error_mapper,
             request_options=request_options,
         )
@@ -2605,8 +2622,8 @@ class AsyncGolfV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket2], GolfV3OddsBettingMarketsByTournamentSportsbookGroupErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[BettingMarketGolfApi], GolfV3OddsBettingMarketsByTournamentSportsbookGroupErrorBody]:
         """Returns the markets of all available types (e.g. Player Props) and available outcomes for a given
         TournamentID. A Sportsbook Group must be specified as a URL parameter.
 
@@ -2643,14 +2660,14 @@ class AsyncGolfV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             ],
             query_params=[param[IncludeOrStr | None]("include", include)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BettingMarket2]],
+            decoder=async_json_decoder[list[BettingMarketGolfApi]],
             error_mapper=golf_v3_odds_betting_markets_by_tournament_sportsbook_group_error_mapper,
             request_options=request_options,
         )
 
     async def golf_v3_odds_betting_metadata(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[BettingEntityMetadataCollection2, GolfV3OddsBettingMetadataErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[BettingEntityMetadataCollectionGolfApi, GolfV3OddsBettingMetadataErrorBody]:
         """Returns the list of MarketTypes, BetTypes, PeriodTypes, OutcomeTypes, and ResultTypes to map the IDs to
         descriptive names. Also includes a list of the MarketType, BetType & PeriodType combinations which we will have
         resulting for.
@@ -2667,7 +2684,7 @@ class AsyncGolfV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             url_template=self._server.default("/v3/golf/odds/{format}/BettingMetadata"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[BettingEntityMetadataCollection2],
+            decoder=async_json_decoder[BettingEntityMetadataCollectionGolfApi],
             error_mapper=golf_v3_odds_betting_metadata_error_mapper,
             request_options=request_options,
         )
@@ -2679,8 +2696,8 @@ class AsyncGolfV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket2], GolfV3OddsBettingPlayerPropsByTournamentSportsbookGroupErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[BettingMarketGolfApi], GolfV3OddsBettingPlayerPropsByTournamentSportsbookGroupErrorBody]:
         """This works in the same way as Betting Markets by Market Type but is prefiltered to the Player Props type
         only. Ideal if your application will only ever require Player Props, but if you also want other types of props
         it is recommended to use the by Market Type endpoint.
@@ -2718,7 +2735,7 @@ class AsyncGolfV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             ],
             query_params=[param[IncludeOrStr | None]("include", include)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BettingMarket2]],
+            decoder=async_json_decoder[list[BettingMarketGolfApi]],
             error_mapper=golf_v3_odds_betting_player_props_by_tournament_sportsbook_group_error_mapper,
             request_options=request_options,
         )
@@ -2728,7 +2745,7 @@ class AsyncGolfV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         tournamentid: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[TournamentOdds, GolfV3OddsInPlayTournamentOddsErrorBody]:
         """In-tournament odds, updating constantly throughout the tournament, without line movement.
 
@@ -2757,7 +2774,7 @@ class AsyncGolfV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[TournamentOdds, GolfV3OddsInPlayTournamentOddsSportsbookGroupErrorBody]:
         """Pre-tournament odds, updating constantly until the tournament begins, with line movement. As this is for
         historical line movement, the cache time is set slower than the normal Tournament Odds endpoint. Called by
@@ -2794,7 +2811,7 @@ class AsyncGolfV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         tournamentid: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[TournamentOdds, GolfV3OddsInPlayTournamentOddsLineMovementErrorBody]:
         """In-tournament odds, updating constantly throughout the tournament, with line movement. As this is for
         historical line movement, the cache time is set slower than the normal In-Play Tournament Odds endpoint.
@@ -2824,7 +2841,7 @@ class AsyncGolfV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[TournamentOdds, GolfV3OddsInPlayTournamentOddsLineMovementSportsbookGroupErrorBody]:
         """Pre-tournament odds, updating constantly until the tournament begins, with line movement. As this is for
         historical line movement, the cache time is set slower than the normal Tournament Odds endpoint. Called by
@@ -2857,8 +2874,8 @@ class AsyncGolfV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         )
 
     async def golf_v3_odds_sportsbooks_by_active(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Sportsbook], GolfV3OddsSportsbooksByActiveErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[SportsbookGolfApi], GolfV3OddsSportsbooksByActiveErrorBody]:
         """A list of all available sportsbooks with their associated unique IDs.
 
         Args:
@@ -2873,7 +2890,7 @@ class AsyncGolfV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             url_template=self._server.default("/v3/golf/odds/{format}/ActiveSportsbooks"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Sportsbook]],
+            decoder=async_json_decoder[list[SportsbookGolfApi]],
             error_mapper=golf_v3_odds_sportsbooks_by_active_error_mapper,
             request_options=request_options,
         )
@@ -2883,7 +2900,7 @@ class AsyncGolfV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         tournamentid: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[TournamentOdds, GolfV3OddsTournamentOddsErrorBody]:
         """Pre-tournament odds, updating constantly until the tournament begins, without line movement.
 
@@ -2912,7 +2929,7 @@ class AsyncGolfV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[TournamentOdds, GolfV3OddsTournamentOddsSportsbookGroupErrorBody]:
         """Pre-tournament odds, updating constantly until the tournament begins, with line movement. As this is for
         historical line movement, the cache time is set slower than the normal Tournament Odds endpoint. Called by
@@ -2947,7 +2964,7 @@ class AsyncGolfV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         tournamentid: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[TournamentOdds, GolfV3OddsTournamentOddsLineMovementErrorBody]:
         """Pre-tournament odds, updating constantly until the tournament begins, with line movement. As this is for
         historical line movement, the cache time is set slower than the normal Tournament Odds endpoint.
@@ -2977,7 +2994,7 @@ class AsyncGolfV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[TournamentOdds, GolfV3OddsTournamentOddsLineMovementSportsbookGroupErrorBody]:
         """Pre-tournament odds, updating constantly until the tournament begins, with line movement. As this is for
         historical line movement, the cache time is set slower than the normal Tournament Odds endpoint. Called by

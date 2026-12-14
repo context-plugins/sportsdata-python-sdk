@@ -6,6 +6,7 @@ from ..core import (
     ApiResult,
     AsyncAnySchemes,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -1173,7 +1174,7 @@ class AsyncNflV3Stats:
         hometeam: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BoxScoreV3:
         """Full statistical information for a given team's game in a specified season and week, down to the team and
         player stat level, delivered after the game is complete.
@@ -1206,7 +1207,7 @@ class AsyncNflV3Stats:
         hometeam: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BoxScoreV3:
         """Full statistical information for a specified game, down to the team and player stat level, delivered live
         during the game, called for a given team's game in a given week and season.
@@ -1233,7 +1234,11 @@ class AsyncNflV3Stats:
         )
 
     async def nfl_v3_stats_box_score_final(
-        self, scoreid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        scoreid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BoxScoreV3:
         """Full statistical information for a specified game, down to the team and player stat level, delivered after
         the game is complete.
@@ -1256,7 +1261,11 @@ class AsyncNflV3Stats:
         )
 
     async def nfl_v3_stats_box_score_live_final(
-        self, scoreid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        scoreid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BoxScoreV3:
         """Full statistical information for a specified game, down to the team and player stat level, delivered live
         during the game, called per individual game.
@@ -1284,7 +1293,7 @@ class AsyncNflV3Stats:
         week: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[BoxScoreV3]:
         """Full statistical information for a specified game week for each game that took place, down to the team and
         player stat level, delivered after the game is complete.
@@ -1317,7 +1326,7 @@ class AsyncNflV3Stats:
         *,
         format_: FormatOrStr = Format.JSON,
         playerstoinclude: PlayerstoincludeOrStr = Playerstoinclude.ALL,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[BoxScoreV3]:
         """This method returns all box scores for a given season and week, but only returns player stats that have
         changed in the last X minutes as specified in your API call. You can also filter by type of player stats to
@@ -1360,7 +1369,7 @@ class AsyncNflV3Stats:
         numberofplays: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[BoxScoreV3]:
         """Gets simulated live box scores of NFL games, covering the Conference Championship games on January 21, 2018.
 
@@ -1388,7 +1397,7 @@ class AsyncNflV3Stats:
         week: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[FantasyDefenseGame]:
         """Returns stats and fantasy points for a given game for the fantasy defense team (not IDP.)
 
@@ -1419,7 +1428,7 @@ class AsyncNflV3Stats:
         team: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> FantasyDefenseGame:
         """Returns stats and fantasy points for a given team's game for the fantasy defense team (not IDP.)
 
@@ -1445,7 +1454,11 @@ class AsyncNflV3Stats:
         )
 
     async def nfl_v3_stats_fantasy_defense_season_stats_all(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[FantasyDefenseSeason]:
         """Returns stats and fantasy points for a given season for the fantasy defense team (not IDP.)
 
@@ -1473,7 +1486,7 @@ class AsyncNflV3Stats:
         team: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> FantasyDefenseSeason:
         """Returns stats and fantasy points for a given team and season for the fantasy defense team (not IDP.)
 
@@ -1502,7 +1515,7 @@ class AsyncNflV3Stats:
         week: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[PlayerOwnership]:
         """Projected fantasy ownership of all players for a given season.
 
@@ -1532,7 +1545,7 @@ class AsyncNflV3Stats:
         week: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[FantasyGame]:
         """Returns a simple list of fantasy points and stats for each player for a given week.
 
@@ -1557,7 +1570,11 @@ class AsyncNflV3Stats:
         )
 
     async def nfl_v3_stats_games_by_season_final(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[Score]:
         """Full scores and gameday info, including weather, referee, infotainment odds, as well as all of the quarter
         scores and full-time score.
@@ -1586,7 +1603,7 @@ class AsyncNflV3Stats:
         week: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[Injury]:
         """A list of all injured players and a description of their injuries.
 
@@ -1617,7 +1634,7 @@ class AsyncNflV3Stats:
         team: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[Injury]:
         """A list of all injured players on a specified team and a description of their injuries.
 
@@ -1649,7 +1666,7 @@ class AsyncNflV3Stats:
         numberofgames: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[PlayerGame]:
         """Specify a season, a player, and number of games (either an integer or <code>all</code>) to see all of their
         box score logs. Refreshed after their most recent game is complete.
@@ -1679,7 +1696,7 @@ class AsyncNflV3Stats:
         week: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[PlayerGameRedZone]:
         """Delivers all offensive stats within the red zone (within the 20-yard line of the defensive team) for all
         players in a given season or week.
@@ -1710,7 +1727,7 @@ class AsyncNflV3Stats:
         week: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[PlayerGameRedZone]:
         """Delivers all offensive stats within the 5-yard line of the defensive team for all players in a given season
         or week.
@@ -1741,7 +1758,7 @@ class AsyncNflV3Stats:
         week: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[PlayerGameRedZone]:
         """Delivers all offensive stats within the 10-yard line of the defensive team for all players in a given season
         or week.
@@ -1773,7 +1790,7 @@ class AsyncNflV3Stats:
         team: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[PlayerGame]:
         """Returns the box score statistical record for all involved players in a given team's game in a given week
         after the game has concluded.
@@ -1806,7 +1823,7 @@ class AsyncNflV3Stats:
         team: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[PlayerGame]:
         """Returns the box score statistical record for all involved players across a given team's game in a given week,
         updated live as the game takes place.
@@ -1838,7 +1855,7 @@ class AsyncNflV3Stats:
         week: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[PlayerGame]:
         """Returns the box score statistical record for all involved players across all teams' games in a given week
         after the game has concluded.
@@ -1869,7 +1886,7 @@ class AsyncNflV3Stats:
         week: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[PlayerGame]:
         """Returns the box score statistical record for all involved players across a given week, updated live as the
         game takes place.
@@ -1895,7 +1912,11 @@ class AsyncNflV3Stats:
         )
 
     async def nfl_v3_stats_player_game_stats_delta(
-        self, minutes: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        minutes: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[PlayerGame]:
         """This method returns all player game stats, but only returns player stats that have changed in the last X
         minutes as specified in your API call. By definition this is a live endpoint, not final.
@@ -1925,7 +1946,7 @@ class AsyncNflV3Stats:
         minutes: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[PlayerGame]:
         """This method returns all player scores for a given season and week, but only returns player stats that have
         changed in the last X minutes as specified in your API call. Ideal for live applications.
@@ -1953,7 +1974,11 @@ class AsyncNflV3Stats:
         )
 
     async def nfl_v3_stats_player_season_red_zone_stats(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[PlayerSeasonRedZone]:
         """Delivers all offensive stats within the red zone (within the 20-yard line of the defensive team) for all
         players in a given season (i.e. the season total, not each individual game record.)
@@ -1977,7 +2002,11 @@ class AsyncNflV3Stats:
         )
 
     async def nfl_v3_stats_player_season_red_zone_stats_inside_five(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[PlayerSeasonRedZone]:
         """Delivers all offensive stats within the 5-yard line of the defensive team for all players in a given season
         (i.e. the season total, not each individual game record.)
@@ -2001,7 +2030,11 @@ class AsyncNflV3Stats:
         )
 
     async def nfl_v3_stats_player_season_red_zone_stats_inside_ten(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[PlayerSeasonRedZone]:
         """Delivers all offensive stats within the 10-yard line of the defensive team for all players in a given season
         (i.e. the season total, not each individual game record.)
@@ -2025,7 +2058,11 @@ class AsyncNflV3Stats:
         )
 
     async def nfl_v3_stats_player_season_stats(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[PlayerSeason]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for all players for a
         given season.
@@ -2054,7 +2091,7 @@ class AsyncNflV3Stats:
         team: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[PlayerSeason]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for a given team's
         players in a given season.
@@ -2079,7 +2116,11 @@ class AsyncNflV3Stats:
         )
 
     async def nfl_v3_stats_player_season_third_down_stats(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[PlayerSeasonThirdDown]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for all players on the
         third down for a given season.
@@ -2103,7 +2144,11 @@ class AsyncNflV3Stats:
         )
 
     async def nfl_v3_stats_pro_bowlers(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[PlayerInfo]:
         """A list of players involved in the Pro Bowl, by season.
 
@@ -2130,7 +2175,7 @@ class AsyncNflV3Stats:
         week: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[TeamGame]:
         """Returns the box score statistical record team-wide (aggregated from all players) for a given team's game in a
         given week after the game has concluded.
@@ -3246,7 +3291,7 @@ class AsyncNflV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         hometeam: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BoxScoreV3, NflV3StatsBoxScoreByTeamFinalErrorBody]:
         """Full statistical information for a given team's game in a specified season and week, down to the team and
         player stat level, delivered after the game is complete.
@@ -3285,7 +3330,7 @@ class AsyncNflV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         hometeam: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BoxScoreV3, NflV3StatsBoxScoreByTeamLiveFinalErrorBody]:
         """Full statistical information for a specified game, down to the team and player stat level, delivered live
         during the game, called for a given team's game in a given week and season.
@@ -3318,7 +3363,11 @@ class AsyncNflV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         )
 
     async def nfl_v3_stats_box_score_final(
-        self, scoreid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        scoreid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BoxScoreV3, NflV3StatsBoxScoreFinalErrorBody]:
         """Full statistical information for a specified game, down to the team and player stat level, delivered after
         the game is complete.
@@ -3342,7 +3391,11 @@ class AsyncNflV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         )
 
     async def nfl_v3_stats_box_score_live_final(
-        self, scoreid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        scoreid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BoxScoreV3, NflV3StatsBoxScoreLiveFinalErrorBody]:
         """Full statistical information for a specified game, down to the team and player stat level, delivered live
         during the game, called per individual game.
@@ -3371,7 +3424,7 @@ class AsyncNflV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         week: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[BoxScoreV3], NflV3StatsBoxScoresByWeekFinalErrorBody]:
         """Full statistical information for a specified game week for each game that took place, down to the team and
         player stat level, delivered after the game is complete.
@@ -3405,7 +3458,7 @@ class AsyncNflV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         *,
         format_: FormatOrStr = Format.JSON,
         playerstoinclude: PlayerstoincludeOrStr = Playerstoinclude.ALL,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[BoxScoreV3], NflV3StatsBoxScoresDeltaByWeekErrorBody]:
         """This method returns all box scores for a given season and week, but only returns player stats that have
         changed in the last X minutes as specified in your API call. You can also filter by type of player stats to
@@ -3452,7 +3505,7 @@ class AsyncNflV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         numberofplays: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[BoxScoreV3], NflV3StatsBoxScoresSimulationErrorBody]:
         """Gets simulated live box scores of NFL games, covering the Conference Championship games on January 21, 2018.
 
@@ -3481,7 +3534,7 @@ class AsyncNflV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         week: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[FantasyDefenseGame], NflV3StatsFantasyDefenseGameStatsAllErrorBody]:
         """Returns stats and fantasy points for a given game for the fantasy defense team (not IDP.)
 
@@ -3513,7 +3566,7 @@ class AsyncNflV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         team: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[FantasyDefenseGame, NflV3StatsFantasyDefenseGameStatsByTeamErrorBody]:
         """Returns stats and fantasy points for a given team's game for the fantasy defense team (not IDP.)
 
@@ -3547,7 +3600,11 @@ class AsyncNflV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         )
 
     async def nfl_v3_stats_fantasy_defense_season_stats_all(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[FantasyDefenseSeason], NflV3StatsFantasyDefenseSeasonStatsAllErrorBody]:
         """Returns stats and fantasy points for a given season for the fantasy defense team (not IDP.)
 
@@ -3576,7 +3633,7 @@ class AsyncNflV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         team: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[FantasyDefenseSeason, NflV3StatsFantasyDefenseSeasonStatsByTeamErrorBody]:
         """Returns stats and fantasy points for a given team and season for the fantasy defense team (not IDP.)
 
@@ -3606,7 +3663,7 @@ class AsyncNflV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         week: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[PlayerOwnership], NflV3StatsFantasyPlayerOwnershipPercentagesSeasonLongByWeekErrorBody]:
         """Projected fantasy ownership of all players for a given season.
 
@@ -3637,7 +3694,7 @@ class AsyncNflV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         week: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[FantasyGame], NflV3StatsFantasyPointsByWeekErrorBody]:
         """Returns a simple list of fantasy points and stats for each player for a given week.
 
@@ -3663,7 +3720,11 @@ class AsyncNflV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         )
 
     async def nfl_v3_stats_games_by_season_final(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[Score], NflV3StatsGamesBySeasonFinalErrorBody]:
         """Full scores and gameday info, including weather, referee, infotainment odds, as well as all of the quarter
         scores and full-time score.
@@ -3693,7 +3754,7 @@ class AsyncNflV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         week: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[Injury], NflV3StatsInjuriesAllErrorBody]:
         """A list of all injured players and a description of their injuries.
 
@@ -3725,7 +3786,7 @@ class AsyncNflV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         team: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[Injury], NflV3StatsInjuriesByTeamErrorBody]:
         """A list of all injured players on a specified team and a description of their injuries.
 
@@ -3763,7 +3824,7 @@ class AsyncNflV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         numberofgames: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[PlayerGame], NflV3StatsPlayerGameLogsBySeasonErrorBody]:
         """Specify a season, a player, and number of games (either an integer or <code>all</code>) to see all of their
         box score logs. Refreshed after their most recent game is complete.
@@ -3801,7 +3862,7 @@ class AsyncNflV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         week: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[PlayerGameRedZone], NflV3StatsPlayerGameRedZoneStatsErrorBody]:
         """Delivers all offensive stats within the red zone (within the 20-yard line of the defensive team) for all
         players in a given season or week.
@@ -3833,7 +3894,7 @@ class AsyncNflV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         week: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[PlayerGameRedZone], NflV3StatsPlayerGameRedZoneStatsInsideFiveErrorBody]:
         """Delivers all offensive stats within the 5-yard line of the defensive team for all players in a given season
         or week.
@@ -3867,7 +3928,7 @@ class AsyncNflV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         week: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[PlayerGameRedZone], NflV3StatsPlayerGameRedZoneStatsInsideTenErrorBody]:
         """Delivers all offensive stats within the 10-yard line of the defensive team for all players in a given season
         or week.
@@ -3900,7 +3961,7 @@ class AsyncNflV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         team: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[PlayerGame], NflV3StatsPlayerGameStatsByTeamFinalErrorBody]:
         """Returns the box score statistical record for all involved players in a given team's game in a given week
         after the game has concluded.
@@ -3941,7 +4002,7 @@ class AsyncNflV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         team: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[PlayerGame], NflV3StatsPlayerGameStatsByTeamLiveFinalErrorBody]:
         """Returns the box score statistical record for all involved players across a given team's game in a given week,
         updated live as the game takes place.
@@ -3979,7 +4040,7 @@ class AsyncNflV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         week: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[PlayerGame], NflV3StatsPlayerGameStatsByWeekFinalErrorBody]:
         """Returns the box score statistical record for all involved players across all teams' games in a given week
         after the game has concluded.
@@ -4011,7 +4072,7 @@ class AsyncNflV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         week: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[PlayerGame], NflV3StatsPlayerGameStatsByWeekLiveFinalErrorBody]:
         """Returns the box score statistical record for all involved players across a given week, updated live as the
         game takes place.
@@ -4038,7 +4099,11 @@ class AsyncNflV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         )
 
     async def nfl_v3_stats_player_game_stats_delta(
-        self, minutes: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        minutes: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[PlayerGame], NflV3StatsPlayerGameStatsDeltaErrorBody]:
         """This method returns all player game stats, but only returns player stats that have changed in the last X
         minutes as specified in your API call. By definition this is a live endpoint, not final.
@@ -4069,7 +4134,7 @@ class AsyncNflV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         minutes: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[PlayerGame], NflV3StatsPlayerGameStatsDeltaByWeekErrorBody]:
         """This method returns all player scores for a given season and week, but only returns player stats that have
         changed in the last X minutes as specified in your API call. Ideal for live applications.
@@ -4105,7 +4170,11 @@ class AsyncNflV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         )
 
     async def nfl_v3_stats_player_season_red_zone_stats(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[PlayerSeasonRedZone], NflV3StatsPlayerSeasonRedZoneStatsErrorBody]:
         """Delivers all offensive stats within the red zone (within the 20-yard line of the defensive team) for all
         players in a given season (i.e. the season total, not each individual game record.)
@@ -4130,7 +4199,11 @@ class AsyncNflV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         )
 
     async def nfl_v3_stats_player_season_red_zone_stats_inside_five(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[PlayerSeasonRedZone], NflV3StatsPlayerSeasonRedZoneStatsInsideFiveErrorBody]:
         """Delivers all offensive stats within the 5-yard line of the defensive team for all players in a given season
         (i.e. the season total, not each individual game record.)
@@ -4155,7 +4228,11 @@ class AsyncNflV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         )
 
     async def nfl_v3_stats_player_season_red_zone_stats_inside_ten(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[PlayerSeasonRedZone], NflV3StatsPlayerSeasonRedZoneStatsInsideTenErrorBody]:
         """Delivers all offensive stats within the 10-yard line of the defensive team for all players in a given season
         (i.e. the season total, not each individual game record.)
@@ -4180,7 +4257,11 @@ class AsyncNflV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         )
 
     async def nfl_v3_stats_player_season_stats(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[PlayerSeason], NflV3StatsPlayerSeasonStatsErrorBody]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for all players for a
         given season.
@@ -4210,7 +4291,7 @@ class AsyncNflV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         team: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[PlayerSeason], NflV3StatsPlayerSeasonStatsByTeamErrorBody]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for a given team's
         players in a given season.
@@ -4236,7 +4317,11 @@ class AsyncNflV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         )
 
     async def nfl_v3_stats_player_season_third_down_stats(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[PlayerSeasonThirdDown], NflV3StatsPlayerSeasonThirdDownStatsErrorBody]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for all players on the
         third down for a given season.
@@ -4261,7 +4346,11 @@ class AsyncNflV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         )
 
     async def nfl_v3_stats_pro_bowlers(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[PlayerInfo], NflV3StatsProBowlersErrorBody]:
         """A list of players involved in the Pro Bowl, by season.
 
@@ -4289,7 +4378,7 @@ class AsyncNflV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         week: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[TeamGame], NflV3StatsTeamGameStatsByGameFinalErrorBody]:
         """Returns the box score statistical record team-wide (aggregated from all players) for a given team's game in a
         given week after the game has concluded.

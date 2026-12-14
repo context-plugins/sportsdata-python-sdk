@@ -5,7 +5,7 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
 from .play_stat import PlayStat, PlayStatDict
-from .scoring_play1 import ScoringPlay1, ScoringPlay1Dict
+from .scoring_play_play import ScoringPlayPlay, ScoringPlayPlayDict
 
 
 class Play(SdkBaseModel):
@@ -72,7 +72,7 @@ class Play(SdkBaseModel):
     is_scoring_play: OptionalNullable[bool] = Field(default=UNSET, alias="IsScoringPlay")
     """Indicates whether this Play was a scoring play."""
 
-    scoring_play: Optional[ScoringPlay1] = Field(default=UNSET, alias="ScoringPlay")
+    scoring_play: Optional[ScoringPlayPlay] = Field(default=UNSET, alias="ScoringPlay")
     """The details of the scoring play attached to this play (if any)."""
 
     play_stats: Optional[list[PlayStat]] = Field(default=UNSET, alias="PlayStats")
@@ -100,5 +100,5 @@ class PlayDict(TypedDict):
     yards_gained: NotRequired[int | None]
     description: NotRequired[str | None]
     is_scoring_play: NotRequired[bool | None]
-    scoring_play: NotRequired[ScoringPlay1Dict]
+    scoring_play: NotRequired[ScoringPlayPlayDict]
     play_stats: NotRequired[list[PlayStatDict]]

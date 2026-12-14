@@ -6,6 +6,7 @@ from ..core import (
     ApiResult,
     AsyncAnySchemes,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -100,16 +101,16 @@ from ..models.canceled_membership import CanceledMembership
 from ..models.competition import Competition
 from ..models.competition_detail import CompetitionDetail
 from ..models.enums.format import Format, FormatOrStr
-from ..models.game17 import Game17
+from ..models.game_soccer_api import GameSoccerApi
 from ..models.membership import Membership
-from ..models.player7 import Player7
-from ..models.player_basic6 import PlayerBasic6
+from ..models.player_basic_soccer_api import PlayerBasicSoccerApi
+from ..models.player_soccer_api import PlayerSoccerApi
 from ..models.round import Round
-from ..models.schedule_basic7 import ScheduleBasic7
-from ..models.score_basic7 import ScoreBasic7
+from ..models.schedule_basic_soccer_api import ScheduleBasicSoccerApi
+from ..models.score_basic_soccer_api import ScoreBasicSoccerApi
 from ..models.season_team import SeasonTeam
-from ..models.team8 import Team8
-from ..models.team_game7 import TeamGame7
+from ..models.team_game_soccer_api import TeamGameSoccerApi
+from ..models.team_soccer_api import TeamSoccerApi
 from ..models.venue import Venue
 from ..server.server import Server
 
@@ -194,7 +195,7 @@ class SoccerV4Scores:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[Game17]:
+    ) -> list[GameSoccerApi]:
         """Full scores and gameday info, as well as half and full-time score, delivered post-game.
 
         Args:
@@ -224,7 +225,7 @@ class SoccerV4Scores:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[Game17]:
+    ) -> list[GameSoccerApi]:
         """Full scores and gameday info delivered live and post-game. Live data includes half and score info. Gameday
         info includes weather, TV channel etc
 
@@ -255,7 +256,7 @@ class SoccerV4Scores:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[ScoreBasic7]:
+    ) -> list[ScoreBasicSoccerApi]:
         """The most top-line full-time information, ideal for basic applications, called by competition and date,
         delivered post-game.
 
@@ -286,7 +287,7 @@ class SoccerV4Scores:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[ScoreBasic7]:
+    ) -> list[ScoreBasicSoccerApi]:
         """Full scores and gameday info delivered live and post-game, called by date and competition.
 
         Args:
@@ -428,7 +429,7 @@ class SoccerV4Scores:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[Player7]:
+    ) -> list[PlayerSoccerApi]:
         """Full player bio and details, including injury notes, for all available players by team.
 
         Args:
@@ -458,7 +459,7 @@ class SoccerV4Scores:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[PlayerBasic6]:
+    ) -> list[PlayerBasicSoccerApi]:
         """Roster information for a given team. Player profiles include basic biographical information, position, etc.
         Specify a TeamId parameter to receive all players currently on that team.
 
@@ -521,7 +522,7 @@ class SoccerV4Scores:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[ScheduleBasic7]:
+    ) -> list[ScheduleBasicSoccerApi]:
         """A lightweight schedule endpoint without gameday information. Home and away teams, the date and time of the
         game, and season type, week etc. are included. Ideal for the most basic information required to build a
         schedule.
@@ -583,7 +584,7 @@ class SoccerV4Scores:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[TeamGame7]:
+    ) -> list[TeamGameSoccerApi]:
         """Returns the box score statistical record team-wide (aggregated from all players) for all games on a given
         date within a competition, both live and post-game.
 
@@ -613,7 +614,7 @@ class SoccerV4Scores:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[Team8]:
+    ) -> list[TeamSoccerApi]:
         """Full team information: team name and city, conference and division, and colors. Also contains basic fantasy
         info such as IDs as well as full stadium data. This endpoint returns the teams ever associated with a
         competition; use Team Profiles - by Season for just the current ones.
@@ -729,7 +730,7 @@ class AsyncSoccerV4Scores:
         self._with_raw_response = AsyncSoccerV4ScoresWithRawResponse(client, server, auth)
 
     async def soccer_v4_scores_areas_countries(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> list[Area]:
         """A list of countries, continents etc. for finding their respective competitions.
 
@@ -750,7 +751,7 @@ class AsyncSoccerV4Scores:
         )
 
     async def soccer_v4_scores_competitions_leagues(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> list[Competition]:
         """A list of all competitions (leagues, cups etc.) and their associated countries or areas.
 
@@ -775,7 +776,7 @@ class AsyncSoccerV4Scores:
         competition: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> CompetitionDetail:
         """Full scores and gameday info delivered live and post-game. Live data includes half and score info, delivered
         by competition.
@@ -805,8 +806,8 @@ class AsyncSoccerV4Scores:
         date: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[Game17]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[GameSoccerApi]:
         """Full scores and gameday info, as well as half and full-time score, delivered post-game.
 
         Args:
@@ -835,8 +836,8 @@ class AsyncSoccerV4Scores:
         date: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[Game17]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[GameSoccerApi]:
         """Full scores and gameday info delivered live and post-game. Live data includes half and score info. Gameday
         info includes weather, TV channel etc
 
@@ -866,8 +867,8 @@ class AsyncSoccerV4Scores:
         date: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[ScoreBasic7]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[ScoreBasicSoccerApi]:
         """The most top-line full-time information, ideal for basic applications, called by competition and date,
         delivered post-game.
 
@@ -897,8 +898,8 @@ class AsyncSoccerV4Scores:
         date: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[ScoreBasic7]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[ScoreBasicSoccerApi]:
         """Full scores and gameday info delivered live and post-game, called by date and competition.
 
         Args:
@@ -926,7 +927,7 @@ class AsyncSoccerV4Scores:
         competition: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[Membership]:
         """Players currently active on teams within a specified competition.
 
@@ -950,7 +951,7 @@ class AsyncSoccerV4Scores:
         )
 
     async def soccer_v4_scores_memberships_by_canceled(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> CanceledMembership:
         """Memberships (players' membership of a team) that have since been revoked by our system.
 
@@ -976,7 +977,7 @@ class AsyncSoccerV4Scores:
         days: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[Membership]:
         """A list of all recently changed memberships (e.g. player transfers, releases) for a given competition, called
         by number of days ago.
@@ -1009,7 +1010,7 @@ class AsyncSoccerV4Scores:
         teamid: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[Membership]:
         """Historical memberships of a team, i.e. players who were once on the roster but have since left.
 
@@ -1039,8 +1040,8 @@ class AsyncSoccerV4Scores:
         teamid: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[Player7]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[PlayerSoccerApi]:
         """Full player bio and details, including injury notes, for all available players by team.
 
         Args:
@@ -1069,8 +1070,8 @@ class AsyncSoccerV4Scores:
         teamid: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[PlayerBasic6]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[PlayerBasicSoccerApi]:
         """Roster information for a given team. Player profiles include basic biographical information, position, etc.
         Specify a TeamId parameter to receive all players currently on that team.
 
@@ -1100,7 +1101,7 @@ class AsyncSoccerV4Scores:
         season: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[Round]:
         """Home and away teams, date and time, season type and week etc. are included. Also includes gameday
         information. This includes full stadium information (capacity, lat/long, surface etc.), top-line betting
@@ -1132,8 +1133,8 @@ class AsyncSoccerV4Scores:
         season: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[ScheduleBasic7]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[ScheduleBasicSoccerApi]:
         """A lightweight schedule endpoint without gameday information. Home and away teams, the date and time of the
         game, and season type, week etc. are included. Ideal for the most basic information required to build a
         schedule.
@@ -1164,7 +1165,7 @@ class AsyncSoccerV4Scores:
         season: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[Round]:
         """Includes regular season standings in a given league or tournament and season.
 
@@ -1194,8 +1195,8 @@ class AsyncSoccerV4Scores:
         date: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[TeamGame7]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[TeamGameSoccerApi]:
         """Returns the box score statistical record team-wide (aggregated from all players) for all games on a given
         date within a competition, both live and post-game.
 
@@ -1224,8 +1225,8 @@ class AsyncSoccerV4Scores:
         competition: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[Team8]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[TeamSoccerApi]:
         """Full team information: team name and city, conference and division, and colors. Also contains basic fantasy
         info such as IDs as well as full stadium data. This endpoint returns the teams ever associated with a
         competition; use Team Profiles - by Season for just the current ones.
@@ -1255,7 +1256,7 @@ class AsyncSoccerV4Scores:
         seasonid: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SeasonTeam]:
         """Full team information: team name and city, conference and division, and colors. Also contains basic fantasy
         info such as IDs as well as full stadium data. This endpoint returns the teams currently associated with a
@@ -1289,7 +1290,7 @@ class AsyncSoccerV4Scores:
         season: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[Round]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for all teams
         (aggregated from all players) for a given season.
@@ -1315,7 +1316,7 @@ class AsyncSoccerV4Scores:
         )
 
     async def soccer_v4_scores_venues(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> list[Venue]:
         """Stadium information from across the world
 
@@ -1420,7 +1421,7 @@ class SoccerV4ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[Game17], SoccerV4ScoresGamesByDateFinalErrorBody]:
+    ) -> ApiResult[list[GameSoccerApi], SoccerV4ScoresGamesByDateFinalErrorBody]:
         """Full scores and gameday info, as well as half and full-time score, delivered post-game.
 
         Args:
@@ -1438,10 +1439,12 @@ class SoccerV4ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             http_method="GET",
             url_template=self._server.default("/v4/soccer/scores/{format}/GamesByDateFinal/{competition}/{date}"),
             path_params=[
-                param[FormatOrStr]("format", format_), param[str]("competition", competition), param[str]("date", date)
+                param[FormatOrStr]("format", format_),
+                param[str]("competition", competition),
+                param[str]("date", date),
             ],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Game17]],
+            decoder=json_decoder[list[GameSoccerApi]],
             error_mapper=soccer_v4_scores_games_by_date_final_error_mapper,
             request_options=request_options,
         )
@@ -1453,7 +1456,7 @@ class SoccerV4ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[Game17], SoccerV4ScoresGamesByDateLiveFinalErrorBody]:
+    ) -> ApiResult[list[GameSoccerApi], SoccerV4ScoresGamesByDateLiveFinalErrorBody]:
         """Full scores and gameday info delivered live and post-game. Live data includes half and score info. Gameday
         info includes weather, TV channel etc
 
@@ -1472,10 +1475,12 @@ class SoccerV4ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             http_method="GET",
             url_template=self._server.default("/v4/soccer/scores/{format}/GamesByDate/{competition}/{date}"),
             path_params=[
-                param[FormatOrStr]("format", format_), param[str]("competition", competition), param[str]("date", date)
+                param[FormatOrStr]("format", format_),
+                param[str]("competition", competition),
+                param[str]("date", date),
             ],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Game17]],
+            decoder=json_decoder[list[GameSoccerApi]],
             error_mapper=soccer_v4_scores_games_by_date_live_final_error_mapper,
             request_options=request_options,
         )
@@ -1487,7 +1492,7 @@ class SoccerV4ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[ScoreBasic7], SoccerV4ScoresGamesBasicByDateFinalErrorBody]:
+    ) -> ApiResult[list[ScoreBasicSoccerApi], SoccerV4ScoresGamesBasicByDateFinalErrorBody]:
         """The most top-line full-time information, ideal for basic applications, called by competition and date,
         delivered post-game.
 
@@ -1506,10 +1511,12 @@ class SoccerV4ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             http_method="GET",
             url_template=self._server.default("/v4/soccer/scores/{format}/ScoresBasicFinal/{competition}/{date}"),
             path_params=[
-                param[FormatOrStr]("format", format_), param[str]("competition", competition), param[str]("date", date)
+                param[FormatOrStr]("format", format_),
+                param[str]("competition", competition),
+                param[str]("date", date),
             ],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[ScoreBasic7]],
+            decoder=json_decoder[list[ScoreBasicSoccerApi]],
             error_mapper=soccer_v4_scores_games_basic_by_date_final_error_mapper,
             request_options=request_options,
         )
@@ -1521,7 +1528,7 @@ class SoccerV4ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[ScoreBasic7], SoccerV4ScoresGamesBasicByDateLiveFinalErrorBody]:
+    ) -> ApiResult[list[ScoreBasicSoccerApi], SoccerV4ScoresGamesBasicByDateLiveFinalErrorBody]:
         """Full scores and gameday info delivered live and post-game, called by date and competition.
 
         Args:
@@ -1539,10 +1546,12 @@ class SoccerV4ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             http_method="GET",
             url_template=self._server.default("/v4/soccer/scores/{format}/ScoresBasic/{competition}/{date}"),
             path_params=[
-                param[FormatOrStr]("format", format_), param[str]("competition", competition), param[str]("date", date)
+                param[FormatOrStr]("format", format_),
+                param[str]("competition", competition),
+                param[str]("date", date),
             ],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[ScoreBasic7]],
+            decoder=json_decoder[list[ScoreBasicSoccerApi]],
             error_mapper=soccer_v4_scores_games_basic_by_date_live_final_error_mapper,
             request_options=request_options,
         )
@@ -1628,7 +1637,9 @@ class SoccerV4ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
                 "/v4/soccer/scores/{format}/RecentlyChangedMemberships/{competition}/{days}"
             ),
             path_params=[
-                param[FormatOrStr]("format", format_), param[str]("competition", competition), param[str]("days", days)
+                param[FormatOrStr]("format", format_),
+                param[str]("competition", competition),
+                param[str]("days", days),
             ],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
             decoder=json_decoder[list[Membership]],
@@ -1680,7 +1691,7 @@ class SoccerV4ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[Player7], SoccerV4ScoresPlayerDetailsByTeamErrorBody]:
+    ) -> ApiResult[list[PlayerSoccerApi], SoccerV4ScoresPlayerDetailsByTeamErrorBody]:
         """Full player bio and details, including injury notes, for all available players by team.
 
         Args:
@@ -1703,7 +1714,7 @@ class SoccerV4ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
                 param[str]("teamid", teamid),
             ],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Player7]],
+            decoder=json_decoder[list[PlayerSoccerApi]],
             error_mapper=soccer_v4_scores_player_details_by_team_error_mapper,
             request_options=request_options,
         )
@@ -1715,7 +1726,7 @@ class SoccerV4ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[PlayerBasic6], SoccerV4ScoresPlayerProfilesByTeamErrorBody]:
+    ) -> ApiResult[list[PlayerBasicSoccerApi], SoccerV4ScoresPlayerProfilesByTeamErrorBody]:
         """Roster information for a given team. Player profiles include basic biographical information, position, etc.
         Specify a TeamId parameter to receive all players currently on that team.
 
@@ -1739,7 +1750,7 @@ class SoccerV4ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
                 param[str]("teamid", teamid),
             ],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[PlayerBasic6]],
+            decoder=json_decoder[list[PlayerBasicSoccerApi]],
             error_mapper=soccer_v4_scores_player_profiles_by_team_error_mapper,
             request_options=request_options,
         )
@@ -1788,7 +1799,7 @@ class SoccerV4ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[ScheduleBasic7], SoccerV4ScoresSchedulesBasicErrorBody]:
+    ) -> ApiResult[list[ScheduleBasicSoccerApi], SoccerV4ScoresSchedulesBasicErrorBody]:
         """A lightweight schedule endpoint without gameday information. Home and away teams, the date and time of the
         game, and season type, week etc. are included. Ideal for the most basic information required to build a
         schedule.
@@ -1813,7 +1824,7 @@ class SoccerV4ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
                 param[str]("season", season),
             ],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[ScheduleBasic7]],
+            decoder=json_decoder[list[ScheduleBasicSoccerApi]],
             error_mapper=soccer_v4_scores_schedules_basic_error_mapper,
             request_options=request_options,
         )
@@ -1860,7 +1871,7 @@ class SoccerV4ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[TeamGame7], SoccerV4ScoresTeamGameStatsByDateLiveFinalErrorBody]:
+    ) -> ApiResult[list[TeamGameSoccerApi], SoccerV4ScoresTeamGameStatsByDateLiveFinalErrorBody]:
         """Returns the box score statistical record team-wide (aggregated from all players) for all games on a given
         date within a competition, both live and post-game.
 
@@ -1879,10 +1890,12 @@ class SoccerV4ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             http_method="GET",
             url_template=self._server.default("/v4/soccer/scores/{format}/TeamGameStatsByDate/{competition}/{date}"),
             path_params=[
-                param[FormatOrStr]("format", format_), param[str]("competition", competition), param[str]("date", date)
+                param[FormatOrStr]("format", format_),
+                param[str]("competition", competition),
+                param[str]("date", date),
             ],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[TeamGame7]],
+            decoder=json_decoder[list[TeamGameSoccerApi]],
             error_mapper=soccer_v4_scores_team_game_stats_by_date_live_final_error_mapper,
             request_options=request_options,
         )
@@ -1893,7 +1906,7 @@ class SoccerV4ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[Team8], SoccerV4ScoresTeamProfilesByCompetitionErrorBody]:
+    ) -> ApiResult[list[TeamSoccerApi], SoccerV4ScoresTeamProfilesByCompetitionErrorBody]:
         """Full team information: team name and city, conference and division, and colors. Also contains basic fantasy
         info such as IDs as well as full stadium data. This endpoint returns the teams ever associated with a
         competition; use Team Profiles - by Season for just the current ones.
@@ -1913,7 +1926,7 @@ class SoccerV4ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             url_template=self._server.default("/v4/soccer/scores/{format}/Teams/{competition}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("competition", competition)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Team8]],
+            decoder=json_decoder[list[TeamSoccerApi]],
             error_mapper=soccer_v4_scores_team_profiles_by_competition_error_mapper,
             request_options=request_options,
         )
@@ -2018,7 +2031,7 @@ class SoccerV4ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
 
 class AsyncSoccerV4ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def soccer_v4_scores_areas_countries(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[list[Area], SoccerV4ScoresAreasCountriesErrorBody]:
         """A list of countries, continents etc. for finding their respective competitions.
 
@@ -2040,7 +2053,7 @@ class AsyncSoccerV4ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         )
 
     async def soccer_v4_scores_competitions_leagues(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[list[Competition], SoccerV4ScoresCompetitionsLeaguesErrorBody]:
         """A list of all competitions (leagues, cups etc.) and their associated countries or areas.
 
@@ -2066,7 +2079,7 @@ class AsyncSoccerV4ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         competition: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[CompetitionDetail, SoccerV4ScoresGamesByCompetitionLiveFinalErrorBody]:
         """Full scores and gameday info delivered live and post-game. Live data includes half and score info, delivered
         by competition.
@@ -2097,8 +2110,8 @@ class AsyncSoccerV4ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         date: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[Game17], SoccerV4ScoresGamesByDateFinalErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[GameSoccerApi], SoccerV4ScoresGamesByDateFinalErrorBody]:
         """Full scores and gameday info, as well as half and full-time score, delivered post-game.
 
         Args:
@@ -2116,10 +2129,12 @@ class AsyncSoccerV4ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             http_method="GET",
             url_template=self._server.default("/v4/soccer/scores/{format}/GamesByDateFinal/{competition}/{date}"),
             path_params=[
-                param[FormatOrStr]("format", format_), param[str]("competition", competition), param[str]("date", date)
+                param[FormatOrStr]("format", format_),
+                param[str]("competition", competition),
+                param[str]("date", date),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Game17]],
+            decoder=async_json_decoder[list[GameSoccerApi]],
             error_mapper=soccer_v4_scores_games_by_date_final_error_mapper,
             request_options=request_options,
         )
@@ -2130,8 +2145,8 @@ class AsyncSoccerV4ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         date: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[Game17], SoccerV4ScoresGamesByDateLiveFinalErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[GameSoccerApi], SoccerV4ScoresGamesByDateLiveFinalErrorBody]:
         """Full scores and gameday info delivered live and post-game. Live data includes half and score info. Gameday
         info includes weather, TV channel etc
 
@@ -2150,10 +2165,12 @@ class AsyncSoccerV4ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             http_method="GET",
             url_template=self._server.default("/v4/soccer/scores/{format}/GamesByDate/{competition}/{date}"),
             path_params=[
-                param[FormatOrStr]("format", format_), param[str]("competition", competition), param[str]("date", date)
+                param[FormatOrStr]("format", format_),
+                param[str]("competition", competition),
+                param[str]("date", date),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Game17]],
+            decoder=async_json_decoder[list[GameSoccerApi]],
             error_mapper=soccer_v4_scores_games_by_date_live_final_error_mapper,
             request_options=request_options,
         )
@@ -2164,8 +2181,8 @@ class AsyncSoccerV4ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         date: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[ScoreBasic7], SoccerV4ScoresGamesBasicByDateFinalErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[ScoreBasicSoccerApi], SoccerV4ScoresGamesBasicByDateFinalErrorBody]:
         """The most top-line full-time information, ideal for basic applications, called by competition and date,
         delivered post-game.
 
@@ -2184,10 +2201,12 @@ class AsyncSoccerV4ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             http_method="GET",
             url_template=self._server.default("/v4/soccer/scores/{format}/ScoresBasicFinal/{competition}/{date}"),
             path_params=[
-                param[FormatOrStr]("format", format_), param[str]("competition", competition), param[str]("date", date)
+                param[FormatOrStr]("format", format_),
+                param[str]("competition", competition),
+                param[str]("date", date),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[ScoreBasic7]],
+            decoder=async_json_decoder[list[ScoreBasicSoccerApi]],
             error_mapper=soccer_v4_scores_games_basic_by_date_final_error_mapper,
             request_options=request_options,
         )
@@ -2198,8 +2217,8 @@ class AsyncSoccerV4ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         date: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[ScoreBasic7], SoccerV4ScoresGamesBasicByDateLiveFinalErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[ScoreBasicSoccerApi], SoccerV4ScoresGamesBasicByDateLiveFinalErrorBody]:
         """Full scores and gameday info delivered live and post-game, called by date and competition.
 
         Args:
@@ -2217,10 +2236,12 @@ class AsyncSoccerV4ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             http_method="GET",
             url_template=self._server.default("/v4/soccer/scores/{format}/ScoresBasic/{competition}/{date}"),
             path_params=[
-                param[FormatOrStr]("format", format_), param[str]("competition", competition), param[str]("date", date)
+                param[FormatOrStr]("format", format_),
+                param[str]("competition", competition),
+                param[str]("date", date),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[ScoreBasic7]],
+            decoder=async_json_decoder[list[ScoreBasicSoccerApi]],
             error_mapper=soccer_v4_scores_games_basic_by_date_live_final_error_mapper,
             request_options=request_options,
         )
@@ -2230,7 +2251,7 @@ class AsyncSoccerV4ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         competition: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[Membership], SoccerV4ScoresMembershipsByActiveErrorBody]:
         """Players currently active on teams within a specified competition.
 
@@ -2255,7 +2276,7 @@ class AsyncSoccerV4ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         )
 
     async def soccer_v4_scores_memberships_by_canceled(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[CanceledMembership, SoccerV4ScoresMembershipsByCanceledErrorBody]:
         """Memberships (players' membership of a team) that have since been revoked by our system.
 
@@ -2282,7 +2303,7 @@ class AsyncSoccerV4ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         days: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[Membership], SoccerV4ScoresMembershipsByRecentlyChangedErrorBody]:
         """A list of all recently changed memberships (e.g. player transfers, releases) for a given competition, called
         by number of days ago.
@@ -2306,7 +2327,9 @@ class AsyncSoccerV4ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
                 "/v4/soccer/scores/{format}/RecentlyChangedMemberships/{competition}/{days}"
             ),
             path_params=[
-                param[FormatOrStr]("format", format_), param[str]("competition", competition), param[str]("days", days)
+                param[FormatOrStr]("format", format_),
+                param[str]("competition", competition),
+                param[str]("days", days),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
             decoder=async_json_decoder[list[Membership]],
@@ -2320,7 +2343,7 @@ class AsyncSoccerV4ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         teamid: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[Membership], SoccerV4ScoresMembershipsHistoricalByTeamErrorBody]:
         """Historical memberships of a team, i.e. players who were once on the roster but have since left.
 
@@ -2357,8 +2380,8 @@ class AsyncSoccerV4ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         teamid: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[Player7], SoccerV4ScoresPlayerDetailsByTeamErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[PlayerSoccerApi], SoccerV4ScoresPlayerDetailsByTeamErrorBody]:
         """Full player bio and details, including injury notes, for all available players by team.
 
         Args:
@@ -2381,7 +2404,7 @@ class AsyncSoccerV4ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
                 param[str]("teamid", teamid),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Player7]],
+            decoder=async_json_decoder[list[PlayerSoccerApi]],
             error_mapper=soccer_v4_scores_player_details_by_team_error_mapper,
             request_options=request_options,
         )
@@ -2392,8 +2415,8 @@ class AsyncSoccerV4ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         teamid: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[PlayerBasic6], SoccerV4ScoresPlayerProfilesByTeamErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[PlayerBasicSoccerApi], SoccerV4ScoresPlayerProfilesByTeamErrorBody]:
         """Roster information for a given team. Player profiles include basic biographical information, position, etc.
         Specify a TeamId parameter to receive all players currently on that team.
 
@@ -2417,7 +2440,7 @@ class AsyncSoccerV4ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
                 param[str]("teamid", teamid),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[PlayerBasic6]],
+            decoder=async_json_decoder[list[PlayerBasicSoccerApi]],
             error_mapper=soccer_v4_scores_player_profiles_by_team_error_mapper,
             request_options=request_options,
         )
@@ -2428,7 +2451,7 @@ class AsyncSoccerV4ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         season: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[Round], SoccerV4ScoresSchedulesErrorBody]:
         """Home and away teams, date and time, season type and week etc. are included. Also includes gameday
         information. This includes full stadium information (capacity, lat/long, surface etc.), top-line betting
@@ -2465,8 +2488,8 @@ class AsyncSoccerV4ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         season: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[ScheduleBasic7], SoccerV4ScoresSchedulesBasicErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[ScheduleBasicSoccerApi], SoccerV4ScoresSchedulesBasicErrorBody]:
         """A lightweight schedule endpoint without gameday information. Home and away teams, the date and time of the
         game, and season type, week etc. are included. Ideal for the most basic information required to build a
         schedule.
@@ -2491,7 +2514,7 @@ class AsyncSoccerV4ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
                 param[str]("season", season),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[ScheduleBasic7]],
+            decoder=async_json_decoder[list[ScheduleBasicSoccerApi]],
             error_mapper=soccer_v4_scores_schedules_basic_error_mapper,
             request_options=request_options,
         )
@@ -2502,7 +2525,7 @@ class AsyncSoccerV4ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         season: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[Round], SoccerV4ScoresStandingsErrorBody]:
         """Includes regular season standings in a given league or tournament and season.
 
@@ -2537,8 +2560,8 @@ class AsyncSoccerV4ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         date: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[TeamGame7], SoccerV4ScoresTeamGameStatsByDateLiveFinalErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[TeamGameSoccerApi], SoccerV4ScoresTeamGameStatsByDateLiveFinalErrorBody]:
         """Returns the box score statistical record team-wide (aggregated from all players) for all games on a given
         date within a competition, both live and post-game.
 
@@ -2557,10 +2580,12 @@ class AsyncSoccerV4ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             http_method="GET",
             url_template=self._server.default("/v4/soccer/scores/{format}/TeamGameStatsByDate/{competition}/{date}"),
             path_params=[
-                param[FormatOrStr]("format", format_), param[str]("competition", competition), param[str]("date", date)
+                param[FormatOrStr]("format", format_),
+                param[str]("competition", competition),
+                param[str]("date", date),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[TeamGame7]],
+            decoder=async_json_decoder[list[TeamGameSoccerApi]],
             error_mapper=soccer_v4_scores_team_game_stats_by_date_live_final_error_mapper,
             request_options=request_options,
         )
@@ -2570,8 +2595,8 @@ class AsyncSoccerV4ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         competition: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[Team8], SoccerV4ScoresTeamProfilesByCompetitionErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[TeamSoccerApi], SoccerV4ScoresTeamProfilesByCompetitionErrorBody]:
         """Full team information: team name and city, conference and division, and colors. Also contains basic fantasy
         info such as IDs as well as full stadium data. This endpoint returns the teams ever associated with a
         competition; use Team Profiles - by Season for just the current ones.
@@ -2591,7 +2616,7 @@ class AsyncSoccerV4ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             url_template=self._server.default("/v4/soccer/scores/{format}/Teams/{competition}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("competition", competition)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Team8]],
+            decoder=async_json_decoder[list[TeamSoccerApi]],
             error_mapper=soccer_v4_scores_team_profiles_by_competition_error_mapper,
             request_options=request_options,
         )
@@ -2602,7 +2627,7 @@ class AsyncSoccerV4ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         seasonid: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[SeasonTeam], SoccerV4ScoresTeamProfilesBySeasonErrorBody]:
         """Full team information: team name and city, conference and division, and colors. Also contains basic fantasy
         info such as IDs as well as full stadium data. This endpoint returns the teams currently associated with a
@@ -2641,7 +2666,7 @@ class AsyncSoccerV4ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         season: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[Round], SoccerV4ScoresTeamSeasonStatsErrorBody]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for all teams
         (aggregated from all players) for a given season.
@@ -2672,7 +2697,7 @@ class AsyncSoccerV4ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
         )
 
     async def soccer_v4_scores_venues(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[list[Venue], SoccerV4ScoresVenuesErrorBody]:
         """Stadium information from across the world
 

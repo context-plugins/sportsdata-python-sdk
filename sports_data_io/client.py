@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import os
+from collections.abc import Callable, Sequence
 from functools import cached_property
 from types import TracebackType
 
@@ -64,9 +66,12 @@ from .core import (
     ApiKeyQueryScheme,
     HttpClient,
     Httpx2Client,
+    LoggingOptionsOrDict,
     RawClient,
     RetryOptionsOrDict,
-    no_auth,
+    SdkHook,
+    SdkHooksDict,
+    UnconfiguredAuthScheme,
     param,
 )
 
@@ -78,14 +83,20 @@ class SportsDataIoClient(BaseSportsDataIoClient[RawClient]):
         base_url: str | None = None,
         timeout: float = DEFAULT_TIMEOUT,
         retry_options: int | RetryOptionsOrDict | None = None,
+        logging_options: LoggingOptionsOrDict | None = None,
+        hooks: Sequence[SdkHook] | SdkHooksDict | None = None,
         custom_http_client: HttpClient | None = None,
-        api_key_header: str | None = None,
-        api_key_query: str | None = None,
+        api_key_header: str | Callable[[], str] | None = None,
+        api_key_query: str | Callable[[], str] | None = None,
     ) -> None:
-        super().__init__(base_url=base_url, timeout=timeout, retry_options=retry_options)
+        super().__init__(
+            base_url=base_url, timeout=timeout, retry_options=retry_options, logging_options=logging_options
+        )
         self._raw_client = RawClient(
             http_client=custom_http_client if custom_http_client is not None else Httpx2Client(timeout=timeout),
             retry_options=self._retry_options,
+            logging_options=self._logging_options,
+            hooks=hooks if hooks is not None else [],
             global_headers=[
                 param[str]("User-Agent", "SportsDataIoClient/1.0 Python"),
                 param[str]("X-APIMatic-Lang", "Python"),
@@ -95,13 +106,21 @@ class SportsDataIoClient(BaseSportsDataIoClient[RawClient]):
                 param[str]("X-APIMatic-Runtime", PYTHON_RUNTIME),
             ],
         )
+        if api_key_header is None:
+            api_key_header = os.environ.get("SPORTS_DATA_IO_API_KEY_HEADER", "").strip() or None
+        if api_key_query is None:
+            api_key_query = os.environ.get("SPORTS_DATA_IO_API_KEY_QUERY", "").strip() or None
         self._auth = AuthSchemes(
             api_key_header=(
                 ApiKeyHeaderScheme("Ocp-Apim-Subscription-Key", api_key_header)
                 if api_key_header is not None
-                else no_auth
+                else UnconfiguredAuthScheme("api_key_header")
             ),
-            api_key_query=ApiKeyQueryScheme("key", api_key_query) if api_key_query is not None else no_auth,
+            api_key_query=(
+                ApiKeyQueryScheme("key", api_key_query)
+                if api_key_query is not None
+                else UnconfiguredAuthScheme("api_key_query")
+            ),
         )
 
     @cached_property

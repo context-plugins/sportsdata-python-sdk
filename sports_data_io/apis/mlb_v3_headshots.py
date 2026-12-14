@@ -6,6 +6,7 @@ from ..core import (
     ApiResult,
     AsyncAnySchemes,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -19,7 +20,7 @@ from ..errors.mlb_v3_headshots_headshots_error import (
     mlb_v3_headshots_headshots_error_mapper,
 )
 from ..models.enums.format import Format, FormatOrStr
-from ..models.headshot import Headshot
+from ..models.headshot_mlb_api import HeadshotMlbApi
 from ..server.server import Server
 
 
@@ -29,7 +30,7 @@ class MlbV3Headshots:
 
     def mlb_v3_headshots_headshots(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Headshot]:
+    ) -> list[HeadshotMlbApi]:
         """USA Today/IMAGN cropped action headshots for all active NFL players, delivered shortly after the season
         starts.
 
@@ -57,8 +58,8 @@ class AsyncMlbV3Headshots:
         self._with_raw_response = AsyncMlbV3HeadshotsWithRawResponse(client, server, auth)
 
     async def mlb_v3_headshots_headshots(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Headshot]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[HeadshotMlbApi]:
         """USA Today/IMAGN cropped action headshots for all active NFL players, delivered shortly after the season
         starts.
 
@@ -84,7 +85,7 @@ class AsyncMlbV3Headshots:
 class MlbV3HeadshotsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def mlb_v3_headshots_headshots(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Headshot], MlbV3HeadshotsHeadshotsErrorBody]:
+    ) -> ApiResult[list[HeadshotMlbApi], MlbV3HeadshotsHeadshotsErrorBody]:
         """USA Today/IMAGN cropped action headshots for all active NFL players, delivered shortly after the season
         starts.
 
@@ -100,7 +101,7 @@ class MlbV3HeadshotsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
             url_template=self._server.default("/v3/mlb/headshots/{format}/Headshots"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Headshot]],
+            decoder=json_decoder[list[HeadshotMlbApi]],
             error_mapper=mlb_v3_headshots_headshots_error_mapper,
             request_options=request_options,
         )
@@ -108,8 +109,8 @@ class MlbV3HeadshotsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
 
 class AsyncMlbV3HeadshotsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def mlb_v3_headshots_headshots(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Headshot], MlbV3HeadshotsHeadshotsErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[HeadshotMlbApi], MlbV3HeadshotsHeadshotsErrorBody]:
         """USA Today/IMAGN cropped action headshots for all active NFL players, delivered shortly after the season
         starts.
 
@@ -125,7 +126,7 @@ class AsyncMlbV3HeadshotsWithRawResponse(SecuredRawResponse[AsyncRawClient, Serv
             url_template=self._server.default("/v3/mlb/headshots/{format}/Headshots"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Headshot]],
+            decoder=async_json_decoder[list[HeadshotMlbApi]],
             error_mapper=mlb_v3_headshots_headshots_error_mapper,
             request_options=request_options,
         )

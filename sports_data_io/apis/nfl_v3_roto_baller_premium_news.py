@@ -6,6 +6,7 @@ from ..core import (
     ApiResult,
     AsyncAnySchemes,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -110,7 +111,7 @@ class AsyncNflV3RotoBallerPremiumNews:
         self._with_raw_response = AsyncNflV3RotoBallerPremiumNewsWithRawResponse(client, server, auth)
 
     async def nfl_v3_news_rotoballer_premium_news(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> list[News]:
         """RotoBaller's Premium News feed, with the latest updated stories in greater detail.
 
@@ -131,7 +132,7 @@ class AsyncNflV3RotoBallerPremiumNews:
         )
 
     async def nfl_v3_news_rotoballer_premium_news_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> list[News]:
         """RotoBaller's Premium News feed, with the latest updated stories in greater detail called by date.
 
@@ -153,7 +154,7 @@ class AsyncNflV3RotoBallerPremiumNews:
         )
 
     async def nfl_v3_news_rotoballer_premium_news_by_team(
-        self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> list[News]:
         """RotoBaller's Premium News feed, with the latest updated stories in greater detail called by team.
 
@@ -251,7 +252,7 @@ class NflV3RotoBallerPremiumNewsWithRawResponse(SecuredRawResponse[RawClient, Se
 
 class AsyncNflV3RotoBallerPremiumNewsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def nfl_v3_news_rotoballer_premium_news(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[list[News], NflV3NewsRotoballerPremiumNewsErrorBody]:
         """RotoBaller's Premium News feed, with the latest updated stories in greater detail.
 
@@ -273,7 +274,7 @@ class AsyncNflV3RotoBallerPremiumNewsWithRawResponse(SecuredRawResponse[AsyncRaw
         )
 
     async def nfl_v3_news_rotoballer_premium_news_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[list[News], NflV3NewsRotoballerPremiumNewsByDateErrorBody]:
         """RotoBaller's Premium News feed, with the latest updated stories in greater detail called by date.
 
@@ -296,7 +297,7 @@ class AsyncNflV3RotoBallerPremiumNewsWithRawResponse(SecuredRawResponse[AsyncRaw
         )
 
     async def nfl_v3_news_rotoballer_premium_news_by_team(
-        self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[list[News], NflV3NewsRotoballerPremiumNewsByTeamErrorBody]:
         """RotoBaller's Premium News feed, with the latest updated stories in greater detail called by team.
 

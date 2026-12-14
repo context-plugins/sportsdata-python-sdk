@@ -4,7 +4,7 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
-from .team4 import Team4, Team4Dict
+from .team_cfb_api import TeamCfbApi, TeamCfbApiDict
 
 
 class Conference(SdkBaseModel):
@@ -14,7 +14,7 @@ class Conference(SdkBaseModel):
     name: OptionalNullable[str] = Field(default=UNSET, alias="Name")
     """The name of the team's conference"""
 
-    teams: Optional[list[Team4]] = Field(default=UNSET, alias="Teams")
+    teams: Optional[list[TeamCfbApi]] = Field(default=UNSET, alias="Teams")
     """The teams that play within this conference"""
 
     conference_name: OptionalNullable[str] = Field(default=UNSET, alias="ConferenceName")
@@ -27,6 +27,6 @@ class Conference(SdkBaseModel):
 class ConferenceDict(TypedDict):
     conference_id: NotRequired[int]
     name: NotRequired[str | None]
-    teams: NotRequired[list[Team4Dict]]
+    teams: NotRequired[list[TeamCfbApiDict]]
     conference_name: NotRequired[str | None]
     division_name: NotRequired[str | None]

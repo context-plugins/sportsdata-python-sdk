@@ -4,7 +4,7 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
-from .team11 import Team11, Team11Dict
+from .team_season_team import TeamSeasonTeam, TeamSeasonTeamDict
 
 
 class SeasonTeam(SdkBaseModel):
@@ -29,7 +29,7 @@ class SeasonTeam(SdkBaseModel):
     type_: OptionalNullable[str] = Field(default=UNSET, alias="Type")
     """The type of season/team. Possible values: Club; National"""
 
-    team: Optional[Team11] = Field(default=UNSET, alias="Team")
+    team: Optional[TeamSeasonTeam] = Field(default=UNSET, alias="Team")
     """The details of the team for the given season/team association"""
 
 
@@ -41,4 +41,4 @@ class SeasonTeamDict(TypedDict):
     active: NotRequired[bool]
     gender: NotRequired[str | None]
     type_: NotRequired[str | None]
-    team: NotRequired[Team11Dict]
+    team: NotRequired[TeamSeasonTeamDict]

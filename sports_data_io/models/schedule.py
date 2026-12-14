@@ -4,7 +4,7 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
-from .stadium2 import Stadium2, Stadium2Dict
+from .stadium_variant_utlbho import StadiumVariantUtlbho, StadiumVariantUtlbhoDict
 
 
 class Schedule(SdkBaseModel):
@@ -93,7 +93,7 @@ class Schedule(SdkBaseModel):
     score_id: Optional[int] = Field(default=UNSET, alias="ScoreID")
     """Unique ID of the score/game"""
 
-    stadium_details: Optional[Stadium2] = Field(default=UNSET, alias="StadiumDetails")
+    stadium_details: Optional[StadiumVariantUtlbho] = Field(default=UNSET, alias="StadiumDetails")
     """The details of the stadium where this game is played"""
 
     status: OptionalNullable[str] = Field(default=UNSET, alias="Status")
@@ -138,7 +138,7 @@ class ScheduleDict(TypedDict):
     global_away_team_id: NotRequired[int | None]
     global_home_team_id: NotRequired[int | None]
     score_id: NotRequired[int]
-    stadium_details: NotRequired[Stadium2Dict]
+    stadium_details: NotRequired[StadiumVariantUtlbhoDict]
     status: NotRequired[str | None]
     is_closed: NotRequired[bool | None]
     date_time_utc: NotRequired[str | None]

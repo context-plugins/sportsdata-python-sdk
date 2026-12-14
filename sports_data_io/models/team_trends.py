@@ -4,7 +4,7 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
-from .score1 import Score1, Score1Dict
+from .score_team_trends import ScoreTeamTrends, ScoreTeamTrendsDict
 from .team_game_trends import TeamGameTrends, TeamGameTrendsDict
 
 
@@ -15,7 +15,7 @@ class TeamTrends(SdkBaseModel):
     team_id: OptionalNullable[int] = Field(default=UNSET, alias="TeamID")
     """The unique ID of the team"""
 
-    upcoming_game: Optional[Score1] = Field(default=UNSET, alias="UpcomingGame")
+    upcoming_game: Optional[ScoreTeamTrends] = Field(default=UNSET, alias="UpcomingGame")
     """Upcoming game for this team"""
 
     team_game_trends: Optional[list[TeamGameTrends]] = Field(default=UNSET, alias="TeamGameTrends")
@@ -25,5 +25,5 @@ class TeamTrends(SdkBaseModel):
 class TeamTrendsDict(TypedDict):
     team: NotRequired[str | None]
     team_id: NotRequired[int | None]
-    upcoming_game: NotRequired[Score1Dict]
+    upcoming_game: NotRequired[ScoreTeamTrendsDict]
     team_game_trends: NotRequired[list[TeamGameTrendsDict]]

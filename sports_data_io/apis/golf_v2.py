@@ -6,6 +6,7 @@ from ..core import (
     ApiResult,
     AsyncAnySchemes,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -98,19 +99,19 @@ from ..errors.golf_v2_upcomingdfsslateownershipprojections_dfs_slate_ownership_p
     golf_v2_upcomingdfsslateownershipprojections_dfs_slate_ownership_projections_upcoming_error_mapper,
 )
 from ..models.courses import Courses
-from ..models.dfs_slate2 import DfsSlate2
-from ..models.dfs_slate_with_ownership_projection import DfsSlateWithOwnershipProjection
+from ..models.dfs_slate_golf_api import DfsSlateGolfApi
+from ..models.dfs_slate_with_ownership_projection_golf_api import DfsSlateWithOwnershipProjectionGolfApi
 from ..models.enums.format import Format, FormatOrStr
 from ..models.fantasy_tournament import FantasyTournament
 from ..models.leaderboard import Leaderboard
 from ..models.leaderboard_basic import LeaderboardBasic
-from ..models.news2 import News2
-from ..models.player8 import Player8
-from ..models.player_season9 import PlayerSeason9
+from ..models.news_golf_api import NewsGolfApi
+from ..models.player_golf_api import PlayerGolfApi
+from ..models.player_season_golf_api import PlayerSeasonGolfApi
 from ..models.player_tournament_basic import PlayerTournamentBasic
 from ..models.player_tournament_projection import PlayerTournamentProjection
-from ..models.season7 import Season7
-from ..models.tournament1 import Tournament1
+from ..models.season_golf_api import SeasonGolfApi
+from ..models.tournament_golf_api import TournamentGolfApi
 from ..models.tournament_round import TournamentRound
 from ..server.server import Server
 
@@ -138,7 +139,7 @@ class GolfV2:
 
     def golf_v2_currentseason_season_current(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> Season7:
+    ) -> SeasonGolfApi:
         """Season Current
 
         Args:
@@ -159,7 +160,7 @@ class GolfV2:
 
     def golf_v2_dfsslateownershipprojectionsbyslateid_dfs_slate_ownership_projections_by_slate(
         self, slate_id: int, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> DfsSlateWithOwnershipProjection:
+    ) -> DfsSlateWithOwnershipProjectionGolfApi:
         """Slate Ownership Projections for a specific slate. Projections are for Guaranteed Prize Pool (GPP) format
         ownership. Will return an empty list if the slate is not yet projected or not a slate we have projections for.
 
@@ -187,7 +188,7 @@ class GolfV2:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[DfsSlate2]:
+    ) -> list[DfsSlateGolfApi]:
         """DFS Slates - by Tournament
 
         Args:
@@ -345,7 +346,7 @@ class GolfV2:
 
     def golf_v2_news_news(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[News2]:
+    ) -> list[NewsGolfApi]:
         """Basic RotoBaller news feed, with limited stories available - usually 0-1 stories per day. Ideal for test
         purposes.
 
@@ -363,7 +364,7 @@ class GolfV2:
 
     def golf_v2_newsbydate_news_by_date(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[News2]:
+    ) -> list[NewsGolfApi]:
         """Basic RotoBaller news feed, with limited stories available - usually 0-1 stories per day. Ideal for test
         purposes.
 
@@ -386,7 +387,7 @@ class GolfV2:
 
     def golf_v2_player_player(
         self, playerid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> Player8:
+    ) -> PlayerGolfApi:
         """Player
 
         Args:
@@ -406,7 +407,7 @@ class GolfV2:
 
     def golf_v2_players_player_profiles_all(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Player8]:
+    ) -> list[PlayerGolfApi]:
         """Player Profiles - All
 
         Args:
@@ -427,7 +428,7 @@ class GolfV2:
 
     def golf_v2_playerseasonstats_player_season_stats(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerSeason9]:
+    ) -> list[PlayerSeasonGolfApi]:
         """Player Season Stats
 
         Args:
@@ -584,7 +585,7 @@ class GolfV2:
 
     def golf_v2_rankings_rankings(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerSeason9]:
+    ) -> list[PlayerSeasonGolfApi]:
         """Rankings
 
         Args:
@@ -604,7 +605,7 @@ class GolfV2:
 
     def golf_v2_tournaments_schedule_by_season(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Tournament1]:
+    ) -> list[TournamentGolfApi]:
         """Schedule - by Season
 
         Args:
@@ -626,7 +627,7 @@ class GolfV2:
 
     def golf_v2_tournaments_schedules(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Tournament1]:
+    ) -> list[TournamentGolfApi]:
         """Schedules
 
         Args:
@@ -645,7 +646,7 @@ class GolfV2:
 
     def golf_v2_upcomingdfsslateownershipprojections_dfs_slate_ownership_projections_upcoming(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[DfsSlateWithOwnershipProjection]:
+    ) -> list[DfsSlateWithOwnershipProjectionGolfApi]:
         """Returns DFS Slates which have not yet started for which we have DFS Ownership projections.
 
         Args:
@@ -674,7 +675,7 @@ class AsyncGolfV2:
         self._with_raw_response = AsyncGolfV2WithRawResponse(client, server, auth)
 
     async def golf_v2_courses_courses(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> list[Courses]:
         """Courses
 
@@ -693,8 +694,8 @@ class AsyncGolfV2:
         )
 
     async def golf_v2_currentseason_season_current(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> Season7:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> SeasonGolfApi:
         """Season Current
 
         Args:
@@ -714,8 +715,12 @@ class AsyncGolfV2:
         )
 
     async def golf_v2_dfsslateownershipprojectionsbyslateid_dfs_slate_ownership_projections_by_slate(
-        self, slate_id: int, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> DfsSlateWithOwnershipProjection:
+        self,
+        slate_id: int,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> DfsSlateWithOwnershipProjectionGolfApi:
         """Slate Ownership Projections for a specific slate. Projections are for Guaranteed Prize Pool (GPP) format
         ownership. Will return an empty list if the slate is not yet projected or not a slate we have projections for.
 
@@ -742,8 +747,8 @@ class AsyncGolfV2:
         tournamentid: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[DfsSlate2]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[DfsSlateGolfApi]:
         """DFS Slates - by Tournament
 
         Args:
@@ -769,7 +774,7 @@ class AsyncGolfV2:
         tournamentid: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> FantasyTournament:
         """Fantasy Points - by Tournament
 
@@ -796,7 +801,7 @@ class AsyncGolfV2:
         tournamentid: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> Leaderboard:
         """Leaderboard [Live & Final]
 
@@ -823,7 +828,7 @@ class AsyncGolfV2:
         tournamentid: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> LeaderboardBasic:
         """Leaderboard (Basic)
 
@@ -850,7 +855,7 @@ class AsyncGolfV2:
         tournamentid: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> LeaderboardBasic:
         """Leaderboard (Basic) [Final]
 
@@ -877,7 +882,7 @@ class AsyncGolfV2:
         tournamentid: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> Leaderboard:
         """Leaderboard [Final]
 
@@ -900,8 +905,8 @@ class AsyncGolfV2:
         )
 
     async def golf_v2_news_news(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[News2]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[NewsGolfApi]:
         """Basic RotoBaller news feed, with limited stories available - usually 0-1 stories per day. Ideal for test
         purposes.
 
@@ -918,8 +923,8 @@ class AsyncGolfV2:
         return unwrap(await self._with_raw_response.golf_v2_news_news(format_=format_, request_options=request_options))
 
     async def golf_v2_newsbydate_news_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[News2]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[NewsGolfApi]:
         """Basic RotoBaller news feed, with limited stories available - usually 0-1 stories per day. Ideal for test
         purposes.
 
@@ -941,8 +946,12 @@ class AsyncGolfV2:
         )
 
     async def golf_v2_player_player(
-        self, playerid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> Player8:
+        self,
+        playerid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> PlayerGolfApi:
         """Player
 
         Args:
@@ -963,8 +972,8 @@ class AsyncGolfV2:
         )
 
     async def golf_v2_players_player_profiles_all(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Player8]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[PlayerGolfApi]:
         """Player Profiles - All
 
         Args:
@@ -984,8 +993,12 @@ class AsyncGolfV2:
         )
 
     async def golf_v2_playerseasonstats_player_season_stats(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerSeason9]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[PlayerSeasonGolfApi]:
         """Player Season Stats
 
         Args:
@@ -1010,7 +1023,7 @@ class AsyncGolfV2:
         tournamentid: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[PlayerTournamentBasic]:
         """Player Hole Scores - by Tournament [Live & Final]
 
@@ -1037,7 +1050,7 @@ class AsyncGolfV2:
         tournamentid: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[PlayerTournamentBasic]:
         """Player Hole Scores - by Tournament [Final]
 
@@ -1064,7 +1077,7 @@ class AsyncGolfV2:
         tournamentid: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[PlayerTournamentProjection]:
         """Player Projected Stats - by Tournament
 
@@ -1091,7 +1104,7 @@ class AsyncGolfV2:
         tournamentid: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[TournamentRound]:
         """Scores - by Tournament [Live & Final]
 
@@ -1118,7 +1131,7 @@ class AsyncGolfV2:
         tournamentid: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[TournamentRound]:
         """Scores - by Tournament [Final]
 
@@ -1141,8 +1154,12 @@ class AsyncGolfV2:
         )
 
     async def golf_v2_rankings_rankings(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerSeason9]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[PlayerSeasonGolfApi]:
         """Rankings
 
         Args:
@@ -1163,8 +1180,12 @@ class AsyncGolfV2:
         )
 
     async def golf_v2_tournaments_schedule_by_season(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Tournament1]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[TournamentGolfApi]:
         """Schedule - by Season
 
         Args:
@@ -1185,8 +1206,8 @@ class AsyncGolfV2:
         )
 
     async def golf_v2_tournaments_schedules(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Tournament1]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[TournamentGolfApi]:
         """Schedules
 
         Args:
@@ -1206,8 +1227,8 @@ class AsyncGolfV2:
         )
 
     async def golf_v2_upcomingdfsslateownershipprojections_dfs_slate_ownership_projections_upcoming(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[DfsSlateWithOwnershipProjection]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[DfsSlateWithOwnershipProjectionGolfApi]:
         """Returns DFS Slates which have not yet started for which we have DFS Ownership projections.
 
         Args:
@@ -1256,7 +1277,7 @@ class GolfV2WithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
 
     def golf_v2_currentseason_season_current(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Season7, GolfV2CurrentseasonSeasonCurrentErrorBody]:
+    ) -> ApiResult[SeasonGolfApi, GolfV2CurrentseasonSeasonCurrentErrorBody]:
         """Season Current
 
         Args:
@@ -1271,7 +1292,7 @@ class GolfV2WithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             url_template=self._server.default("/golf/v2/{format}/CurrentSeason"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[Season7],
+            decoder=json_decoder[SeasonGolfApi],
             error_mapper=golf_v2_currentseason_season_current_error_mapper,
             request_options=request_options,
         )
@@ -1279,7 +1300,7 @@ class GolfV2WithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def golf_v2_dfsslateownershipprojectionsbyslateid_dfs_slate_ownership_projections_by_slate(
         self, slate_id: int, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
     ) -> ApiResult[
-        DfsSlateWithOwnershipProjection,
+        DfsSlateWithOwnershipProjectionGolfApi,
         GolfV2DfsslateownershipprojectionsbyslateidDfsSlateOwnershipProjectionsBySlateErrorBody,
     ]:
         """Slate Ownership Projections for a specific slate. Projections are for Guaranteed Prize Pool (GPP) format
@@ -1299,7 +1320,7 @@ class GolfV2WithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             url_template=self._server.default("/golf/v2/{format}/DfsSlateOwnershipProjectionsBySlateID/{slateId}"),
             path_params=[param[FormatOrStr]("format", format_), param[int]("slateId", slate_id)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[DfsSlateWithOwnershipProjection],
+            decoder=json_decoder[DfsSlateWithOwnershipProjectionGolfApi],
             error_mapper=golf_v2_dfsslateownershipprojectionsbyslateid_dfs_slate_ownership_projections_by_slate_error_mapper,
             request_options=request_options,
         )
@@ -1310,7 +1331,7 @@ class GolfV2WithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[DfsSlate2], GolfV2DfsslatesbytournamentDfsSlatesByTournamentErrorBody]:
+    ) -> ApiResult[list[DfsSlateGolfApi], GolfV2DfsslatesbytournamentDfsSlatesByTournamentErrorBody]:
         """DFS Slates - by Tournament
 
         Args:
@@ -1327,7 +1348,7 @@ class GolfV2WithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             url_template=self._server.default("/golf/v2/{format}/DfsSlatesByTournament/{tournamentid}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("tournamentid", tournamentid)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[DfsSlate2]],
+            decoder=json_decoder[list[DfsSlateGolfApi]],
             error_mapper=golf_v2_dfsslatesbytournament_dfs_slates_by_tournament_error_mapper,
             request_options=request_options,
         )
@@ -1474,7 +1495,7 @@ class GolfV2WithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
 
     def golf_v2_news_news(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[News2], GolfV2NewsNewsErrorBody]:
+    ) -> ApiResult[list[NewsGolfApi], GolfV2NewsNewsErrorBody]:
         """Basic RotoBaller news feed, with limited stories available - usually 0-1 stories per day. Ideal for test
         purposes.
 
@@ -1490,14 +1511,14 @@ class GolfV2WithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             url_template=self._server.default("/golf/v2/{format}/News"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[News2]],
+            decoder=json_decoder[list[NewsGolfApi]],
             error_mapper=golf_v2_news_news_error_mapper,
             request_options=request_options,
         )
 
     def golf_v2_newsbydate_news_by_date(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[News2], GolfV2NewsbydateNewsByDateErrorBody]:
+    ) -> ApiResult[list[NewsGolfApi], GolfV2NewsbydateNewsByDateErrorBody]:
         """Basic RotoBaller news feed, with limited stories available - usually 0-1 stories per day. Ideal for test
         purposes.
 
@@ -1514,14 +1535,14 @@ class GolfV2WithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             url_template=self._server.default("/golf/v2/{format}/NewsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[News2]],
+            decoder=json_decoder[list[NewsGolfApi]],
             error_mapper=golf_v2_newsbydate_news_by_date_error_mapper,
             request_options=request_options,
         )
 
     def golf_v2_player_player(
         self, playerid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Player8, GolfV2PlayerPlayerErrorBody]:
+    ) -> ApiResult[PlayerGolfApi, GolfV2PlayerPlayerErrorBody]:
         """Player
 
         Args:
@@ -1537,14 +1558,14 @@ class GolfV2WithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             url_template=self._server.default("/golf/v2/{format}/Player/{playerid}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("playerid", playerid)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[Player8],
+            decoder=json_decoder[PlayerGolfApi],
             error_mapper=golf_v2_player_player_error_mapper,
             request_options=request_options,
         )
 
     def golf_v2_players_player_profiles_all(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Player8], GolfV2PlayersPlayerProfilesAllErrorBody]:
+    ) -> ApiResult[list[PlayerGolfApi], GolfV2PlayersPlayerProfilesAllErrorBody]:
         """Player Profiles - All
 
         Args:
@@ -1559,14 +1580,14 @@ class GolfV2WithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             url_template=self._server.default("/golf/v2/{format}/Players"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Player8]],
+            decoder=json_decoder[list[PlayerGolfApi]],
             error_mapper=golf_v2_players_player_profiles_all_error_mapper,
             request_options=request_options,
         )
 
     def golf_v2_playerseasonstats_player_season_stats(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerSeason9], GolfV2PlayerseasonstatsPlayerSeasonStatsErrorBody]:
+    ) -> ApiResult[list[PlayerSeasonGolfApi], GolfV2PlayerseasonstatsPlayerSeasonStatsErrorBody]:
         """Player Season Stats
 
         Args:
@@ -1582,7 +1603,7 @@ class GolfV2WithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             url_template=self._server.default("/golf/v2/{format}/PlayerSeasonStats/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[PlayerSeason9]],
+            decoder=json_decoder[list[PlayerSeasonGolfApi]],
             error_mapper=golf_v2_playerseasonstats_player_season_stats_error_mapper,
             request_options=request_options,
         )
@@ -1735,7 +1756,7 @@ class GolfV2WithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
 
     def golf_v2_rankings_rankings(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerSeason9], GolfV2RankingsRankingsErrorBody]:
+    ) -> ApiResult[list[PlayerSeasonGolfApi], GolfV2RankingsRankingsErrorBody]:
         """Rankings
 
         Args:
@@ -1751,14 +1772,14 @@ class GolfV2WithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             url_template=self._server.default("/golf/v2/{format}/Rankings/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[PlayerSeason9]],
+            decoder=json_decoder[list[PlayerSeasonGolfApi]],
             error_mapper=golf_v2_rankings_rankings_error_mapper,
             request_options=request_options,
         )
 
     def golf_v2_tournaments_schedule_by_season(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Tournament1], GolfV2TournamentsScheduleBySeasonErrorBody]:
+    ) -> ApiResult[list[TournamentGolfApi], GolfV2TournamentsScheduleBySeasonErrorBody]:
         """Schedule - by Season
 
         Args:
@@ -1774,14 +1795,14 @@ class GolfV2WithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             url_template=self._server.default("/golf/v2/{format}/Tournaments/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Tournament1]],
+            decoder=json_decoder[list[TournamentGolfApi]],
             error_mapper=golf_v2_tournaments_schedule_by_season_error_mapper,
             request_options=request_options,
         )
 
     def golf_v2_tournaments_schedules(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Tournament1], GolfV2TournamentsSchedulesErrorBody]:
+    ) -> ApiResult[list[TournamentGolfApi], GolfV2TournamentsSchedulesErrorBody]:
         """Schedules
 
         Args:
@@ -1796,7 +1817,7 @@ class GolfV2WithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             url_template=self._server.default("/golf/v2/{format}/Tournaments"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Tournament1]],
+            decoder=json_decoder[list[TournamentGolfApi]],
             error_mapper=golf_v2_tournaments_schedules_error_mapper,
             request_options=request_options,
         )
@@ -1804,7 +1825,7 @@ class GolfV2WithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def golf_v2_upcomingdfsslateownershipprojections_dfs_slate_ownership_projections_upcoming(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
     ) -> ApiResult[
-        list[DfsSlateWithOwnershipProjection],
+        list[DfsSlateWithOwnershipProjectionGolfApi],
         GolfV2UpcomingdfsslateownershipprojectionsDfsSlateOwnershipProjectionsUpcomingErrorBody,
     ]:
         """Returns DFS Slates which have not yet started for which we have DFS Ownership projections.
@@ -1821,7 +1842,7 @@ class GolfV2WithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
             url_template=self._server.default("/golf/v2/{format}/UpcomingDfsSlateOwnershipProjections"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[DfsSlateWithOwnershipProjection]],
+            decoder=json_decoder[list[DfsSlateWithOwnershipProjectionGolfApi]],
             error_mapper=golf_v2_upcomingdfsslateownershipprojections_dfs_slate_ownership_projections_upcoming_error_mapper,
             request_options=request_options,
         )
@@ -1829,7 +1850,7 @@ class GolfV2WithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
 
 class AsyncGolfV2WithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def golf_v2_courses_courses(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[list[Courses], GolfV2CoursesCoursesErrorBody]:
         """Courses
 
@@ -1851,8 +1872,8 @@ class AsyncGolfV2WithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         )
 
     async def golf_v2_currentseason_season_current(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Season7, GolfV2CurrentseasonSeasonCurrentErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[SeasonGolfApi, GolfV2CurrentseasonSeasonCurrentErrorBody]:
         """Season Current
 
         Args:
@@ -1867,15 +1888,19 @@ class AsyncGolfV2WithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
             url_template=self._server.default("/golf/v2/{format}/CurrentSeason"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[Season7],
+            decoder=async_json_decoder[SeasonGolfApi],
             error_mapper=golf_v2_currentseason_season_current_error_mapper,
             request_options=request_options,
         )
 
     async def golf_v2_dfsslateownershipprojectionsbyslateid_dfs_slate_ownership_projections_by_slate(
-        self, slate_id: int, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        slate_id: int,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
-        DfsSlateWithOwnershipProjection,
+        DfsSlateWithOwnershipProjectionGolfApi,
         GolfV2DfsslateownershipprojectionsbyslateidDfsSlateOwnershipProjectionsBySlateErrorBody,
     ]:
         """Slate Ownership Projections for a specific slate. Projections are for Guaranteed Prize Pool (GPP) format
@@ -1895,7 +1920,7 @@ class AsyncGolfV2WithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
             url_template=self._server.default("/golf/v2/{format}/DfsSlateOwnershipProjectionsBySlateID/{slateId}"),
             path_params=[param[FormatOrStr]("format", format_), param[int]("slateId", slate_id)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[DfsSlateWithOwnershipProjection],
+            decoder=async_json_decoder[DfsSlateWithOwnershipProjectionGolfApi],
             error_mapper=golf_v2_dfsslateownershipprojectionsbyslateid_dfs_slate_ownership_projections_by_slate_error_mapper,
             request_options=request_options,
         )
@@ -1905,8 +1930,8 @@ class AsyncGolfV2WithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         tournamentid: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[DfsSlate2], GolfV2DfsslatesbytournamentDfsSlatesByTournamentErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[DfsSlateGolfApi], GolfV2DfsslatesbytournamentDfsSlatesByTournamentErrorBody]:
         """DFS Slates - by Tournament
 
         Args:
@@ -1923,7 +1948,7 @@ class AsyncGolfV2WithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
             url_template=self._server.default("/golf/v2/{format}/DfsSlatesByTournament/{tournamentid}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("tournamentid", tournamentid)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[DfsSlate2]],
+            decoder=async_json_decoder[list[DfsSlateGolfApi]],
             error_mapper=golf_v2_dfsslatesbytournament_dfs_slates_by_tournament_error_mapper,
             request_options=request_options,
         )
@@ -1933,7 +1958,7 @@ class AsyncGolfV2WithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         tournamentid: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[FantasyTournament, GolfV2FantasygamestatsbytournamentFantasyPointsByTournamentErrorBody]:
         """Fantasy Points - by Tournament
 
@@ -1961,7 +1986,7 @@ class AsyncGolfV2WithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         tournamentid: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[Leaderboard, GolfV2LeaderboardLeaderboardLiveFinalErrorBody]:
         """Leaderboard [Live & Final]
 
@@ -1989,7 +2014,7 @@ class AsyncGolfV2WithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         tournamentid: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[LeaderboardBasic, GolfV2LeaderboardbasicLeaderboardBasicErrorBody]:
         """Leaderboard (Basic)
 
@@ -2017,7 +2042,7 @@ class AsyncGolfV2WithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         tournamentid: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[LeaderboardBasic, GolfV2LeaderboardbasicfinalLeaderboardBasicFinalErrorBody]:
         """Leaderboard (Basic) [Final]
 
@@ -2045,7 +2070,7 @@ class AsyncGolfV2WithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         tournamentid: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[Leaderboard, GolfV2LeaderboardfinalLeaderboardFinalErrorBody]:
         """Leaderboard [Final]
 
@@ -2069,8 +2094,8 @@ class AsyncGolfV2WithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         )
 
     async def golf_v2_news_news(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[News2], GolfV2NewsNewsErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[NewsGolfApi], GolfV2NewsNewsErrorBody]:
         """Basic RotoBaller news feed, with limited stories available - usually 0-1 stories per day. Ideal for test
         purposes.
 
@@ -2086,14 +2111,14 @@ class AsyncGolfV2WithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
             url_template=self._server.default("/golf/v2/{format}/News"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[News2]],
+            decoder=async_json_decoder[list[NewsGolfApi]],
             error_mapper=golf_v2_news_news_error_mapper,
             request_options=request_options,
         )
 
     async def golf_v2_newsbydate_news_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[News2], GolfV2NewsbydateNewsByDateErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[NewsGolfApi], GolfV2NewsbydateNewsByDateErrorBody]:
         """Basic RotoBaller news feed, with limited stories available - usually 0-1 stories per day. Ideal for test
         purposes.
 
@@ -2110,14 +2135,18 @@ class AsyncGolfV2WithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
             url_template=self._server.default("/golf/v2/{format}/NewsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[News2]],
+            decoder=async_json_decoder[list[NewsGolfApi]],
             error_mapper=golf_v2_newsbydate_news_by_date_error_mapper,
             request_options=request_options,
         )
 
     async def golf_v2_player_player(
-        self, playerid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Player8, GolfV2PlayerPlayerErrorBody]:
+        self,
+        playerid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[PlayerGolfApi, GolfV2PlayerPlayerErrorBody]:
         """Player
 
         Args:
@@ -2133,14 +2162,14 @@ class AsyncGolfV2WithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
             url_template=self._server.default("/golf/v2/{format}/Player/{playerid}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("playerid", playerid)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[Player8],
+            decoder=async_json_decoder[PlayerGolfApi],
             error_mapper=golf_v2_player_player_error_mapper,
             request_options=request_options,
         )
 
     async def golf_v2_players_player_profiles_all(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Player8], GolfV2PlayersPlayerProfilesAllErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[PlayerGolfApi], GolfV2PlayersPlayerProfilesAllErrorBody]:
         """Player Profiles - All
 
         Args:
@@ -2155,14 +2184,18 @@ class AsyncGolfV2WithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
             url_template=self._server.default("/golf/v2/{format}/Players"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Player8]],
+            decoder=async_json_decoder[list[PlayerGolfApi]],
             error_mapper=golf_v2_players_player_profiles_all_error_mapper,
             request_options=request_options,
         )
 
     async def golf_v2_playerseasonstats_player_season_stats(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerSeason9], GolfV2PlayerseasonstatsPlayerSeasonStatsErrorBody]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[PlayerSeasonGolfApi], GolfV2PlayerseasonstatsPlayerSeasonStatsErrorBody]:
         """Player Season Stats
 
         Args:
@@ -2178,7 +2211,7 @@ class AsyncGolfV2WithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
             url_template=self._server.default("/golf/v2/{format}/PlayerSeasonStats/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[PlayerSeason9]],
+            decoder=async_json_decoder[list[PlayerSeasonGolfApi]],
             error_mapper=golf_v2_playerseasonstats_player_season_stats_error_mapper,
             request_options=request_options,
         )
@@ -2188,7 +2221,7 @@ class AsyncGolfV2WithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         tournamentid: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         list[PlayerTournamentBasic], GolfV2PlayertournamentholescoresPlayerHoleScoresByTournamentLiveFinalErrorBody
     ]:
@@ -2218,7 +2251,7 @@ class AsyncGolfV2WithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         tournamentid: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         list[PlayerTournamentBasic], GolfV2PlayertournamentholescoresfinalPlayerHoleScoresByTournamentFinalErrorBody
     ]:
@@ -2248,7 +2281,7 @@ class AsyncGolfV2WithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         tournamentid: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         list[PlayerTournamentProjection], GolfV2PlayertournamentprojectionstatsPlayerProjectedStatsByTournamentErrorBody
     ]:
@@ -2278,7 +2311,7 @@ class AsyncGolfV2WithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         tournamentid: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[TournamentRound], GolfV2PlayertournamentroundscoresScoresByTournamentLiveFinalErrorBody]:
         """Scores - by Tournament [Live & Final]
 
@@ -2306,7 +2339,7 @@ class AsyncGolfV2WithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         tournamentid: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[TournamentRound], GolfV2PlayertournamentroundscoresfinalScoresByTournamentFinalErrorBody]:
         """Scores - by Tournament [Final]
 
@@ -2330,8 +2363,12 @@ class AsyncGolfV2WithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
         )
 
     async def golf_v2_rankings_rankings(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerSeason9], GolfV2RankingsRankingsErrorBody]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[PlayerSeasonGolfApi], GolfV2RankingsRankingsErrorBody]:
         """Rankings
 
         Args:
@@ -2347,14 +2384,18 @@ class AsyncGolfV2WithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
             url_template=self._server.default("/golf/v2/{format}/Rankings/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[PlayerSeason9]],
+            decoder=async_json_decoder[list[PlayerSeasonGolfApi]],
             error_mapper=golf_v2_rankings_rankings_error_mapper,
             request_options=request_options,
         )
 
     async def golf_v2_tournaments_schedule_by_season(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Tournament1], GolfV2TournamentsScheduleBySeasonErrorBody]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[TournamentGolfApi], GolfV2TournamentsScheduleBySeasonErrorBody]:
         """Schedule - by Season
 
         Args:
@@ -2370,14 +2411,14 @@ class AsyncGolfV2WithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
             url_template=self._server.default("/golf/v2/{format}/Tournaments/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Tournament1]],
+            decoder=async_json_decoder[list[TournamentGolfApi]],
             error_mapper=golf_v2_tournaments_schedule_by_season_error_mapper,
             request_options=request_options,
         )
 
     async def golf_v2_tournaments_schedules(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Tournament1], GolfV2TournamentsSchedulesErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[TournamentGolfApi], GolfV2TournamentsSchedulesErrorBody]:
         """Schedules
 
         Args:
@@ -2392,15 +2433,15 @@ class AsyncGolfV2WithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
             url_template=self._server.default("/golf/v2/{format}/Tournaments"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Tournament1]],
+            decoder=async_json_decoder[list[TournamentGolfApi]],
             error_mapper=golf_v2_tournaments_schedules_error_mapper,
             request_options=request_options,
         )
 
     async def golf_v2_upcomingdfsslateownershipprojections_dfs_slate_ownership_projections_upcoming(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[
-        list[DfsSlateWithOwnershipProjection],
+        list[DfsSlateWithOwnershipProjectionGolfApi],
         GolfV2UpcomingdfsslateownershipprojectionsDfsSlateOwnershipProjectionsUpcomingErrorBody,
     ]:
         """Returns DFS Slates which have not yet started for which we have DFS Ownership projections.
@@ -2417,7 +2458,7 @@ class AsyncGolfV2WithRawResponse(SecuredRawResponse[AsyncRawClient, Server, Asyn
             url_template=self._server.default("/golf/v2/{format}/UpcomingDfsSlateOwnershipProjections"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[DfsSlateWithOwnershipProjection]],
+            decoder=async_json_decoder[list[DfsSlateWithOwnershipProjectionGolfApi]],
             error_mapper=golf_v2_upcomingdfsslateownershipprojections_dfs_slate_ownership_projections_upcoming_error_mapper,
             request_options=request_options,
         )

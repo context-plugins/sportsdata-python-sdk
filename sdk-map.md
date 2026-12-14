@@ -54,7 +54,7 @@ run(main())
 
 Alternatively, scope it — `async with AsyncSportsDataIoClient(...) as client:` closes the pool on exit.
 
-`AsyncClient` (`sports_data_io/async_client.py`) mirrors `Client` method for method, each endpoint method a coroutine. It takes the same keywords, except that each client accepts only its own transport and — where the **Async Type** column differs — only its own flavor.
+`AsyncClient` (`sports_data_io/async_client.py`) mirrors `Client` method for method, each endpoint method a coroutine. It takes the same keywords, except that each client accepts only its own transport and — where the **Async Type** column differs — only its own flavour.
 
 `Client` and `AsyncClient` are aliases of `SportsDataIoClient` and `AsyncSportsDataIoClient` — the names tracebacks and `repr()` show; all four import from the root.
 
@@ -67,18 +67,27 @@ Every API group is a property on the client (e.g. `client.cbb_v3_odds`). Every c
 | `base_url` | `str \| None` | `str \| None` | `None` |
 | `timeout` | `float` | `float` | `30.0` seconds |
 | `retry_options` | `int \| RetryOptionsOrDict \| None` | `int \| RetryOptionsOrDict \| None` | `None` |
+| `logging_options` | `LoggingOptionsOrDict \| None` | `LoggingOptionsOrDict \| None` | `None` |
+| `hooks` | `Sequence[SdkHook] \| SdkHooksDict \| None` | `Sequence[AsyncSdkHook] \| AsyncSdkHooksDict \| None` | `None` |
 | `custom_http_client` | `HttpClient \| None` | — | `None` |
 | `custom_async_http_client` | — | `AsyncHttpClient \| None` | `None` |
-| `api_key_header` | `str \| None` | `str \| None` | `None` |
-| `api_key_query` | `str \| None` | `str \| None` | `None` |
+| `api_key_header` | `str \| Callable[[], str] \| None` | `str \| Callable[[], Awaitable[str]] \| None` | `None` |
+| `api_key_query` | `str \| Callable[[], str] \| None` | `str \| Callable[[], Awaitable[str]] \| None` | `None` |
 
 The types those columns name — where each imports from and, for a credentials dict, its keys:
 
 | Type | Import from | Shape |
 | --- | --- | --- |
 | `RetryOptionsOrDict` | `sports_data_io.core` | a retry count, `RetryOptions`, or a dict: `max_retries: int` · `initial_delay: float` · `backoff_factor: float` · `max_delay: float` · `max_jitter: float` · `status_codes_to_retry: frozenset[int]` · `http_methods_to_retry: frozenset[HttpMethod]` |
-| `HttpClient` | `sports_data_io.core` | protocol — `send(request: HttpRequest) -> HttpResponse` · `close()`; `send` returns once the head has arrived and never reads the body, and raises `TransportError` (from `core`) when no response arrives — anything else it raises is never retried |
+| `LoggingOptionsOrDict` | `sports_data_io.core` | `LoggingOptions` or a dict: `log_request_headers: bool` · `log_response_headers: bool` · `log_request_body: bool` · `body_size_limit: int` · `redaction_placeholder: str` · `unmask_headers: AbstractSet[str]` · `mask_headers: AbstractSet[str]` · `mask_keys: AbstractSet[str]` |
+| `SdkHook` | `sports_data_io.core` | protocol — `before_request(request: HttpRequest, context: HookContext) -> HttpRequest` · `after_response(response: HttpResponse, context: HookContext) -> HttpResponse`; subclass it and override either, or pass plain functions as an `SdkHooksDict` |
+| `SdkHooksDict` | `sports_data_io.core` | dict — `on_request`: functions `(HttpRequest, HookContext) -> HttpRequest` · `on_response`: functions `(HttpResponse, HookContext) -> HttpResponse`; both optional, the `on_request` ones run first, any other key is ignored |
+| `HttpClient` | `sports_data_io.core` | protocol — `send(request: HttpRequest) -> HttpResponse` · `close()`; `send` returns once the head has arrived and never reads the body, and raises `SdkConnectionError` (from `core`; `SdkTimeoutError` for a timeout) when no response arrives, as the response's reads do for a body they cannot deliver, naming the call as `request.method` and `safe_url(request.url)` — anything else it raises is never retried |
+| `Callable` | `sports_data_io.core` | — |
+| `AsyncSdkHook` | `sports_data_io.core` | protocol — the same two methods as `async def`, taking `AsyncHookContext` and `AsyncHttpResponse`; `async def` functions go in an `AsyncSdkHooksDict` |
+| `AsyncSdkHooksDict` | `sports_data_io.core` | dict — the same two keys, each function `async def`, taking `AsyncHookContext` and, for a response, `AsyncHttpResponse` |
 | `AsyncHttpClient` | `sports_data_io.core` | protocol — `async send(request: HttpRequest) -> AsyncHttpResponse` · `async aclose()`; the same obligation, awaited |
+| `Awaitable` | `sports_data_io.core` | — |
 
 ### Retries — on by default
 
@@ -100,6 +109,33 @@ The wait before retry *n* is `initial_delay × backoff_factor^(n−1)` plus up t
 
 A single call overrides two of these through `request_options` (`sports_data_io/core/request_options.py`): `max_retries` and `status_codes_to_retry`, each merged over the client's policy field by field — `request_options={"max_retries": 0}` turns retrying off for that one call and leaves every other call alone.
 
+### Logging — off by default
+
+Every HTTP exchange is written through the standard `logging` module under the `sports_data_io` logger, and the SDK configures nothing itself. Set that logger's level to turn it on: INFO writes the request line and a 2xx response line, WARNING a non-2xx response line and each retry, ERROR a call that ends in an exception, and DEBUG the header dumps and the request body that the flags below turn on. Or set `SPORTS_DATA_IO_LOG=info|debug` before the process starts: it sets the level, turns the three flags on for `debug`, and adds a stderr handler only where nothing listens.
+
+`LoggingOptions` fields (source: `sports_data_io/core/logging.py`). Pass only the fields you change; each one left out takes its default, and a name set you pass replaces its default:
+
+| Field | Type | Default |
+| --- | --- | --- |
+| `log_request_headers` | `bool` | `False` |
+| `log_response_headers` | `bool` | `False` |
+| `log_request_body` | `bool` | `False` |
+| `body_size_limit` | `int` (bytes) | `32768` |
+| `redaction_placeholder` | `str` | `"REDACTED"` |
+| `unmask_headers` | `AbstractSet[str]` | `frozenset()` |
+| `mask_headers` | `AbstractSet[str]` | `frozenset()` |
+| `mask_keys` | `AbstractSet[str]` | `frozenset({"sig", "signature", "access_token", "apikey", "api_key", "client_secret", "password", "refresh_token", "code", "assertion", "client_assertion"})` |
+
+A single call is quietened through `request_options` (`sports_data_io/core/request_options.py`): `log_level`, a `logging` level constant, is a floor below which that call's records are not written; it never turns a dump or the body on. A header value prints `REDACTED` unless its name is on the runtime's safe list, a query value unless its key is a paging name, and a form field whose key is in `mask_keys` always; a JSON body prints as sent; a response body is never logged.
+
+### Hooks — none by default
+
+A hook is caller code run on every attempt of every request, retries included (source: `sports_data_io/core/hooks.py`). `before_request` runs after authentication and before the request line is logged, and returns the request to send: the one it was given, or a `dataclasses.replace` of it. `after_response` runs after the response line and the 401 check and before the retry decision, and returns the response the call acts on. The client's hooks run first, in order, then the call's.
+
+A single call adds hooks through `request_options` (`sports_data_io/core/request_options.py`): `hooks`, a list of hooks or an `SdkHooksDict`, appended to the client's and never replacing them. The client keeps the hooks it was given uncopied, so a list changed after construction is read by the next call. On the async client the per-call options are `AsyncRequestOptions`, whose `hooks` are `AsyncSdkHook` or an `AsyncSdkHooksDict`; a hook of the other flavour is a type error, and nothing is checked at run time.
+
+A hook that raises ends the call with that exception, after any open response is closed. The one exception is `SdkConnectionError` raised from `before_request` naming the call, `safe_url(context.url)`: the attempt is retried as a failed send, under the same method and retry-count rules as a transport failure. Raised from `after_response`, it ends the call like any other exception.
+
 ---
 
 ## Error-handling model (read once — applies to every operation)
@@ -109,17 +145,24 @@ Every operation is reached in two response modes:
 - **Parsed call.** Returns the decoded payload and raises `ApiError` on an error status, with the decoded body on `.error` and the status on `.status_code`.
 - **Raw call.** Reached through `.with_raw_response`; returns `ApiResult` — `Success` or `Failure` — and never raises for an API error. Read `.payload` on a `Success` or `.error` on a `Failure`; both carry `.status_code` and `.headers`.
 
+Everything a call raises derives from `SdkError`, so one `except SdkError` covers any number of calls; every member names the call as `.method` and `.url` and keeps what caused it on `__cause__`. Besides `ApiError`, three members raise in **both** modes: `ResponseDecodeError` for a body its declared type rejects, `SdkConnectionError` for no usable response (`SdkTimeoutError` when it timed out) and `AuthSchemeError` for a credential that could not be applied. `ApiError` and `ResponseDecodeError` are siblings, so `except ApiError` never catches a 2xx that broke its contract.
+
 What `.error` holds is fixed per operation. There are two cases:
 
-- **Case A — typed error.** The operation documents at least one error status, so `sports_data_io/errors/` declares a union alias over the bodies those statuses map to — `RawError` is always its last arm, for any undocumented status — and `.error` is annotated with that alias. Narrow it with `isinstance`. The operation blocks name the alias and the status each arm maps from.
+- **Case A — typed error.** The operation documents at least one error status, so `sports_data_io/errors/` declares a union alias over the bodies those statuses map to — `RawError` is always its last arm, for any undocumented status — and `.error` is annotated with that alias. Narrow it with a `match` class pattern or `isinstance`. The operation blocks name the alias and the status each arm maps from.
 - **Case B — raw error.** The operation documents no error status; `.error` is `RawError` (`sports_data_io/core/results.py`): `status_code: int` · `content: bytes` · `text(encoding="utf-8"): str` · `json(): Any`.
 
 Core runtime types (`sports_data_io/core/`) — public members with their **declared types**, verbatim from source:
 
 | Type | Public members | Source |
 | --- | --- | --- |
-| `ApiError` — raised by every parsed call; `.error` is a Case A alias from `sports_data_io/errors/` or `RawError` | `error: E` · `status_code: int` · `headers: Mapping[str, str]` | `sports_data_io/core/exceptions.py` |
-| `ApiResult[T, E]` — returned by every raw call; the `Success[T] \| Failure[E]` union | `payload: T` (on `Success`) · `error: E` (on `Failure`) · `status_code: int` · `headers: Mapping[str, str]` (both on either) | `sports_data_io/core/results.py` |
+| `SdkError` — the root of everything a call raises | `method: HttpMethod` · `url: str` — the path rendered, no query; the cause on `__cause__` | `sports_data_io/core/exceptions.py` |
+| `ApiError` — raised by every parsed call; `.error` is a Case A alias from `sports_data_io/errors/` or `RawError` | `error: E` · `status_code: int` · `headers: Mapping[str, str]` · `method: HttpMethod` · `url: str` | `sports_data_io/core/exceptions.py` |
+| `ResponseDecodeError` — a body its declared type rejects, in both modes | `status_code: int` · `headers: Mapping[str, str]` · `method` · `url` | `sports_data_io/core/exceptions.py` |
+| `SdkConnectionError` — no usable response, in both modes | `method` · `url`; the HTTP library's exception on `__cause__` | `sports_data_io/core/exceptions.py` |
+| `SdkTimeoutError` — the `SdkConnectionError` that timed out | `timeout: float` · `method` · `url` | `sports_data_io/core/exceptions.py` |
+| `AuthSchemeError` — a credential that could not be applied, in both modes | `scheme_failures: tuple[Exception, ...]` · `method` · `url` | `sports_data_io/core/exceptions.py` |
+| `ApiResult[T, E]` — returned by every raw call; the `Success[T] \| Failure[E]` union | `payload: T` (on `Success`) · `error: E` (on `Failure`) · `status_code: int` · `headers: Mapping[str, str]` · `method: HttpMethod` · `url: str` (all four on either) | `sports_data_io/core/results.py` |
 | `RawError` | `status_code: int` · `content: bytes` · `text(encoding="utf-8"): str` · `json(): Any` | `sports_data_io/core/results.py` |
 
 Typed error bodies (the arms of a Case A alias) are ordinary models — no special handling. The operation's **Type sources** table gives the module that declares each one; read field names, declared types and JSON aliases there, as for any other model.
@@ -130,13 +173,34 @@ try:
         "some example string", format_=Format.JSON
     )
 except ApiError as e:
-    # Case A — typed error: e.error is CbbV3OddsAlternateMarketPreGameOddsByDateErrorBody
-    if isinstance(e.error, Unauthorized):
-        # Handle 401
-        print(e.error)
-    if isinstance(e.error, RawError):
-        # Any other error status
-        print(e.status_code, e.error.text())
+    # Case A — typed error: e.error is CbbV3OddsAlternateMarketPreGameOddsByDateErrorBody.
+    match e.error:
+        case Unauthorized():
+            # Handle 401.
+            print(e.status_code, e.error)
+        case RawError():
+            # Any other error status.
+            print(e.status_code, e.error.text())
+except ResponseDecodeError as e:
+    # Body rejected by its declared type.
+    print(f"{e.status_code}: undecodable body ({type(e.__cause__).__name__})")
+except SdkTimeoutError as e:
+    # No response, body or next event in time.
+    print(f"{e.method} {e.url} timed out after {e.timeout} s")
+except SdkConnectionError as e:
+    # Refused, dropped, or cut off mid-body.
+    print(f"{e.method} {e.url} could not connect: {e.__cause__!r}")
+except AuthSchemeError as e:
+    # A credential could not be applied; one failure per scheme tried.
+    for failure in e.scheme_failures:
+        print(f"{e.method} {e.url} unauthenticated: {failure}")
+except SdkError as e:
+    # A member added later.
+    print(e)
+except Exception as e:
+    # Not a call failure: input refused before sending (ValueError), a handler you wrote raising, or a bug here.
+    print(f"not a call failure: {e!r}")
+    raise e
 ```
 
 **Raw (`.with_raw_response`) variants: present on every operation** — the same call returns `ApiResult` instead of raising, with the same body on `Failure.error`. Of **741 operations**, **741 are Case A (typed)** and **0 are Case B (raw)**.
@@ -154,7 +218,7 @@ Each links to a sub-page with one block per operation, headed by its full access
 | **Four spellings, one signature** — the same method name and parameters on `Client` and `AsyncClient`, each also reachable through `.with_raw_response`; the async twin is a coroutine to `await`, with the same return types and error case, and where the **Async Type** column differs, pass the type it names | Getting a client |
 | **Parsed raises, raw returns** — `ApiError` versus `ApiResult` | Error-handling model |
 | **Case B error is always `RawError`** — also the last arm of every Case A alias, where a block's **Error arms** bullet ends in it | Error-handling model |
-| **A trailing `request_options`** — keyword-only and optional, for per-call overrides such as a timeout, extra headers, `max_retries` or `status_codes_to_retry`; every signature ends with it | here (`sports_data_io/core/request_options.py`), Retries |
+| **A trailing `request_options`** — keyword-only and optional, for per-call overrides such as a timeout, extra headers, `max_retries`, `status_codes_to_retry`, `log_level` or `hooks`; every signature ends with it | here (`sports_data_io/core/request_options.py`), Retries, Logging, Hooks |
 | **Base URL `https://api.sportsdata.io`** — this SDK's only server; override it with `base_url="https://…"` | Servers & auth |
 | **Parameter names are literal** — signatures are generated code verbatim, and everything behind the bare `*` must be passed by name | here |
 | **A parameter's wire name is its Python name** — sent as-is on the path, query string, header or body, unless the block's **Params** bullet carries a wire name beside the role | here |
@@ -163,58 +227,58 @@ Each links to a sub-page with one block per operation, headed by its full access
 
 Sub-pages chunk per `###` block: each block is self-contained given the table above, and assumes this page is loaded beside it.
 
-| Controller | Ops | Page |
-| --- | --- | --- |
-| `client.cbb_v3_odds` | 34 | [map/operations/cbb_v3_odds.md](map/operations/cbb_v3_odds.md) |
-| `client.cbb_v3_scores` | 22 | [map/operations/cbb_v3_scores.md](map/operations/cbb_v3_scores.md) |
-| `client.cbb_v3_stats` | 11 | [map/operations/cbb_v3_stats.md](map/operations/cbb_v3_stats.md) |
-| `client.cfb_v3_odds` | 34 | [map/operations/cfb_v3_odds.md](map/operations/cfb_v3_odds.md) |
-| `client.cfb_v3_scores` | 26 | [map/operations/cfb_v3_scores.md](map/operations/cfb_v3_scores.md) |
-| `client.cfb_v3_stats` | 13 | [map/operations/cfb_v3_stats.md](map/operations/cfb_v3_stats.md) |
-| `client.cwbb_v3_scores` | 8 | [map/operations/cwbb_v3_scores.md](map/operations/cwbb_v3_scores.md) |
-| `client.golf_v2` | 23 | [map/operations/golf_v2.md](map/operations/golf_v2.md) |
-| `client.golf_v3_headshots` | 1 | [map/operations/golf_v3_headshots.md](map/operations/golf_v3_headshots.md) |
-| `client.golf_v3_odds` | 21 | [map/operations/golf_v3_odds.md](map/operations/golf_v3_odds.md) |
-| `client.golf_v3_roto_baller_premium_news` | 2 | [map/operations/golf_v3_roto_baller_premium_news.md](map/operations/golf_v3_roto_baller_premium_news.md) |
-| `client.mlb_v3_headshots` | 1 | [map/operations/mlb_v3_headshots.md](map/operations/mlb_v3_headshots.md) |
-| `client.mlb_v3_odds` | 34 | [map/operations/mlb_v3_odds.md](map/operations/mlb_v3_odds.md) |
-| `client.mlb_v3_play_by_play` | 3 | [map/operations/mlb_v3_play_by_play.md](map/operations/mlb_v3_play_by_play.md) |
-| `client.mlb_v3_projections` | 8 | [map/operations/mlb_v3_projections.md](map/operations/mlb_v3_projections.md) |
-| `client.mlb_v3_roto_baller_premium_news` | 2 | [map/operations/mlb_v3_roto_baller_premium_news.md](map/operations/mlb_v3_roto_baller_premium_news.md) |
-| `client.mlb_v3_scores` | 26 | [map/operations/mlb_v3_scores.md](map/operations/mlb_v3_scores.md) |
-| `client.mlb_v3_stats` | 17 | [map/operations/mlb_v3_stats.md](map/operations/mlb_v3_stats.md) |
-| `client.mma_v3_odds` | 10 | [map/operations/mma_v3_odds.md](map/operations/mma_v3_odds.md) |
-| `client.mma_v3_scores` | 6 | [map/operations/mma_v3_scores.md](map/operations/mma_v3_scores.md) |
-| `client.mma_v3_stats` | 4 | [map/operations/mma_v3_stats.md](map/operations/mma_v3_stats.md) |
-| `client.nascar_v2` | 13 | [map/operations/nascar_v2.md](map/operations/nascar_v2.md) |
-| `client.nascar_v3_odds` | 10 | [map/operations/nascar_v3_odds.md](map/operations/nascar_v3_odds.md) |
-| `client.nba_v3_headshots` | 1 | [map/operations/nba_v3_headshots.md](map/operations/nba_v3_headshots.md) |
-| `client.nba_v3_odds` | 34 | [map/operations/nba_v3_odds.md](map/operations/nba_v3_odds.md) |
-| `client.nba_v3_play_by_play` | 3 | [map/operations/nba_v3_play_by_play.md](map/operations/nba_v3_play_by_play.md) |
-| `client.nba_v3_projections` | 6 | [map/operations/nba_v3_projections.md](map/operations/nba_v3_projections.md) |
-| `client.nba_v3_roto_baller_premium_news` | 2 | [map/operations/nba_v3_roto_baller_premium_news.md](map/operations/nba_v3_roto_baller_premium_news.md) |
-| `client.nba_v3_scores` | 27 | [map/operations/nba_v3_scores.md](map/operations/nba_v3_scores.md) |
-| `client.nba_v3_stats` | 14 | [map/operations/nba_v3_stats.md](map/operations/nba_v3_stats.md) |
-| `client.nfl_v3_headshots` | 1 | [map/operations/nfl_v3_headshots.md](map/operations/nfl_v3_headshots.md) |
-| `client.nfl_v3_odds` | 34 | [map/operations/nfl_v3_odds.md](map/operations/nfl_v3_odds.md) |
-| `client.nfl_v3_play_by_play` | 6 | [map/operations/nfl_v3_play_by_play.md](map/operations/nfl_v3_play_by_play.md) |
-| `client.nfl_v3_projections` | 13 | [map/operations/nfl_v3_projections.md](map/operations/nfl_v3_projections.md) |
-| `client.nfl_v3_roto_baller_premium_news` | 3 | [map/operations/nfl_v3_roto_baller_premium_news.md](map/operations/nfl_v3_roto_baller_premium_news.md) |
-| `client.nfl_v3_scores` | 44 | [map/operations/nfl_v3_scores.md](map/operations/nfl_v3_scores.md) |
-| `client.nfl_v3_stats` | 34 | [map/operations/nfl_v3_stats.md](map/operations/nfl_v3_stats.md) |
-| `client.nhl_v3_headshots` | 1 | [map/operations/nhl_v3_headshots.md](map/operations/nhl_v3_headshots.md) |
-| `client.nhl_v3_odds` | 34 | [map/operations/nhl_v3_odds.md](map/operations/nhl_v3_odds.md) |
-| `client.nhl_v3_play_by_play` | 3 | [map/operations/nhl_v3_play_by_play.md](map/operations/nhl_v3_play_by_play.md) |
-| `client.nhl_v3_projections` | 4 | [map/operations/nhl_v3_projections.md](map/operations/nhl_v3_projections.md) |
-| `client.nhl_v3_roto_baller_premium_news` | 2 | [map/operations/nhl_v3_roto_baller_premium_news.md](map/operations/nhl_v3_roto_baller_premium_news.md) |
-| `client.nhl_v3_scores` | 27 | [map/operations/nhl_v3_scores.md](map/operations/nhl_v3_scores.md) |
-| `client.nhl_v3_stats` | 14 | [map/operations/nhl_v3_stats.md](map/operations/nhl_v3_stats.md) |
-| `client.soccer_v4_headshots` | 1 | [map/operations/soccer_v4_headshots.md](map/operations/soccer_v4_headshots.md) |
-| `client.soccer_v4_odds` | 28 | [map/operations/soccer_v4_odds.md](map/operations/soccer_v4_odds.md) |
-| `client.soccer_v4_projections` | 4 | [map/operations/soccer_v4_projections.md](map/operations/soccer_v4_projections.md) |
-| `client.soccer_v4_scores` | 21 | [map/operations/soccer_v4_scores.md](map/operations/soccer_v4_scores.md) |
-| `client.soccer_v4_stats` | 11 | [map/operations/soccer_v4_stats.md](map/operations/soccer_v4_stats.md) |
-| `client.wnba_v3_scores` | 40 | [map/operations/wnba_v3_scores.md](map/operations/wnba_v3_scores.md) |
+| Controller | Class | Ops | Page |
+| --- | --- | --- | --- |
+| `client.cbb_v3_odds` | `CbbV3Odds` / `AsyncCbbV3Odds` | 34 | [map/operations/cbb_v3_odds.md](map/operations/cbb_v3_odds.md) |
+| `client.cbb_v3_scores` | `CbbV3Scores` / `AsyncCbbV3Scores` | 22 | [map/operations/cbb_v3_scores.md](map/operations/cbb_v3_scores.md) |
+| `client.cbb_v3_stats` | `CbbV3Stats` / `AsyncCbbV3Stats` | 11 | [map/operations/cbb_v3_stats.md](map/operations/cbb_v3_stats.md) |
+| `client.cfb_v3_odds` | `CfbV3Odds` / `AsyncCfbV3Odds` | 34 | [map/operations/cfb_v3_odds.md](map/operations/cfb_v3_odds.md) |
+| `client.cfb_v3_scores` | `CfbV3Scores` / `AsyncCfbV3Scores` | 26 | [map/operations/cfb_v3_scores.md](map/operations/cfb_v3_scores.md) |
+| `client.cfb_v3_stats` | `CfbV3Stats` / `AsyncCfbV3Stats` | 13 | [map/operations/cfb_v3_stats.md](map/operations/cfb_v3_stats.md) |
+| `client.cwbb_v3_scores` | `CwbbV3Scores` / `AsyncCwbbV3Scores` | 8 | [map/operations/cwbb_v3_scores.md](map/operations/cwbb_v3_scores.md) |
+| `client.golf_v2` | `GolfV2` / `AsyncGolfV2` | 23 | [map/operations/golf_v2.md](map/operations/golf_v2.md) |
+| `client.golf_v3_headshots` | `GolfV3Headshots` / `AsyncGolfV3Headshots` | 1 | [map/operations/golf_v3_headshots.md](map/operations/golf_v3_headshots.md) |
+| `client.golf_v3_odds` | `GolfV3Odds` / `AsyncGolfV3Odds` | 21 | [map/operations/golf_v3_odds.md](map/operations/golf_v3_odds.md) |
+| `client.golf_v3_roto_baller_premium_news` | `GolfV3RotoBallerPremiumNews` / `AsyncGolfV3RotoBallerPremiumNews` | 2 | [map/operations/golf_v3_roto_baller_premium_news.md](map/operations/golf_v3_roto_baller_premium_news.md) |
+| `client.mlb_v3_headshots` | `MlbV3Headshots` / `AsyncMlbV3Headshots` | 1 | [map/operations/mlb_v3_headshots.md](map/operations/mlb_v3_headshots.md) |
+| `client.mlb_v3_odds` | `MlbV3Odds` / `AsyncMlbV3Odds` | 34 | [map/operations/mlb_v3_odds.md](map/operations/mlb_v3_odds.md) |
+| `client.mlb_v3_play_by_play` | `MlbV3PlayByPlay` / `AsyncMlbV3PlayByPlay` | 3 | [map/operations/mlb_v3_play_by_play.md](map/operations/mlb_v3_play_by_play.md) |
+| `client.mlb_v3_projections` | `MlbV3Projections` / `AsyncMlbV3Projections` | 8 | [map/operations/mlb_v3_projections.md](map/operations/mlb_v3_projections.md) |
+| `client.mlb_v3_roto_baller_premium_news` | `MlbV3RotoBallerPremiumNews` / `AsyncMlbV3RotoBallerPremiumNews` | 2 | [map/operations/mlb_v3_roto_baller_premium_news.md](map/operations/mlb_v3_roto_baller_premium_news.md) |
+| `client.mlb_v3_scores` | `MlbV3Scores` / `AsyncMlbV3Scores` | 26 | [map/operations/mlb_v3_scores.md](map/operations/mlb_v3_scores.md) |
+| `client.mlb_v3_stats` | `MlbV3Stats` / `AsyncMlbV3Stats` | 17 | [map/operations/mlb_v3_stats.md](map/operations/mlb_v3_stats.md) |
+| `client.mma_v3_odds` | `MmaV3Odds` / `AsyncMmaV3Odds` | 10 | [map/operations/mma_v3_odds.md](map/operations/mma_v3_odds.md) |
+| `client.mma_v3_scores` | `MmaV3Scores` / `AsyncMmaV3Scores` | 6 | [map/operations/mma_v3_scores.md](map/operations/mma_v3_scores.md) |
+| `client.mma_v3_stats` | `MmaV3Stats` / `AsyncMmaV3Stats` | 4 | [map/operations/mma_v3_stats.md](map/operations/mma_v3_stats.md) |
+| `client.nascar_v2` | `NascarV2` / `AsyncNascarV2` | 13 | [map/operations/nascar_v2.md](map/operations/nascar_v2.md) |
+| `client.nascar_v3_odds` | `NascarV3Odds` / `AsyncNascarV3Odds` | 10 | [map/operations/nascar_v3_odds.md](map/operations/nascar_v3_odds.md) |
+| `client.nba_v3_headshots` | `NbaV3Headshots` / `AsyncNbaV3Headshots` | 1 | [map/operations/nba_v3_headshots.md](map/operations/nba_v3_headshots.md) |
+| `client.nba_v3_odds` | `NbaV3Odds` / `AsyncNbaV3Odds` | 34 | [map/operations/nba_v3_odds.md](map/operations/nba_v3_odds.md) |
+| `client.nba_v3_play_by_play` | `NbaV3PlayByPlay` / `AsyncNbaV3PlayByPlay` | 3 | [map/operations/nba_v3_play_by_play.md](map/operations/nba_v3_play_by_play.md) |
+| `client.nba_v3_projections` | `NbaV3Projections` / `AsyncNbaV3Projections` | 6 | [map/operations/nba_v3_projections.md](map/operations/nba_v3_projections.md) |
+| `client.nba_v3_roto_baller_premium_news` | `NbaV3RotoBallerPremiumNews` / `AsyncNbaV3RotoBallerPremiumNews` | 2 | [map/operations/nba_v3_roto_baller_premium_news.md](map/operations/nba_v3_roto_baller_premium_news.md) |
+| `client.nba_v3_scores` | `NbaV3Scores` / `AsyncNbaV3Scores` | 27 | [map/operations/nba_v3_scores.md](map/operations/nba_v3_scores.md) |
+| `client.nba_v3_stats` | `NbaV3Stats` / `AsyncNbaV3Stats` | 14 | [map/operations/nba_v3_stats.md](map/operations/nba_v3_stats.md) |
+| `client.nfl_v3_headshots` | `NflV3Headshots` / `AsyncNflV3Headshots` | 1 | [map/operations/nfl_v3_headshots.md](map/operations/nfl_v3_headshots.md) |
+| `client.nfl_v3_odds` | `NflV3Odds` / `AsyncNflV3Odds` | 34 | [map/operations/nfl_v3_odds.md](map/operations/nfl_v3_odds.md) |
+| `client.nfl_v3_play_by_play` | `NflV3PlayByPlay` / `AsyncNflV3PlayByPlay` | 6 | [map/operations/nfl_v3_play_by_play.md](map/operations/nfl_v3_play_by_play.md) |
+| `client.nfl_v3_projections` | `NflV3Projections` / `AsyncNflV3Projections` | 13 | [map/operations/nfl_v3_projections.md](map/operations/nfl_v3_projections.md) |
+| `client.nfl_v3_roto_baller_premium_news` | `NflV3RotoBallerPremiumNews` / `AsyncNflV3RotoBallerPremiumNews` | 3 | [map/operations/nfl_v3_roto_baller_premium_news.md](map/operations/nfl_v3_roto_baller_premium_news.md) |
+| `client.nfl_v3_scores` | `NflV3Scores` / `AsyncNflV3Scores` | 44 | [map/operations/nfl_v3_scores.md](map/operations/nfl_v3_scores.md) |
+| `client.nfl_v3_stats` | `NflV3Stats` / `AsyncNflV3Stats` | 34 | [map/operations/nfl_v3_stats.md](map/operations/nfl_v3_stats.md) |
+| `client.nhl_v3_headshots` | `NhlV3Headshots` / `AsyncNhlV3Headshots` | 1 | [map/operations/nhl_v3_headshots.md](map/operations/nhl_v3_headshots.md) |
+| `client.nhl_v3_odds` | `NhlV3Odds` / `AsyncNhlV3Odds` | 34 | [map/operations/nhl_v3_odds.md](map/operations/nhl_v3_odds.md) |
+| `client.nhl_v3_play_by_play` | `NhlV3PlayByPlay` / `AsyncNhlV3PlayByPlay` | 3 | [map/operations/nhl_v3_play_by_play.md](map/operations/nhl_v3_play_by_play.md) |
+| `client.nhl_v3_projections` | `NhlV3Projections` / `AsyncNhlV3Projections` | 4 | [map/operations/nhl_v3_projections.md](map/operations/nhl_v3_projections.md) |
+| `client.nhl_v3_roto_baller_premium_news` | `NhlV3RotoBallerPremiumNews` / `AsyncNhlV3RotoBallerPremiumNews` | 2 | [map/operations/nhl_v3_roto_baller_premium_news.md](map/operations/nhl_v3_roto_baller_premium_news.md) |
+| `client.nhl_v3_scores` | `NhlV3Scores` / `AsyncNhlV3Scores` | 27 | [map/operations/nhl_v3_scores.md](map/operations/nhl_v3_scores.md) |
+| `client.nhl_v3_stats` | `NhlV3Stats` / `AsyncNhlV3Stats` | 14 | [map/operations/nhl_v3_stats.md](map/operations/nhl_v3_stats.md) |
+| `client.soccer_v4_headshots` | `SoccerV4Headshots` / `AsyncSoccerV4Headshots` | 1 | [map/operations/soccer_v4_headshots.md](map/operations/soccer_v4_headshots.md) |
+| `client.soccer_v4_odds` | `SoccerV4Odds` / `AsyncSoccerV4Odds` | 28 | [map/operations/soccer_v4_odds.md](map/operations/soccer_v4_odds.md) |
+| `client.soccer_v4_projections` | `SoccerV4Projections` / `AsyncSoccerV4Projections` | 4 | [map/operations/soccer_v4_projections.md](map/operations/soccer_v4_projections.md) |
+| `client.soccer_v4_scores` | `SoccerV4Scores` / `AsyncSoccerV4Scores` | 21 | [map/operations/soccer_v4_scores.md](map/operations/soccer_v4_scores.md) |
+| `client.soccer_v4_stats` | `SoccerV4Stats` / `AsyncSoccerV4Stats` | 11 | [map/operations/soccer_v4_stats.md](map/operations/soccer_v4_stats.md) |
+| `client.wnba_v3_scores` | `WnbaV3Scores` / `AsyncWnbaV3Scores` | 40 | [map/operations/wnba_v3_scores.md](map/operations/wnba_v3_scores.md) |
 
 ---
 
@@ -224,7 +288,7 @@ Sub-pages chunk per `###` block: each block is self-contained given the table ab
 
 | Group | Count | Directory (module = `<type_name>.py`) |
 | --- | --- | --- |
-| Models (`SdkBaseModel` pydantic classes) | 406 | `sports_data_io/models/` |
+| Models (`SdkBaseModel` pydantic classes) | 538 | `sports_data_io/models/` |
 | Enums (`Enum` over `str`) — Python member names + wire values | 5 | `sports_data_io/models/enums/` |
 | Error aliases (one per Case A operation) | 741 | `sports_data_io/errors/` |
 
@@ -241,22 +305,22 @@ Import paths by content type (`from <package> import <Name>`):
 | Models | `sports_data_io.models` |
 | Enums | `sports_data_io.models.enums` |
 | Error aliases | `sports_data_io.errors` |
-| Core runtime (`ApiError`, `ApiResult`, `RawError`, …) | `sports_data_io.core` |
+| Core runtime (`SdkError`, `ApiError`, `ApiResult`, `RawError`, …) | `sports_data_io.core` |
 
 ---
 
 ## Servers & auth
 
-**API key (header `Ocp-Apim-Subscription-Key`).** Pass `api_key_header="<api_key>"`; sent as the `Ocp-Apim-Subscription-Key` request header.
+**API key (header `Ocp-Apim-Subscription-Key`).** Pass `api_key_header="<api_key>"`, or a function returning it; sent as the `Ocp-Apim-Subscription-Key` request header. A function is called on every request (an `async def` on the async client) and must return the credential: one that returns `None` or an empty string raises `AuthSchemeError` before anything is sent, as an empty string passed directly does. Left unset in code, it is read from `SPORTS_DATA_IO_API_KEY_HEADER`.
 
-**API key (query `key`).** Pass `api_key_query="<api_key>"`; sent as the `key` query parameter.
+**API key (query `key`).** Pass `api_key_query="<api_key>"`, or a function returning it; sent as the `key` query parameter. A function is called on every request (an `async def` on the async client) and must return the credential: one that returns `None` or an empty string raises `AuthSchemeError` before anything is sent, as an empty string passed directly does. Left unset in code, it is read from `SPORTS_DATA_IO_API_KEY_QUERY`.
 
 Operation blocks name their scheme in an **Auth** bullet; an operation whose spec declares no scheme carries no such bullet.
 
 - `AND` — every scheme listed must be configured for the call to succeed.
 - `OR` — any one of the schemes listed can be used; the first one you configured is the one sent, in the order listed.
 
-A scheme you did not configure is skipped silently rather than raising, and the request is sent anyway — so an authentication failure can mean no credential was sent rather than a bad one.
+A credential an operation requires but you did not configure fails that call with `AuthSchemeError` before anything is sent, naming the missing keyword; it is never sent anonymously. A keyword left unset in code is read from its environment variables once, when the client is built; a blank variable counts as unset, and a credentials object is read only when every member it requires is set. A `401` to a token the SDK issued drops that token and re-sends the call once with a fresh one; a `401` to a Basic, bearer or API-key credential is returned as it is.
 
 **One environment, one server** (`sports_data_io/server/server_config.py`). The spec declares a single environment, so no `environment` keyword exists; the base URL and its override point:
 

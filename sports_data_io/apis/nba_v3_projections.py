@@ -6,6 +6,7 @@ from ..core import (
     ApiResult,
     AsyncAnySchemes,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -38,11 +39,11 @@ from ..errors.nba_v3_projections_starting_lineups_by_date_error import (
     NbaV3ProjectionsStartingLineupsByDateErrorBody,
     nba_v3_projections_starting_lineups_by_date_error_mapper,
 )
-from ..models.dfs_slate import DfsSlate
+from ..models.dfs_slate_nba_api import DfsSlateNbaApi
 from ..models.enums.format import Format, FormatOrStr
-from ..models.player1 import Player1
-from ..models.player_game_projection1 import PlayerGameProjection1
-from ..models.player_season_projection1 import PlayerSeasonProjection1
+from ..models.player_game_projection_nba_api import PlayerGameProjectionNbaApi
+from ..models.player_nba_api import PlayerNbaApi
+from ..models.player_season_projection_nba_api import PlayerSeasonProjectionNbaApi
 from ..models.starting_lineups import StartingLineups
 from ..server.server import Server
 
@@ -53,7 +54,7 @@ class NbaV3Projections:
 
     def nba_v3_projections_dfs_slates_by_date(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[DfsSlate]:
+    ) -> list[DfsSlateNbaApi]:
         """Returns DFS Slates which have not yet started, with their player and salary information.
 
         Args:
@@ -75,7 +76,7 @@ class NbaV3Projections:
 
     def nba_v3_projections_player_details_by_injured(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Player1]:
+    ) -> list[PlayerNbaApi]:
         """This endpoint provides all currently injured NBA players, along with injury details.
 
         Args:
@@ -96,7 +97,7 @@ class NbaV3Projections:
 
     def nba_v3_projections_projected_player_game_stats_by_date(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerGameProjection1]:
+    ) -> list[PlayerGameProjectionNbaApi]:
         """SportsDataIO's proprietary projections, including DFS salary information and injuries, for fantasy players,
         called by date.
 
@@ -119,7 +120,7 @@ class NbaV3Projections:
 
     def nba_v3_projections_projected_player_season_stats(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerSeasonProjection1]:
+    ) -> list[PlayerSeasonProjectionNbaApi]:
         """SportsDataIO's proprietary projections for all active players for the season.
 
         Args:
@@ -147,7 +148,7 @@ class NbaV3Projections:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[PlayerSeasonProjection1]:
+    ) -> list[PlayerSeasonProjectionNbaApi]:
         """SportsDataIO's proprietary projections for all active players for the season, called by team
 
         Args:
@@ -201,8 +202,8 @@ class AsyncNbaV3Projections:
         self._with_raw_response = AsyncNbaV3ProjectionsWithRawResponse(client, server, auth)
 
     async def nba_v3_projections_dfs_slates_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[DfsSlate]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[DfsSlateNbaApi]:
         """Returns DFS Slates which have not yet started, with their player and salary information.
 
         Args:
@@ -223,8 +224,8 @@ class AsyncNbaV3Projections:
         )
 
     async def nba_v3_projections_player_details_by_injured(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Player1]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[PlayerNbaApi]:
         """This endpoint provides all currently injured NBA players, along with injury details.
 
         Args:
@@ -244,8 +245,8 @@ class AsyncNbaV3Projections:
         )
 
     async def nba_v3_projections_projected_player_game_stats_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerGameProjection1]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[PlayerGameProjectionNbaApi]:
         """SportsDataIO's proprietary projections, including DFS salary information and injuries, for fantasy players,
         called by date.
 
@@ -267,8 +268,12 @@ class AsyncNbaV3Projections:
         )
 
     async def nba_v3_projections_projected_player_season_stats(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerSeasonProjection1]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[PlayerSeasonProjectionNbaApi]:
         """SportsDataIO's proprietary projections for all active players for the season.
 
         Args:
@@ -295,8 +300,8 @@ class AsyncNbaV3Projections:
         team: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[PlayerSeasonProjection1]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[PlayerSeasonProjectionNbaApi]:
         """SportsDataIO's proprietary projections for all active players for the season, called by team
 
         Args:
@@ -319,7 +324,7 @@ class AsyncNbaV3Projections:
         )
 
     async def nba_v3_projections_starting_lineups_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> list[StartingLineups]:
         """This endpoint provides the projected & confirmed starting lineups for NBA games on a given date.
 
@@ -348,7 +353,7 @@ class AsyncNbaV3Projections:
 class NbaV3ProjectionsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def nba_v3_projections_dfs_slates_by_date(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[DfsSlate], NbaV3ProjectionsDfsSlatesByDateErrorBody]:
+    ) -> ApiResult[list[DfsSlateNbaApi], NbaV3ProjectionsDfsSlatesByDateErrorBody]:
         """Returns DFS Slates which have not yet started, with their player and salary information.
 
         Args:
@@ -364,14 +369,14 @@ class NbaV3ProjectionsWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
             url_template=self._server.default("/v3/nba/projections/{format}/DfsSlatesByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[DfsSlate]],
+            decoder=json_decoder[list[DfsSlateNbaApi]],
             error_mapper=nba_v3_projections_dfs_slates_by_date_error_mapper,
             request_options=request_options,
         )
 
     def nba_v3_projections_player_details_by_injured(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Player1], NbaV3ProjectionsPlayerDetailsByInjuredErrorBody]:
+    ) -> ApiResult[list[PlayerNbaApi], NbaV3ProjectionsPlayerDetailsByInjuredErrorBody]:
         """This endpoint provides all currently injured NBA players, along with injury details.
 
         Args:
@@ -386,14 +391,14 @@ class NbaV3ProjectionsWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
             url_template=self._server.default("/v3/nba/projections/{format}/InjuredPlayers"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Player1]],
+            decoder=json_decoder[list[PlayerNbaApi]],
             error_mapper=nba_v3_projections_player_details_by_injured_error_mapper,
             request_options=request_options,
         )
 
     def nba_v3_projections_projected_player_game_stats_by_date(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerGameProjection1], NbaV3ProjectionsProjectedPlayerGameStatsByDateErrorBody]:
+    ) -> ApiResult[list[PlayerGameProjectionNbaApi], NbaV3ProjectionsProjectedPlayerGameStatsByDateErrorBody]:
         """SportsDataIO's proprietary projections, including DFS salary information and injuries, for fantasy players,
         called by date.
 
@@ -410,14 +415,14 @@ class NbaV3ProjectionsWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
             url_template=self._server.default("/v3/nba/projections/{format}/PlayerGameProjectionStatsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[PlayerGameProjection1]],
+            decoder=json_decoder[list[PlayerGameProjectionNbaApi]],
             error_mapper=nba_v3_projections_projected_player_game_stats_by_date_error_mapper,
             request_options=request_options,
         )
 
     def nba_v3_projections_projected_player_season_stats(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerSeasonProjection1], NbaV3ProjectionsProjectedPlayerSeasonStatsErrorBody]:
+    ) -> ApiResult[list[PlayerSeasonProjectionNbaApi], NbaV3ProjectionsProjectedPlayerSeasonStatsErrorBody]:
         """SportsDataIO's proprietary projections for all active players for the season.
 
         Args:
@@ -434,7 +439,7 @@ class NbaV3ProjectionsWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
             url_template=self._server.default("/v3/nba/projections/{format}/PlayerSeasonProjectionStats/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[PlayerSeasonProjection1]],
+            decoder=json_decoder[list[PlayerSeasonProjectionNbaApi]],
             error_mapper=nba_v3_projections_projected_player_season_stats_error_mapper,
             request_options=request_options,
         )
@@ -446,7 +451,7 @@ class NbaV3ProjectionsWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[PlayerSeasonProjection1], NbaV3ProjectionsProjectedPlayerSeasonStatsByTeamErrorBody]:
+    ) -> ApiResult[list[PlayerSeasonProjectionNbaApi], NbaV3ProjectionsProjectedPlayerSeasonStatsByTeamErrorBody]:
         """SportsDataIO's proprietary projections for all active players for the season, called by team
 
         Args:
@@ -466,7 +471,7 @@ class NbaV3ProjectionsWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
             ),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season), param[str]("team", team)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[PlayerSeasonProjection1]],
+            decoder=json_decoder[list[PlayerSeasonProjectionNbaApi]],
             error_mapper=nba_v3_projections_projected_player_season_stats_by_team_error_mapper,
             request_options=request_options,
         )
@@ -497,8 +502,8 @@ class NbaV3ProjectionsWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
 
 class AsyncNbaV3ProjectionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def nba_v3_projections_dfs_slates_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[DfsSlate], NbaV3ProjectionsDfsSlatesByDateErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[DfsSlateNbaApi], NbaV3ProjectionsDfsSlatesByDateErrorBody]:
         """Returns DFS Slates which have not yet started, with their player and salary information.
 
         Args:
@@ -514,14 +519,14 @@ class AsyncNbaV3ProjectionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             url_template=self._server.default("/v3/nba/projections/{format}/DfsSlatesByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[DfsSlate]],
+            decoder=async_json_decoder[list[DfsSlateNbaApi]],
             error_mapper=nba_v3_projections_dfs_slates_by_date_error_mapper,
             request_options=request_options,
         )
 
     async def nba_v3_projections_player_details_by_injured(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Player1], NbaV3ProjectionsPlayerDetailsByInjuredErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[PlayerNbaApi], NbaV3ProjectionsPlayerDetailsByInjuredErrorBody]:
         """This endpoint provides all currently injured NBA players, along with injury details.
 
         Args:
@@ -536,14 +541,14 @@ class AsyncNbaV3ProjectionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             url_template=self._server.default("/v3/nba/projections/{format}/InjuredPlayers"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Player1]],
+            decoder=async_json_decoder[list[PlayerNbaApi]],
             error_mapper=nba_v3_projections_player_details_by_injured_error_mapper,
             request_options=request_options,
         )
 
     async def nba_v3_projections_projected_player_game_stats_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerGameProjection1], NbaV3ProjectionsProjectedPlayerGameStatsByDateErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[PlayerGameProjectionNbaApi], NbaV3ProjectionsProjectedPlayerGameStatsByDateErrorBody]:
         """SportsDataIO's proprietary projections, including DFS salary information and injuries, for fantasy players,
         called by date.
 
@@ -560,14 +565,18 @@ class AsyncNbaV3ProjectionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             url_template=self._server.default("/v3/nba/projections/{format}/PlayerGameProjectionStatsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[PlayerGameProjection1]],
+            decoder=async_json_decoder[list[PlayerGameProjectionNbaApi]],
             error_mapper=nba_v3_projections_projected_player_game_stats_by_date_error_mapper,
             request_options=request_options,
         )
 
     async def nba_v3_projections_projected_player_season_stats(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerSeasonProjection1], NbaV3ProjectionsProjectedPlayerSeasonStatsErrorBody]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[PlayerSeasonProjectionNbaApi], NbaV3ProjectionsProjectedPlayerSeasonStatsErrorBody]:
         """SportsDataIO's proprietary projections for all active players for the season.
 
         Args:
@@ -584,7 +593,7 @@ class AsyncNbaV3ProjectionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             url_template=self._server.default("/v3/nba/projections/{format}/PlayerSeasonProjectionStats/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[PlayerSeasonProjection1]],
+            decoder=async_json_decoder[list[PlayerSeasonProjectionNbaApi]],
             error_mapper=nba_v3_projections_projected_player_season_stats_error_mapper,
             request_options=request_options,
         )
@@ -595,8 +604,8 @@ class AsyncNbaV3ProjectionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         team: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[PlayerSeasonProjection1], NbaV3ProjectionsProjectedPlayerSeasonStatsByTeamErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[PlayerSeasonProjectionNbaApi], NbaV3ProjectionsProjectedPlayerSeasonStatsByTeamErrorBody]:
         """SportsDataIO's proprietary projections for all active players for the season, called by team
 
         Args:
@@ -616,13 +625,13 @@ class AsyncNbaV3ProjectionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             ),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season), param[str]("team", team)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[PlayerSeasonProjection1]],
+            decoder=async_json_decoder[list[PlayerSeasonProjectionNbaApi]],
             error_mapper=nba_v3_projections_projected_player_season_stats_by_team_error_mapper,
             request_options=request_options,
         )
 
     async def nba_v3_projections_starting_lineups_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[list[StartingLineups], NbaV3ProjectionsStartingLineupsByDateErrorBody]:
         """This endpoint provides the projected & confirmed starting lineups for NBA games on a given date.
 

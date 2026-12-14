@@ -6,6 +6,7 @@ from ..core import (
     ApiResult,
     AsyncAnySchemes,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -69,7 +70,7 @@ from ..models.fantasy_race import FantasyRace
 from ..models.race import Race
 from ..models.race_result import RaceResult
 from ..models.race_result_basic import RaceResultBasic
-from ..models.series1 import Series1
+from ..models.series_nascar_api import SeriesNascarApi
 from ..models.tracks import Tracks
 from ..server.server import Server
 
@@ -318,7 +319,7 @@ class NascarV2:
 
     def nascar_v2_series_series(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Series1]:
+    ) -> list[SeriesNascarApi]:
         """Lists the different Series - the type of races administered by NASCAR - currently active.
 
         Args:
@@ -363,7 +364,11 @@ class AsyncNascarV2:
         self._with_raw_response = AsyncNascarV2WithRawResponse(client, server, auth)
 
     async def nascar_v2_driver_driver_profiles_by_driver(
-        self, driverid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        driverid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> Driver:
         """Driver Profiles - by Driver
 
@@ -385,7 +390,11 @@ class AsyncNascarV2:
         )
 
     async def nascar_v2_driverraceprojections_projected_player_race_stats_by_race(
-        self, raceid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        raceid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[DriverRaceProjection]:
         """Projected Player Race Stats - by Race
 
@@ -407,7 +416,7 @@ class AsyncNascarV2:
         )
 
     async def nascar_v2_drivers_driver_profiles_all(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> list[Driver]:
         """Driver Profiles - All
 
@@ -428,7 +437,7 @@ class AsyncNascarV2:
         )
 
     async def nascar_v2_driversbyactive_drivers_by_active(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> list[DriverBasic]:
         """Drivers - by Active
 
@@ -449,7 +458,11 @@ class AsyncNascarV2:
         )
 
     async def nascar_v2_entrylistbyrace_entry_list_by_race(
-        self, raceid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        raceid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[DriverRaceBasic]:
         """Entry List - by Race
 
@@ -471,7 +484,11 @@ class AsyncNascarV2:
         )
 
     async def nascar_v2_fantasygamestatsbyrace_fantasy_points_by_race(
-        self, raceid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        raceid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> FantasyRace:
         """Fantasy Points - by Race
 
@@ -493,7 +510,11 @@ class AsyncNascarV2:
         )
 
     async def nascar_v2_leaderboardbasic_leaderboard_basic(
-        self, raceid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        raceid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> RaceResultBasic:
         """Leaderboard (Basic)
 
@@ -515,7 +536,11 @@ class AsyncNascarV2:
         )
 
     async def nascar_v2_leaderboardbasicfinal_leaderboard_basic_final(
-        self, raceid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        raceid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> RaceResultBasic:
         """Leaderboard (Basic) [Final]
 
@@ -537,7 +562,11 @@ class AsyncNascarV2:
         )
 
     async def nascar_v2_raceresult_leaderboard_live_final(
-        self, raceid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        raceid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> RaceResult:
         """Leaderboard [Live & Final]
 
@@ -559,7 +588,11 @@ class AsyncNascarV2:
         )
 
     async def nascar_v2_raceresultfinal_leaderboard_final(
-        self, raceid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        raceid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> RaceResult:
         """Leaderboard [Final]
 
@@ -581,7 +614,11 @@ class AsyncNascarV2:
         )
 
     async def nascar_v2_races_schedules(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[Race]:
         """Schedules
 
@@ -603,8 +640,8 @@ class AsyncNascarV2:
         )
 
     async def nascar_v2_series_series(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Series1]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[SeriesNascarApi]:
         """Lists the different Series - the type of races administered by NASCAR - currently active.
 
         Args:
@@ -622,7 +659,11 @@ class AsyncNascarV2:
         )
 
     async def nascar_v2_tracks_tracks(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[Tracks]:
         """Tracks
 
@@ -902,7 +943,7 @@ class NascarV2WithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
 
     def nascar_v2_series_series(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Series1], NascarV2SeriesSeriesErrorBody]:
+    ) -> ApiResult[list[SeriesNascarApi], NascarV2SeriesSeriesErrorBody]:
         """Lists the different Series - the type of races administered by NASCAR - currently active.
 
         Args:
@@ -917,7 +958,7 @@ class NascarV2WithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
             url_template=self._server.default("/nascar/v2/{format}/series"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Series1]],
+            decoder=json_decoder[list[SeriesNascarApi]],
             error_mapper=nascar_v2_series_series_error_mapper,
             request_options=request_options,
         )
@@ -948,7 +989,11 @@ class NascarV2WithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]
 
 class AsyncNascarV2WithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def nascar_v2_driver_driver_profiles_by_driver(
-        self, driverid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        driverid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[Driver, NascarV2DriverDriverProfilesByDriverErrorBody]:
         """Driver Profiles - by Driver
 
@@ -971,7 +1016,11 @@ class AsyncNascarV2WithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def nascar_v2_driverraceprojections_projected_player_race_stats_by_race(
-        self, raceid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        raceid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[DriverRaceProjection], NascarV2DriverraceprojectionsProjectedPlayerRaceStatsByRaceErrorBody]:
         """Projected Player Race Stats - by Race
 
@@ -994,7 +1043,7 @@ class AsyncNascarV2WithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def nascar_v2_drivers_driver_profiles_all(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[list[Driver], NascarV2DriversDriverProfilesAllErrorBody]:
         """Driver Profiles - All
 
@@ -1016,7 +1065,7 @@ class AsyncNascarV2WithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def nascar_v2_driversbyactive_drivers_by_active(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[list[DriverBasic], NascarV2DriversbyactiveDriversByActiveErrorBody]:
         """Drivers - by Active
 
@@ -1038,7 +1087,11 @@ class AsyncNascarV2WithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def nascar_v2_entrylistbyrace_entry_list_by_race(
-        self, raceid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        raceid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[DriverRaceBasic], NascarV2EntrylistbyraceEntryListByRaceErrorBody]:
         """Entry List - by Race
 
@@ -1061,7 +1114,11 @@ class AsyncNascarV2WithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def nascar_v2_fantasygamestatsbyrace_fantasy_points_by_race(
-        self, raceid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        raceid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[FantasyRace, NascarV2FantasygamestatsbyraceFantasyPointsByRaceErrorBody]:
         """Fantasy Points - by Race
 
@@ -1084,7 +1141,11 @@ class AsyncNascarV2WithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def nascar_v2_leaderboardbasic_leaderboard_basic(
-        self, raceid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        raceid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[RaceResultBasic, NascarV2LeaderboardbasicLeaderboardBasicErrorBody]:
         """Leaderboard (Basic)
 
@@ -1107,7 +1168,11 @@ class AsyncNascarV2WithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def nascar_v2_leaderboardbasicfinal_leaderboard_basic_final(
-        self, raceid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        raceid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[RaceResultBasic, NascarV2LeaderboardbasicfinalLeaderboardBasicFinalErrorBody]:
         """Leaderboard (Basic) [Final]
 
@@ -1130,7 +1195,11 @@ class AsyncNascarV2WithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def nascar_v2_raceresult_leaderboard_live_final(
-        self, raceid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        raceid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[RaceResult, NascarV2RaceresultLeaderboardLiveFinalErrorBody]:
         """Leaderboard [Live & Final]
 
@@ -1153,7 +1222,11 @@ class AsyncNascarV2WithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def nascar_v2_raceresultfinal_leaderboard_final(
-        self, raceid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        raceid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[RaceResult, NascarV2RaceresultfinalLeaderboardFinalErrorBody]:
         """Leaderboard [Final]
 
@@ -1176,7 +1249,11 @@ class AsyncNascarV2WithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def nascar_v2_races_schedules(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[Race], NascarV2RacesSchedulesErrorBody]:
         """Schedules
 
@@ -1199,8 +1276,8 @@ class AsyncNascarV2WithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
         )
 
     async def nascar_v2_series_series(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Series1], NascarV2SeriesSeriesErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[SeriesNascarApi], NascarV2SeriesSeriesErrorBody]:
         """Lists the different Series - the type of races administered by NASCAR - currently active.
 
         Args:
@@ -1215,13 +1292,17 @@ class AsyncNascarV2WithRawResponse(SecuredRawResponse[AsyncRawClient, Server, As
             url_template=self._server.default("/nascar/v2/{format}/series"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Series1]],
+            decoder=async_json_decoder[list[SeriesNascarApi]],
             error_mapper=nascar_v2_series_series_error_mapper,
             request_options=request_options,
         )
 
     async def nascar_v2_tracks_tracks(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[Tracks], NascarV2TracksTracksErrorBody]:
         """Tracks
 

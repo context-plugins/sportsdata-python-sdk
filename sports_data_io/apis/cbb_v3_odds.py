@@ -6,6 +6,7 @@ from ..core import (
     ApiResult,
     AsyncAnySchemes,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -150,19 +151,19 @@ from ..errors.cbb_v3_odds_sportsbooks_by_active_error import (
     CbbV3OddsSportsbooksByActiveErrorBody,
     cbb_v3_odds_sportsbooks_by_active_error_mapper,
 )
-from ..models.betting_entity_metadata_collection import BettingEntityMetadataCollection
-from ..models.betting_event2 import BettingEvent2
-from ..models.betting_market import BettingMarket
-from ..models.betting_market_result import BettingMarketResult
-from ..models.betting_market_split import BettingMarketSplit
+from ..models.betting_entity_metadata_collection_cbb_api import BettingEntityMetadataCollectionCbbApi
+from ..models.betting_event_cbb_api import BettingEventCbbApi
+from ..models.betting_market_cbb_api import BettingMarketCbbApi
+from ..models.betting_market_result_cbb_api import BettingMarketResultCbbApi
+from ..models.betting_market_split_cbb_api import BettingMarketSplitCbbApi
 from ..models.enums.format import Format, FormatOrStr
 from ..models.enums.include import Include, IncludeOrStr
-from ..models.game_betting_split1 import GameBettingSplit1
-from ..models.game_info5 import GameInfo5
-from ..models.game_info_result5 import GameInfoResult5
-from ..models.matchup_trends5 import MatchupTrends5
-from ..models.sportsbook import Sportsbook
-from ..models.team_trends3 import TeamTrends3
+from ..models.game_betting_split_cbb_api import GameBettingSplitCbbApi
+from ..models.game_info_cbb_api import GameInfoCbbApi
+from ..models.game_info_result_cbb_api import GameInfoResultCbbApi
+from ..models.matchup_trends_cbb_api import MatchupTrendsCbbApi
+from ..models.sportsbook_cbb_api import SportsbookCbbApi
+from ..models.team_trends_cbb_api import TeamTrendsCbbApi
 from ..server.server import Server
 
 
@@ -172,7 +173,7 @@ class CbbV3Odds:
 
     def cbb_v3_odds_alternate_market_pre_game_odds_by_date(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[GameInfo5]:
+    ) -> list[GameInfoCbbApi]:
         """Returns the non-full-game odds for games on a given date. This means odds such as 1st-half, rather than full
         game. Only returns the most recently seen odds, not-including line movement.
 
@@ -195,7 +196,7 @@ class CbbV3Odds:
 
     def cbb_v3_odds_alternate_market_pre_game_odds_line_movement(
         self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[GameInfo5]:
+    ) -> list[GameInfoCbbApi]:
         """Returns the non-full-game odds for games in a given GameID. This means odds such as 1st-half, rather than
         full game. Returns the full line movement for the given game. This endpoint has a longer cache as it is meant
         for historical data/line movement rather than the most up to the second line.
@@ -220,7 +221,7 @@ class CbbV3Odds:
 
     def cbb_v3_odds_betting_events_by_date(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[BettingEvent2]:
+    ) -> list[BettingEventCbbApi]:
         """The list of current BettingEvents for the given date, from which Betting Market data can be gathered via the
         Betting Markets by Event endpoint, for all available Betting Market types (e.g. Player Props, Team Props.)
 
@@ -243,7 +244,7 @@ class CbbV3Odds:
 
     def cbb_v3_odds_betting_events_by_season(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[BettingEvent2]:
+    ) -> list[BettingEventCbbApi]:
         """The list of current BettingEvents for the given season, from which Betting Market data can be gathered via
         the Betting Markets by Event endpoint, for all available Betting Market types (e.g. Player Props, Team Props.)
 
@@ -266,7 +267,7 @@ class CbbV3Odds:
 
     def cbb_v3_odds_betting_futures_by_season(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[BettingEvent2]:
+    ) -> list[BettingEventCbbApi]:
         """Returns available Futures markets for the given season. Does not include line movement.
 
         Args:
@@ -293,7 +294,7 @@ class CbbV3Odds:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingEvent2]:
+    ) -> list[BettingEventCbbApi]:
         """Returns available Futures markets for the given season. Does not include line movement. A Sportsbook Group
         must be specified as a URL parameter.
 
@@ -317,7 +318,7 @@ class CbbV3Odds:
 
     def cbb_v3_odds_betting_market(
         self, market_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> BettingMarket:
+    ) -> BettingMarketCbbApi:
         """Returns full line movement for a given BettingMarket. Due to the sheer size of the output and the level of
         detail, it is intended for historical data purposes and not for the most up-to-the-second lines.
 
@@ -345,7 +346,7 @@ class CbbV3Odds:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> BettingMarket:
+    ) -> BettingMarketCbbApi:
         """Returns full line movement for a given BettingMarket. Due to the sheer size of the output and the level of
         detail, it is intended for historical data purposes and not for the most up-to-the-second lines. A Sportsbook
         Group must be specified as a URL parameter.
@@ -375,7 +376,7 @@ class CbbV3Odds:
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket]:
+    ) -> list[BettingMarketCbbApi]:
         """Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given
         BettingEventID.
 
@@ -416,7 +417,7 @@ class CbbV3Odds:
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket]:
+    ) -> list[BettingMarketCbbApi]:
         """Returns the markets and available outcomes for a given BettingEventID. A Sportsbook Group must be specified
         as a URL parameter.
 
@@ -457,7 +458,7 @@ class CbbV3Odds:
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket]:
+    ) -> list[BettingMarketCbbApi]:
         """Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given
         GameID.
 
@@ -497,7 +498,7 @@ class CbbV3Odds:
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket]:
+    ) -> list[BettingMarketCbbApi]:
         """Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given
         GameID. A Sportsbook Group must be specified as a URL parameter.
 
@@ -538,7 +539,7 @@ class CbbV3Odds:
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket]:
+    ) -> list[BettingMarketCbbApi]:
         """Returns Markets and available outcomes for a given event and market type requested. A lighter call than by
         BettingEventID as it only includes markets tagged with the specific MarketType, a full list of which is
         available for each sport in its Betting Metadata endpoint.
@@ -584,7 +585,7 @@ class CbbV3Odds:
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket]:
+    ) -> list[BettingMarketCbbApi]:
         """Returns Markets and available outcomes for a given event and market type requested. A lighter call than by
         BettingEventID as it only includes markets tagged with the specific MarketType, a full list of which is
         available for each sport in its Betting Metadata endpoint. A Sportsbook Group must be specified as a URL
@@ -630,7 +631,7 @@ class CbbV3Odds:
 
     def cbb_v3_odds_betting_metadata(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> BettingEntityMetadataCollection:
+    ) -> BettingEntityMetadataCollectionCbbApi:
         """Returns the list of MarketTypes, BetTypes, PeriodTypes, OutcomeTypes, and ResultTypes to map the IDs to
         descriptive names. Also includes a list of the MarketType, BetType & PeriodType combinations which we will have
         resulting for.
@@ -656,7 +657,7 @@ class CbbV3Odds:
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket]:
+    ) -> list[BettingMarketCbbApi]:
         """This works in the same way as Betting Markets by Market Type but is prefiltered to the Player Props type
         only. Ideal if your application will only ever require Player Props, but if you also want Team Props etc. it is
         recommended to use the by Market Type endpoint.
@@ -697,7 +698,7 @@ class CbbV3Odds:
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket]:
+    ) -> list[BettingMarketCbbApi]:
         """This works in the same way as Betting Markets by Market Type but is prefiltered to the Player Props type
         only. Ideal if your application will only ever require Player Props, but if you also want Team Props etc. it is
         recommended to use the by Market Type endpoint. A Sportsbook Group must be specified as a URL parameter.
@@ -733,7 +734,7 @@ class CbbV3Odds:
 
     def cbb_v3_odds_betting_results_by_market(
         self, market_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> BettingMarketResult:
+    ) -> BettingMarketResultCbbApi:
         """Provide a market ID that supports resulting (i.e. has a ResultType) and this endpoint will return a result:
         for markets with a ResultType, each line will be graded and it will be determined whether the bet would have won
         or lost.
@@ -763,7 +764,7 @@ class CbbV3Odds:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> BettingMarketResult:
+    ) -> BettingMarketResultCbbApi:
         """Provide a market ID that supports resulting (i.e. has a ResultType) and this endpoint will return a result:
         for markets with a ResultType, each line will be graded and it will be determined whether the bet would have won
         or lost. A Sportsbook Group must be specified as a URL parameter.
@@ -789,7 +790,7 @@ class CbbV3Odds:
 
     def cbb_v3_odds_betting_splits_by_betting_market(
         self, market_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> BettingMarketSplit:
+    ) -> BettingMarketSplitCbbApi:
         """List of Money and Bet Percentage splits for each outcome type available in this market. This specific
         endpoint will return the movement from this market as well as the most recent.
 
@@ -813,7 +814,7 @@ class CbbV3Odds:
 
     def cbb_v3_odds_betting_splits_by_game(
         self, game_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> GameBettingSplit1:
+    ) -> GameBettingSplitCbbApi:
         """List of Money and Bet Percentage splits for each market and their respective outcome types available in this
         game. This specific endpoint will return current splits for each available market and no line movement.
 
@@ -842,7 +843,7 @@ class CbbV3Odds:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> MatchupTrends5:
+    ) -> MatchupTrendsCbbApi:
         """Returns trends data for a given pairing of teams. Will return data even if the teams are not set to play this
         season. Intended for use on a specific game though it will work for other comparisons if applicable.
 
@@ -866,7 +867,7 @@ class CbbV3Odds:
 
     def cbb_v3_odds_betting_trends_by_team(
         self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> TeamTrends3:
+    ) -> TeamTrendsCbbApi:
         """Describes recent team trends and performance against betting data in recent sets of games
 
         Args:
@@ -888,7 +889,7 @@ class CbbV3Odds:
 
     def cbb_v3_odds_in_game_odds_by_date(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[GameInfo5]:
+    ) -> list[GameInfoCbbApi]:
         """Provides in-play odds data for a given date. This means odds for games which are in-progress. Only serves the
         most recently seen data & does not include line movement.
 
@@ -916,7 +917,7 @@ class CbbV3Odds:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[GameInfo5]:
+    ) -> list[GameInfoCbbApi]:
         """Returns in-play game odds (spread, moneyline, total) for games on a given date. Only returns the most
         recently seen odds, not inclusive of line movement. As this is in-game, it will only return results while the
         game is in progress. A Sportsbook Group must be specified as a URL parameter.
@@ -941,7 +942,7 @@ class CbbV3Odds:
 
     def cbb_v3_odds_in_game_odds_line_movement(
         self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[GameInfo5]:
+    ) -> list[GameInfoCbbApi]:
         """Returns in-play game odds (spread, moneyline, total) for games on a given date. Returns the full line
         movement for the given game. This endpoint has a longer cache as it is meant for historical data/line movement
         rather than the most up to the second line.
@@ -971,7 +972,7 @@ class CbbV3Odds:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[GameInfo5]:
+    ) -> list[GameInfoCbbApi]:
         """Returns in-play game odds (spread, moneyline, total) for games on a given date. Returns the full line
         movement for the given game. This endpoint has a longer cache as it is meant for historical data/line movement
         rather than the most up to the second line. A Sportsbook Group must be specified as a URL parameter.
@@ -1002,7 +1003,7 @@ class CbbV3Odds:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[GameInfoResult5]:
+    ) -> list[GameInfoResultCbbApi]:
         """Returns in-play game odds (spread, moneyline, total) for games on a given date. This also includes Resulting:
         for markets with a ResultType, each line will be graded and it will be determined whether the bet would have won
         or lost. Returns the full line movement for the given game. This endpoint has a longer cache as it is meant for
@@ -1035,7 +1036,7 @@ class CbbV3Odds:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[GameInfo5]:
+    ) -> list[GameInfoCbbApi]:
         """Returns the full-game and non-full-game odds (spread, moneyline, total) for games in a given week and season.
         Only returns the most recently seen odds, not inclusive of line movement. A Sportsbook Group must be specified
         as a URL parameter.
@@ -1065,7 +1066,7 @@ class CbbV3Odds:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[GameInfo5]:
+    ) -> list[GameInfoCbbApi]:
         """Returns the game odds ( for games on a given date. In this endpoint both full-game and partial-game odds are
         included. Returns the full line movement for the given game. This endpoint has a longer cache as it is meant for
         historical data/line movement rather than the most up to the second line. A Sportsbook Group must be specified
@@ -1097,7 +1098,7 @@ class CbbV3Odds:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[GameInfoResult5]:
+    ) -> list[GameInfoResultCbbApi]:
         """Returns the game odds ( for games on a given date. In this endpoint both full-game and partial-game odds are
         included. This also includes Resulting: for markets with a ResultType, each line will be graded and it will be
         determined whether the bet would have won or lost. Returns the full line movement for the given game. This
@@ -1125,7 +1126,7 @@ class CbbV3Odds:
 
     def cbb_v3_odds_pre_game_odds_by_date(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[GameInfo5]:
+    ) -> list[GameInfoCbbApi]:
         """Returns the full-game core odds for games in a given date. This means moneyline, spread, and total. Only
         returns the most recently seen odds, not-including line movement.
 
@@ -1148,7 +1149,7 @@ class CbbV3Odds:
 
     def cbb_v3_odds_pre_game_odds_line_movement(
         self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[GameInfo5]:
+    ) -> list[GameInfoCbbApi]:
         """Returns the full-game core odds for a given GameID. This means moneyline, spread, and total. Only returns the
         most recently seen odds, not-including line movement. This endpoint has a longer cache as it is meant for
         historical data/line movement rather than the most up to the second line.
@@ -1173,7 +1174,7 @@ class CbbV3Odds:
 
     def cbb_v3_odds_sportsbooks_by_active(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Sportsbook]:
+    ) -> list[SportsbookCbbApi]:
         """A list of all available sportsbooks with their associated unique IDs.
 
         Args:
@@ -1200,8 +1201,8 @@ class AsyncCbbV3Odds:
         self._with_raw_response = AsyncCbbV3OddsWithRawResponse(client, server, auth)
 
     async def cbb_v3_odds_alternate_market_pre_game_odds_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[GameInfo5]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[GameInfoCbbApi]:
         """Returns the non-full-game odds for games on a given date. This means odds such as 1st-half, rather than full
         game. Only returns the most recently seen odds, not-including line movement.
 
@@ -1223,8 +1224,12 @@ class AsyncCbbV3Odds:
         )
 
     async def cbb_v3_odds_alternate_market_pre_game_odds_line_movement(
-        self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[GameInfo5]:
+        self,
+        gameid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[GameInfoCbbApi]:
         """Returns the non-full-game odds for games in a given GameID. This means odds such as 1st-half, rather than
         full game. Returns the full line movement for the given game. This endpoint has a longer cache as it is meant
         for historical data/line movement rather than the most up to the second line.
@@ -1248,8 +1253,8 @@ class AsyncCbbV3Odds:
         )
 
     async def cbb_v3_odds_betting_events_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[BettingEvent2]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[BettingEventCbbApi]:
         """The list of current BettingEvents for the given date, from which Betting Market data can be gathered via the
         Betting Markets by Event endpoint, for all available Betting Market types (e.g. Player Props, Team Props.)
 
@@ -1271,8 +1276,12 @@ class AsyncCbbV3Odds:
         )
 
     async def cbb_v3_odds_betting_events_by_season(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[BettingEvent2]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[BettingEventCbbApi]:
         """The list of current BettingEvents for the given season, from which Betting Market data can be gathered via
         the Betting Markets by Event endpoint, for all available Betting Market types (e.g. Player Props, Team Props.)
 
@@ -1294,8 +1303,12 @@ class AsyncCbbV3Odds:
         )
 
     async def cbb_v3_odds_betting_futures_by_season(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[BettingEvent2]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[BettingEventCbbApi]:
         """Returns available Futures markets for the given season. Does not include line movement.
 
         Args:
@@ -1321,8 +1334,8 @@ class AsyncCbbV3Odds:
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingEvent2]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[BettingEventCbbApi]:
         """Returns available Futures markets for the given season. Does not include line movement. A Sportsbook Group
         must be specified as a URL parameter.
 
@@ -1345,8 +1358,12 @@ class AsyncCbbV3Odds:
         )
 
     async def cbb_v3_odds_betting_market(
-        self, market_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> BettingMarket:
+        self,
+        market_id: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> BettingMarketCbbApi:
         """Returns full line movement for a given BettingMarket. Due to the sheer size of the output and the level of
         detail, it is intended for historical data purposes and not for the most up-to-the-second lines.
 
@@ -1373,8 +1390,8 @@ class AsyncCbbV3Odds:
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> BettingMarket:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> BettingMarketCbbApi:
         """Returns full line movement for a given BettingMarket. Due to the sheer size of the output and the level of
         detail, it is intended for historical data purposes and not for the most up-to-the-second lines. A Sportsbook
         Group must be specified as a URL parameter.
@@ -1403,8 +1420,8 @@ class AsyncCbbV3Odds:
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[BettingMarketCbbApi]:
         """Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given
         BettingEventID.
 
@@ -1444,8 +1461,8 @@ class AsyncCbbV3Odds:
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[BettingMarketCbbApi]:
         """Returns the markets and available outcomes for a given BettingEventID. A Sportsbook Group must be specified
         as a URL parameter.
 
@@ -1485,8 +1502,8 @@ class AsyncCbbV3Odds:
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[BettingMarketCbbApi]:
         """Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given
         GameID.
 
@@ -1525,8 +1542,8 @@ class AsyncCbbV3Odds:
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[BettingMarketCbbApi]:
         """Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given
         GameID. A Sportsbook Group must be specified as a URL parameter.
 
@@ -1566,8 +1583,8 @@ class AsyncCbbV3Odds:
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[BettingMarketCbbApi]:
         """Returns Markets and available outcomes for a given event and market type requested. A lighter call than by
         BettingEventID as it only includes markets tagged with the specific MarketType, a full list of which is
         available for each sport in its Betting Metadata endpoint.
@@ -1612,8 +1629,8 @@ class AsyncCbbV3Odds:
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[BettingMarketCbbApi]:
         """Returns Markets and available outcomes for a given event and market type requested. A lighter call than by
         BettingEventID as it only includes markets tagged with the specific MarketType, a full list of which is
         available for each sport in its Betting Metadata endpoint. A Sportsbook Group must be specified as a URL
@@ -1658,8 +1675,8 @@ class AsyncCbbV3Odds:
         )
 
     async def cbb_v3_odds_betting_metadata(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> BettingEntityMetadataCollection:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> BettingEntityMetadataCollectionCbbApi:
         """Returns the list of MarketTypes, BetTypes, PeriodTypes, OutcomeTypes, and ResultTypes to map the IDs to
         descriptive names. Also includes a list of the MarketType, BetType & PeriodType combinations which we will have
         resulting for.
@@ -1684,8 +1701,8 @@ class AsyncCbbV3Odds:
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[BettingMarketCbbApi]:
         """This works in the same way as Betting Markets by Market Type but is prefiltered to the Player Props type
         only. Ideal if your application will only ever require Player Props, but if you also want Team Props etc. it is
         recommended to use the by Market Type endpoint.
@@ -1725,8 +1742,8 @@ class AsyncCbbV3Odds:
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[BettingMarketCbbApi]:
         """This works in the same way as Betting Markets by Market Type but is prefiltered to the Player Props type
         only. Ideal if your application will only ever require Player Props, but if you also want Team Props etc. it is
         recommended to use the by Market Type endpoint. A Sportsbook Group must be specified as a URL parameter.
@@ -1761,8 +1778,12 @@ class AsyncCbbV3Odds:
         )
 
     async def cbb_v3_odds_betting_results_by_market(
-        self, market_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> BettingMarketResult:
+        self,
+        market_id: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> BettingMarketResultCbbApi:
         """Provide a market ID that supports resulting (i.e. has a ResultType) and this endpoint will return a result:
         for markets with a ResultType, each line will be graded and it will be determined whether the bet would have won
         or lost.
@@ -1791,8 +1812,8 @@ class AsyncCbbV3Odds:
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> BettingMarketResult:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> BettingMarketResultCbbApi:
         """Provide a market ID that supports resulting (i.e. has a ResultType) and this endpoint will return a result:
         for markets with a ResultType, each line will be graded and it will be determined whether the bet would have won
         or lost. A Sportsbook Group must be specified as a URL parameter.
@@ -1817,8 +1838,12 @@ class AsyncCbbV3Odds:
         )
 
     async def cbb_v3_odds_betting_splits_by_betting_market(
-        self, market_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> BettingMarketSplit:
+        self,
+        market_id: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> BettingMarketSplitCbbApi:
         """List of Money and Bet Percentage splits for each outcome type available in this market. This specific
         endpoint will return the movement from this market as well as the most recent.
 
@@ -1841,8 +1866,12 @@ class AsyncCbbV3Odds:
         )
 
     async def cbb_v3_odds_betting_splits_by_game(
-        self, game_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> GameBettingSplit1:
+        self,
+        game_id: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> GameBettingSplitCbbApi:
         """List of Money and Bet Percentage splits for each market and their respective outcome types available in this
         game. This specific endpoint will return current splits for each available market and no line movement.
 
@@ -1870,8 +1899,8 @@ class AsyncCbbV3Odds:
         opponent: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> MatchupTrends5:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> MatchupTrendsCbbApi:
         """Returns trends data for a given pairing of teams. Will return data even if the teams are not set to play this
         season. Intended for use on a specific game though it will work for other comparisons if applicable.
 
@@ -1894,8 +1923,8 @@ class AsyncCbbV3Odds:
         )
 
     async def cbb_v3_odds_betting_trends_by_team(
-        self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> TeamTrends3:
+        self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> TeamTrendsCbbApi:
         """Describes recent team trends and performance against betting data in recent sets of games
 
         Args:
@@ -1916,8 +1945,8 @@ class AsyncCbbV3Odds:
         )
 
     async def cbb_v3_odds_in_game_odds_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[GameInfo5]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[GameInfoCbbApi]:
         """Provides in-play odds data for a given date. This means odds for games which are in-progress. Only serves the
         most recently seen data & does not include line movement.
 
@@ -1944,8 +1973,8 @@ class AsyncCbbV3Odds:
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[GameInfo5]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[GameInfoCbbApi]:
         """Returns in-play game odds (spread, moneyline, total) for games on a given date. Only returns the most
         recently seen odds, not inclusive of line movement. As this is in-game, it will only return results while the
         game is in progress. A Sportsbook Group must be specified as a URL parameter.
@@ -1969,8 +1998,12 @@ class AsyncCbbV3Odds:
         )
 
     async def cbb_v3_odds_in_game_odds_line_movement(
-        self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[GameInfo5]:
+        self,
+        gameid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[GameInfoCbbApi]:
         """Returns in-play game odds (spread, moneyline, total) for games on a given date. Returns the full line
         movement for the given game. This endpoint has a longer cache as it is meant for historical data/line movement
         rather than the most up to the second line.
@@ -1999,8 +2032,8 @@ class AsyncCbbV3Odds:
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[GameInfo5]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[GameInfoCbbApi]:
         """Returns in-play game odds (spread, moneyline, total) for games on a given date. Returns the full line
         movement for the given game. This endpoint has a longer cache as it is meant for historical data/line movement
         rather than the most up to the second line. A Sportsbook Group must be specified as a URL parameter.
@@ -2030,8 +2063,8 @@ class AsyncCbbV3Odds:
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[GameInfoResult5]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[GameInfoResultCbbApi]:
         """Returns in-play game odds (spread, moneyline, total) for games on a given date. This also includes Resulting:
         for markets with a ResultType, each line will be graded and it will be determined whether the bet would have won
         or lost. Returns the full line movement for the given game. This endpoint has a longer cache as it is meant for
@@ -2063,8 +2096,8 @@ class AsyncCbbV3Odds:
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[GameInfo5]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[GameInfoCbbApi]:
         """Returns the full-game and non-full-game odds (spread, moneyline, total) for games in a given week and season.
         Only returns the most recently seen odds, not inclusive of line movement. A Sportsbook Group must be specified
         as a URL parameter.
@@ -2093,8 +2126,8 @@ class AsyncCbbV3Odds:
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[GameInfo5]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[GameInfoCbbApi]:
         """Returns the game odds ( for games on a given date. In this endpoint both full-game and partial-game odds are
         included. Returns the full line movement for the given game. This endpoint has a longer cache as it is meant for
         historical data/line movement rather than the most up to the second line. A Sportsbook Group must be specified
@@ -2125,8 +2158,8 @@ class AsyncCbbV3Odds:
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[GameInfoResult5]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[GameInfoResultCbbApi]:
         """Returns the game odds ( for games on a given date. In this endpoint both full-game and partial-game odds are
         included. This also includes Resulting: for markets with a ResultType, each line will be graded and it will be
         determined whether the bet would have won or lost. Returns the full line movement for the given game. This
@@ -2153,8 +2186,8 @@ class AsyncCbbV3Odds:
         )
 
     async def cbb_v3_odds_pre_game_odds_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[GameInfo5]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[GameInfoCbbApi]:
         """Returns the full-game core odds for games in a given date. This means moneyline, spread, and total. Only
         returns the most recently seen odds, not-including line movement.
 
@@ -2176,8 +2209,12 @@ class AsyncCbbV3Odds:
         )
 
     async def cbb_v3_odds_pre_game_odds_line_movement(
-        self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[GameInfo5]:
+        self,
+        gameid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[GameInfoCbbApi]:
         """Returns the full-game core odds for a given GameID. This means moneyline, spread, and total. Only returns the
         most recently seen odds, not-including line movement. This endpoint has a longer cache as it is meant for
         historical data/line movement rather than the most up to the second line.
@@ -2201,8 +2238,8 @@ class AsyncCbbV3Odds:
         )
 
     async def cbb_v3_odds_sportsbooks_by_active(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Sportsbook]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[SportsbookCbbApi]:
         """A list of all available sportsbooks with their associated unique IDs.
 
         Args:
@@ -2229,7 +2266,7 @@ class AsyncCbbV3Odds:
 class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def cbb_v3_odds_alternate_market_pre_game_odds_by_date(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[GameInfo5], CbbV3OddsAlternateMarketPreGameOddsByDateErrorBody]:
+    ) -> ApiResult[list[GameInfoCbbApi], CbbV3OddsAlternateMarketPreGameOddsByDateErrorBody]:
         """Returns the non-full-game odds for games on a given date. This means odds such as 1st-half, rather than full
         game. Only returns the most recently seen odds, not-including line movement.
 
@@ -2246,14 +2283,14 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             url_template=self._server.default("/v3/cbb/odds/{format}/AlternateMarketGameOddsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[GameInfo5]],
+            decoder=json_decoder[list[GameInfoCbbApi]],
             error_mapper=cbb_v3_odds_alternate_market_pre_game_odds_by_date_error_mapper,
             request_options=request_options,
         )
 
     def cbb_v3_odds_alternate_market_pre_game_odds_line_movement(
         self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[GameInfo5], CbbV3OddsAlternateMarketPreGameOddsLineMovementErrorBody]:
+    ) -> ApiResult[list[GameInfoCbbApi], CbbV3OddsAlternateMarketPreGameOddsLineMovementErrorBody]:
         """Returns the non-full-game odds for games in a given GameID. This means odds such as 1st-half, rather than
         full game. Returns the full line movement for the given game. This endpoint has a longer cache as it is meant
         for historical data/line movement rather than the most up to the second line.
@@ -2272,14 +2309,14 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             url_template=self._server.default("/v3/cbb/odds/{format}/AlternateMarketGameOddsLineMovement/{gameid}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("gameid", gameid)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[GameInfo5]],
+            decoder=json_decoder[list[GameInfoCbbApi]],
             error_mapper=cbb_v3_odds_alternate_market_pre_game_odds_line_movement_error_mapper,
             request_options=request_options,
         )
 
     def cbb_v3_odds_betting_events_by_date(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[BettingEvent2], CbbV3OddsBettingEventsByDateErrorBody]:
+    ) -> ApiResult[list[BettingEventCbbApi], CbbV3OddsBettingEventsByDateErrorBody]:
         """The list of current BettingEvents for the given date, from which Betting Market data can be gathered via the
         Betting Markets by Event endpoint, for all available Betting Market types (e.g. Player Props, Team Props.)
 
@@ -2296,14 +2333,14 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             url_template=self._server.default("/v3/cbb/odds/{format}/BettingEventsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BettingEvent2]],
+            decoder=json_decoder[list[BettingEventCbbApi]],
             error_mapper=cbb_v3_odds_betting_events_by_date_error_mapper,
             request_options=request_options,
         )
 
     def cbb_v3_odds_betting_events_by_season(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[BettingEvent2], CbbV3OddsBettingEventsBySeasonErrorBody]:
+    ) -> ApiResult[list[BettingEventCbbApi], CbbV3OddsBettingEventsBySeasonErrorBody]:
         """The list of current BettingEvents for the given season, from which Betting Market data can be gathered via
         the Betting Markets by Event endpoint, for all available Betting Market types (e.g. Player Props, Team Props.)
 
@@ -2320,14 +2357,14 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             url_template=self._server.default("/v3/cbb/odds/{format}/BettingEvents/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BettingEvent2]],
+            decoder=json_decoder[list[BettingEventCbbApi]],
             error_mapper=cbb_v3_odds_betting_events_by_season_error_mapper,
             request_options=request_options,
         )
 
     def cbb_v3_odds_betting_futures_by_season(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[BettingEvent2], CbbV3OddsBettingFuturesBySeasonErrorBody]:
+    ) -> ApiResult[list[BettingEventCbbApi], CbbV3OddsBettingFuturesBySeasonErrorBody]:
         """Returns available Futures markets for the given season. Does not include line movement.
 
         Args:
@@ -2343,7 +2380,7 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             url_template=self._server.default("/v3/cbb/odds/{format}/BettingFuturesBySeason/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BettingEvent2]],
+            decoder=json_decoder[list[BettingEventCbbApi]],
             error_mapper=cbb_v3_odds_betting_futures_by_season_error_mapper,
             request_options=request_options,
         )
@@ -2355,7 +2392,7 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingEvent2], CbbV3OddsBettingFuturesBySeasonSportsbookGroupErrorBody]:
+    ) -> ApiResult[list[BettingEventCbbApi], CbbV3OddsBettingFuturesBySeasonSportsbookGroupErrorBody]:
         """Returns available Futures markets for the given season. Does not include line movement. A Sportsbook Group
         must be specified as a URL parameter.
 
@@ -2379,14 +2416,14 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
                 param[str]("sportsbookgroup", sportsbookgroup),
             ],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BettingEvent2]],
+            decoder=json_decoder[list[BettingEventCbbApi]],
             error_mapper=cbb_v3_odds_betting_futures_by_season_sportsbook_group_error_mapper,
             request_options=request_options,
         )
 
     def cbb_v3_odds_betting_market(
         self, market_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[BettingMarket, CbbV3OddsBettingMarketErrorBody]:
+    ) -> ApiResult[BettingMarketCbbApi, CbbV3OddsBettingMarketErrorBody]:
         """Returns full line movement for a given BettingMarket. Due to the sheer size of the output and the level of
         detail, it is intended for historical data purposes and not for the most up-to-the-second lines.
 
@@ -2403,7 +2440,7 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             url_template=self._server.default("/v3/cbb/odds/{format}/BettingMarket/{marketId}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("marketId", market_id)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[BettingMarket],
+            decoder=json_decoder[BettingMarketCbbApi],
             error_mapper=cbb_v3_odds_betting_market_error_mapper,
             request_options=request_options,
         )
@@ -2415,7 +2452,7 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[BettingMarket, CbbV3OddsBettingMarketSportsbookGroupErrorBody]:
+    ) -> ApiResult[BettingMarketCbbApi, CbbV3OddsBettingMarketSportsbookGroupErrorBody]:
         """Returns full line movement for a given BettingMarket. Due to the sheer size of the output and the level of
         detail, it is intended for historical data purposes and not for the most up-to-the-second lines. A Sportsbook
         Group must be specified as a URL parameter.
@@ -2438,7 +2475,7 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
                 param[str]("sportsbookgroup", sportsbookgroup),
             ],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[BettingMarket],
+            decoder=json_decoder[BettingMarketCbbApi],
             error_mapper=cbb_v3_odds_betting_market_sportsbook_group_error_mapper,
             request_options=request_options,
         )
@@ -2450,7 +2487,7 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket], CbbV3OddsBettingMarketsByEventErrorBody]:
+    ) -> ApiResult[list[BettingMarketCbbApi], CbbV3OddsBettingMarketsByEventErrorBody]:
         """Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given
         BettingEventID.
 
@@ -2480,7 +2517,7 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             path_params=[param[FormatOrStr]("format", format_), param[str]("eventId", event_id)],
             query_params=[param[IncludeOrStr | None]("include", include)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BettingMarket]],
+            decoder=json_decoder[list[BettingMarketCbbApi]],
             error_mapper=cbb_v3_odds_betting_markets_by_event_error_mapper,
             request_options=request_options,
         )
@@ -2493,7 +2530,7 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket], CbbV3OddsBettingMarketsByEventSportsbookGroupErrorBody]:
+    ) -> ApiResult[list[BettingMarketCbbApi], CbbV3OddsBettingMarketsByEventSportsbookGroupErrorBody]:
         """Returns the markets and available outcomes for a given BettingEventID. A Sportsbook Group must be specified
         as a URL parameter.
 
@@ -2530,7 +2567,7 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             ],
             query_params=[param[IncludeOrStr | None]("include", include)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BettingMarket]],
+            decoder=json_decoder[list[BettingMarketCbbApi]],
             error_mapper=cbb_v3_odds_betting_markets_by_event_sportsbook_group_error_mapper,
             request_options=request_options,
         )
@@ -2542,7 +2579,7 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket], CbbV3OddsBettingMarketsByGameErrorBody]:
+    ) -> ApiResult[list[BettingMarketCbbApi], CbbV3OddsBettingMarketsByGameErrorBody]:
         """Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given
         GameID.
 
@@ -2571,7 +2608,7 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             path_params=[param[FormatOrStr]("format", format_), param[str]("gameid", gameid)],
             query_params=[param[IncludeOrStr | None]("include", include)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BettingMarket]],
+            decoder=json_decoder[list[BettingMarketCbbApi]],
             error_mapper=cbb_v3_odds_betting_markets_by_game_error_mapper,
             request_options=request_options,
         )
@@ -2584,7 +2621,7 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket], CbbV3OddsBettingMarketsByGameSportsbookGroupErrorBody]:
+    ) -> ApiResult[list[BettingMarketCbbApi], CbbV3OddsBettingMarketsByGameSportsbookGroupErrorBody]:
         """Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given
         GameID. A Sportsbook Group must be specified as a URL parameter.
 
@@ -2620,7 +2657,7 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             ],
             query_params=[param[IncludeOrStr | None]("include", include)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BettingMarket]],
+            decoder=json_decoder[list[BettingMarketCbbApi]],
             error_mapper=cbb_v3_odds_betting_markets_by_game_sportsbook_group_error_mapper,
             request_options=request_options,
         )
@@ -2633,7 +2670,7 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket], CbbV3OddsBettingMarketsByMarketTypeErrorBody]:
+    ) -> ApiResult[list[BettingMarketCbbApi], CbbV3OddsBettingMarketsByMarketTypeErrorBody]:
         """Returns Markets and available outcomes for a given event and market type requested. A lighter call than by
         BettingEventID as it only includes markets tagged with the specific MarketType, a full list of which is
         available for each sport in its Betting Metadata endpoint.
@@ -2673,7 +2710,7 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             ],
             query_params=[param[IncludeOrStr | None]("include", include)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BettingMarket]],
+            decoder=json_decoder[list[BettingMarketCbbApi]],
             error_mapper=cbb_v3_odds_betting_markets_by_market_type_error_mapper,
             request_options=request_options,
         )
@@ -2687,7 +2724,7 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket], CbbV3OddsBettingMarketsByMarketTypeSportsbookGroupErrorBody]:
+    ) -> ApiResult[list[BettingMarketCbbApi], CbbV3OddsBettingMarketsByMarketTypeSportsbookGroupErrorBody]:
         """Returns Markets and available outcomes for a given event and market type requested. A lighter call than by
         BettingEventID as it only includes markets tagged with the specific MarketType, a full list of which is
         available for each sport in its Betting Metadata endpoint. A Sportsbook Group must be specified as a URL
@@ -2730,14 +2767,14 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             ],
             query_params=[param[IncludeOrStr | None]("include", include)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BettingMarket]],
+            decoder=json_decoder[list[BettingMarketCbbApi]],
             error_mapper=cbb_v3_odds_betting_markets_by_market_type_sportsbook_group_error_mapper,
             request_options=request_options,
         )
 
     def cbb_v3_odds_betting_metadata(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[BettingEntityMetadataCollection, CbbV3OddsBettingMetadataErrorBody]:
+    ) -> ApiResult[BettingEntityMetadataCollectionCbbApi, CbbV3OddsBettingMetadataErrorBody]:
         """Returns the list of MarketTypes, BetTypes, PeriodTypes, OutcomeTypes, and ResultTypes to map the IDs to
         descriptive names. Also includes a list of the MarketType, BetType & PeriodType combinations which we will have
         resulting for.
@@ -2754,7 +2791,7 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             url_template=self._server.default("/v3/cbb/odds/{format}/BettingMetadata"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[BettingEntityMetadataCollection],
+            decoder=json_decoder[BettingEntityMetadataCollectionCbbApi],
             error_mapper=cbb_v3_odds_betting_metadata_error_mapper,
             request_options=request_options,
         )
@@ -2766,7 +2803,7 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket], CbbV3OddsBettingPlayerPropsByGameErrorBody]:
+    ) -> ApiResult[list[BettingMarketCbbApi], CbbV3OddsBettingPlayerPropsByGameErrorBody]:
         """This works in the same way as Betting Markets by Market Type but is prefiltered to the Player Props type
         only. Ideal if your application will only ever require Player Props, but if you also want Team Props etc. it is
         recommended to use the by Market Type endpoint.
@@ -2796,7 +2833,7 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             path_params=[param[FormatOrStr]("format", format_), param[str]("gameId", game_id)],
             query_params=[param[IncludeOrStr | None]("include", include)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BettingMarket]],
+            decoder=json_decoder[list[BettingMarketCbbApi]],
             error_mapper=cbb_v3_odds_betting_player_props_by_game_error_mapper,
             request_options=request_options,
         )
@@ -2809,7 +2846,7 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket], CbbV3OddsBettingPlayerPropsByGameSportsbookGroupErrorBody]:
+    ) -> ApiResult[list[BettingMarketCbbApi], CbbV3OddsBettingPlayerPropsByGameSportsbookGroupErrorBody]:
         """This works in the same way as Betting Markets by Market Type but is prefiltered to the Player Props type
         only. Ideal if your application will only ever require Player Props, but if you also want Team Props etc. it is
         recommended to use the by Market Type endpoint. A Sportsbook Group must be specified as a URL parameter.
@@ -2846,14 +2883,14 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             ],
             query_params=[param[IncludeOrStr | None]("include", include)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BettingMarket]],
+            decoder=json_decoder[list[BettingMarketCbbApi]],
             error_mapper=cbb_v3_odds_betting_player_props_by_game_sportsbook_group_error_mapper,
             request_options=request_options,
         )
 
     def cbb_v3_odds_betting_results_by_market(
         self, market_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[BettingMarketResult, CbbV3OddsBettingResultsByMarketErrorBody]:
+    ) -> ApiResult[BettingMarketResultCbbApi, CbbV3OddsBettingResultsByMarketErrorBody]:
         """Provide a market ID that supports resulting (i.e. has a ResultType) and this endpoint will return a result:
         for markets with a ResultType, each line will be graded and it will be determined whether the bet would have won
         or lost.
@@ -2872,7 +2909,7 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             url_template=self._server.default("/v3/cbb/odds/{format}/BettingMarketResults/{marketId}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("marketId", market_id)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[BettingMarketResult],
+            decoder=json_decoder[BettingMarketResultCbbApi],
             error_mapper=cbb_v3_odds_betting_results_by_market_error_mapper,
             request_options=request_options,
         )
@@ -2884,7 +2921,7 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[BettingMarketResult, CbbV3OddsBettingResultsByMarketSportsbookGroupErrorBody]:
+    ) -> ApiResult[BettingMarketResultCbbApi, CbbV3OddsBettingResultsByMarketSportsbookGroupErrorBody]:
         """Provide a market ID that supports resulting (i.e. has a ResultType) and this endpoint will return a result:
         for markets with a ResultType, each line will be graded and it will be determined whether the bet would have won
         or lost. A Sportsbook Group must be specified as a URL parameter.
@@ -2910,14 +2947,14 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
                 param[str]("sportsbookgroup", sportsbookgroup),
             ],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[BettingMarketResult],
+            decoder=json_decoder[BettingMarketResultCbbApi],
             error_mapper=cbb_v3_odds_betting_results_by_market_sportsbook_group_error_mapper,
             request_options=request_options,
         )
 
     def cbb_v3_odds_betting_splits_by_betting_market(
         self, market_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[BettingMarketSplit, CbbV3OddsBettingSplitsByBettingMarketErrorBody]:
+    ) -> ApiResult[BettingMarketSplitCbbApi, CbbV3OddsBettingSplitsByBettingMarketErrorBody]:
         """List of Money and Bet Percentage splits for each outcome type available in this market. This specific
         endpoint will return the movement from this market as well as the most recent.
 
@@ -2935,14 +2972,14 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             url_template=self._server.default("/v3/cbb/odds/{format}/BettingSplitsByMarketId/{marketId}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("marketId", market_id)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[BettingMarketSplit],
+            decoder=json_decoder[BettingMarketSplitCbbApi],
             error_mapper=cbb_v3_odds_betting_splits_by_betting_market_error_mapper,
             request_options=request_options,
         )
 
     def cbb_v3_odds_betting_splits_by_game(
         self, game_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[GameBettingSplit1, CbbV3OddsBettingSplitsByGameErrorBody]:
+    ) -> ApiResult[GameBettingSplitCbbApi, CbbV3OddsBettingSplitsByGameErrorBody]:
         """List of Money and Bet Percentage splits for each market and their respective outcome types available in this
         game. This specific endpoint will return current splits for each available market and no line movement.
 
@@ -2960,7 +2997,7 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             url_template=self._server.default("/v3/cbb/odds/{format}/BettingSplitsByGameId/{gameId}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("gameId", game_id)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[GameBettingSplit1],
+            decoder=json_decoder[GameBettingSplitCbbApi],
             error_mapper=cbb_v3_odds_betting_splits_by_game_error_mapper,
             request_options=request_options,
         )
@@ -2972,7 +3009,7 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[MatchupTrends5, CbbV3OddsBettingTrendsByMatchupErrorBody]:
+    ) -> ApiResult[MatchupTrendsCbbApi, CbbV3OddsBettingTrendsByMatchupErrorBody]:
         """Returns trends data for a given pairing of teams. Will return data even if the teams are not set to play this
         season. Intended for use on a specific game though it will work for other comparisons if applicable.
 
@@ -2989,17 +3026,19 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             http_method="GET",
             url_template=self._server.default("/v3/cbb/odds/{format}/MatchupTrends/{team}/{opponent}"),
             path_params=[
-                param[FormatOrStr]("format", format_), param[str]("team", team), param[str]("opponent", opponent)
+                param[FormatOrStr]("format", format_),
+                param[str]("team", team),
+                param[str]("opponent", opponent),
             ],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[MatchupTrends5],
+            decoder=json_decoder[MatchupTrendsCbbApi],
             error_mapper=cbb_v3_odds_betting_trends_by_matchup_error_mapper,
             request_options=request_options,
         )
 
     def cbb_v3_odds_betting_trends_by_team(
         self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[TeamTrends3, CbbV3OddsBettingTrendsByTeamErrorBody]:
+    ) -> ApiResult[TeamTrendsCbbApi, CbbV3OddsBettingTrendsByTeamErrorBody]:
         """Describes recent team trends and performance against betting data in recent sets of games
 
         Args:
@@ -3015,14 +3054,14 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             url_template=self._server.default("/v3/cbb/odds/{format}/TeamTrends/{team}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("team", team)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[TeamTrends3],
+            decoder=json_decoder[TeamTrendsCbbApi],
             error_mapper=cbb_v3_odds_betting_trends_by_team_error_mapper,
             request_options=request_options,
         )
 
     def cbb_v3_odds_in_game_odds_by_date(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[GameInfo5], CbbV3OddsInGameOddsByDateErrorBody]:
+    ) -> ApiResult[list[GameInfoCbbApi], CbbV3OddsInGameOddsByDateErrorBody]:
         """Provides in-play odds data for a given date. This means odds for games which are in-progress. Only serves the
         most recently seen data & does not include line movement.
 
@@ -3039,7 +3078,7 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             url_template=self._server.default("/v3/cbb/odds/{format}/LiveGameOddsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[GameInfo5]],
+            decoder=json_decoder[list[GameInfoCbbApi]],
             error_mapper=cbb_v3_odds_in_game_odds_by_date_error_mapper,
             request_options=request_options,
         )
@@ -3051,7 +3090,7 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[GameInfo5], CbbV3OddsInGameOddsByDateSportsbookGroupErrorBody]:
+    ) -> ApiResult[list[GameInfoCbbApi], CbbV3OddsInGameOddsByDateSportsbookGroupErrorBody]:
         """Returns in-play game odds (spread, moneyline, total) for games on a given date. Only returns the most
         recently seen odds, not inclusive of line movement. As this is in-game, it will only return results while the
         game is in progress. A Sportsbook Group must be specified as a URL parameter.
@@ -3074,14 +3113,14 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
                 param[str]("sportsbookgroup", sportsbookgroup),
             ],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[GameInfo5]],
+            decoder=json_decoder[list[GameInfoCbbApi]],
             error_mapper=cbb_v3_odds_in_game_odds_by_date_sportsbook_group_error_mapper,
             request_options=request_options,
         )
 
     def cbb_v3_odds_in_game_odds_line_movement(
         self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[GameInfo5], CbbV3OddsInGameOddsLineMovementErrorBody]:
+    ) -> ApiResult[list[GameInfoCbbApi], CbbV3OddsInGameOddsLineMovementErrorBody]:
         """Returns in-play game odds (spread, moneyline, total) for games on a given date. Returns the full line
         movement for the given game. This endpoint has a longer cache as it is meant for historical data/line movement
         rather than the most up to the second line.
@@ -3100,7 +3139,7 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             url_template=self._server.default("/v3/cbb/odds/{format}/LiveGameOddsLineMovement/{gameid}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("gameid", gameid)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[GameInfo5]],
+            decoder=json_decoder[list[GameInfoCbbApi]],
             error_mapper=cbb_v3_odds_in_game_odds_line_movement_error_mapper,
             request_options=request_options,
         )
@@ -3112,7 +3151,7 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[GameInfo5], CbbV3OddsInGameOddsLineMovementSportsbookGroupErrorBody]:
+    ) -> ApiResult[list[GameInfoCbbApi], CbbV3OddsInGameOddsLineMovementSportsbookGroupErrorBody]:
         """Returns in-play game odds (spread, moneyline, total) for games on a given date. Returns the full line
         movement for the given game. This endpoint has a longer cache as it is meant for historical data/line movement
         rather than the most up to the second line. A Sportsbook Group must be specified as a URL parameter.
@@ -3136,7 +3175,7 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
                 param[str]("sportsbookgroup", sportsbookgroup),
             ],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[GameInfo5]],
+            decoder=json_decoder[list[GameInfoCbbApi]],
             error_mapper=cbb_v3_odds_in_game_odds_line_movement_sportsbook_group_error_mapper,
             request_options=request_options,
         )
@@ -3148,7 +3187,7 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[GameInfoResult5], CbbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupErrorBody]:
+    ) -> ApiResult[list[GameInfoResultCbbApi], CbbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupErrorBody]:
         """Returns in-play game odds (spread, moneyline, total) for games on a given date. This also includes Resulting:
         for markets with a ResultType, each line will be graded and it will be determined whether the bet would have won
         or lost. Returns the full line movement for the given game. This endpoint has a longer cache as it is meant for
@@ -3176,7 +3215,7 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
                 param[str]("sportsbookgroup", sportsbookgroup),
             ],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[GameInfoResult5]],
+            decoder=json_decoder[list[GameInfoResultCbbApi]],
             error_mapper=cbb_v3_odds_in_game_odds_line_movement_with_resulting_sportsbook_group_error_mapper,
             request_options=request_options,
         )
@@ -3188,7 +3227,7 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[GameInfo5], CbbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupErrorBody]:
+    ) -> ApiResult[list[GameInfoCbbApi], CbbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupErrorBody]:
         """Returns the full-game and non-full-game odds (spread, moneyline, total) for games in a given week and season.
         Only returns the most recently seen odds, not inclusive of line movement. A Sportsbook Group must be specified
         as a URL parameter.
@@ -3211,7 +3250,7 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
                 param[str]("sportsbookgroup", sportsbookgroup),
             ],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[GameInfo5]],
+            decoder=json_decoder[list[GameInfoCbbApi]],
             error_mapper=cbb_v3_odds_pre_game_and_period_game_odds_by_date_sportsbook_group_error_mapper,
             request_options=request_options,
         )
@@ -3223,7 +3262,7 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[GameInfo5], CbbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupErrorBody]:
+    ) -> ApiResult[list[GameInfoCbbApi], CbbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupErrorBody]:
         """Returns the game odds ( for games on a given date. In this endpoint both full-game and partial-game odds are
         included. Returns the full line movement for the given game. This endpoint has a longer cache as it is meant for
         historical data/line movement rather than the most up to the second line. A Sportsbook Group must be specified
@@ -3250,7 +3289,7 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
                 param[str]("sportsbookgroup", sportsbookgroup),
             ],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[GameInfo5]],
+            decoder=json_decoder[list[GameInfoCbbApi]],
             error_mapper=cbb_v3_odds_pre_game_and_period_game_odds_line_movement_sportsbook_group_error_mapper,
             request_options=request_options,
         )
@@ -3263,7 +3302,7 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
     ) -> ApiResult[
-        list[GameInfoResult5], CbbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupErrorBody
+        list[GameInfoResultCbbApi], CbbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupErrorBody
     ]:
         """Returns the game odds ( for games on a given date. In this endpoint both full-game and partial-game odds are
         included. This also includes Resulting: for markets with a ResultType, each line will be graded and it will be
@@ -3292,14 +3331,14 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
                 param[str]("sportsbookgroup", sportsbookgroup),
             ],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[GameInfoResult5]],
+            decoder=json_decoder[list[GameInfoResultCbbApi]],
             error_mapper=cbb_v3_odds_pre_game_and_period_game_odds_line_movement_with_resulting_sportsbook_group_error_mapper,
             request_options=request_options,
         )
 
     def cbb_v3_odds_pre_game_odds_by_date(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[GameInfo5], CbbV3OddsPreGameOddsByDateErrorBody]:
+    ) -> ApiResult[list[GameInfoCbbApi], CbbV3OddsPreGameOddsByDateErrorBody]:
         """Returns the full-game core odds for games in a given date. This means moneyline, spread, and total. Only
         returns the most recently seen odds, not-including line movement.
 
@@ -3316,14 +3355,14 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             url_template=self._server.default("/v3/cbb/odds/{format}/GameOddsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[GameInfo5]],
+            decoder=json_decoder[list[GameInfoCbbApi]],
             error_mapper=cbb_v3_odds_pre_game_odds_by_date_error_mapper,
             request_options=request_options,
         )
 
     def cbb_v3_odds_pre_game_odds_line_movement(
         self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[GameInfo5], CbbV3OddsPreGameOddsLineMovementErrorBody]:
+    ) -> ApiResult[list[GameInfoCbbApi], CbbV3OddsPreGameOddsLineMovementErrorBody]:
         """Returns the full-game core odds for a given GameID. This means moneyline, spread, and total. Only returns the
         most recently seen odds, not-including line movement. This endpoint has a longer cache as it is meant for
         historical data/line movement rather than the most up to the second line.
@@ -3342,14 +3381,14 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             url_template=self._server.default("/v3/cbb/odds/{format}/GameOddsLineMovement/{gameid}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("gameid", gameid)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[GameInfo5]],
+            decoder=json_decoder[list[GameInfoCbbApi]],
             error_mapper=cbb_v3_odds_pre_game_odds_line_movement_error_mapper,
             request_options=request_options,
         )
 
     def cbb_v3_odds_sportsbooks_by_active(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Sportsbook], CbbV3OddsSportsbooksByActiveErrorBody]:
+    ) -> ApiResult[list[SportsbookCbbApi], CbbV3OddsSportsbooksByActiveErrorBody]:
         """A list of all available sportsbooks with their associated unique IDs.
 
         Args:
@@ -3364,7 +3403,7 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             url_template=self._server.default("/v3/cbb/odds/{format}/ActiveSportsbooks"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Sportsbook]],
+            decoder=json_decoder[list[SportsbookCbbApi]],
             error_mapper=cbb_v3_odds_sportsbooks_by_active_error_mapper,
             request_options=request_options,
         )
@@ -3372,8 +3411,8 @@ class CbbV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
 
 class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def cbb_v3_odds_alternate_market_pre_game_odds_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[GameInfo5], CbbV3OddsAlternateMarketPreGameOddsByDateErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[GameInfoCbbApi], CbbV3OddsAlternateMarketPreGameOddsByDateErrorBody]:
         """Returns the non-full-game odds for games on a given date. This means odds such as 1st-half, rather than full
         game. Only returns the most recently seen odds, not-including line movement.
 
@@ -3390,14 +3429,18 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             url_template=self._server.default("/v3/cbb/odds/{format}/AlternateMarketGameOddsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[GameInfo5]],
+            decoder=async_json_decoder[list[GameInfoCbbApi]],
             error_mapper=cbb_v3_odds_alternate_market_pre_game_odds_by_date_error_mapper,
             request_options=request_options,
         )
 
     async def cbb_v3_odds_alternate_market_pre_game_odds_line_movement(
-        self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[GameInfo5], CbbV3OddsAlternateMarketPreGameOddsLineMovementErrorBody]:
+        self,
+        gameid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[GameInfoCbbApi], CbbV3OddsAlternateMarketPreGameOddsLineMovementErrorBody]:
         """Returns the non-full-game odds for games in a given GameID. This means odds such as 1st-half, rather than
         full game. Returns the full line movement for the given game. This endpoint has a longer cache as it is meant
         for historical data/line movement rather than the most up to the second line.
@@ -3416,14 +3459,14 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             url_template=self._server.default("/v3/cbb/odds/{format}/AlternateMarketGameOddsLineMovement/{gameid}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("gameid", gameid)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[GameInfo5]],
+            decoder=async_json_decoder[list[GameInfoCbbApi]],
             error_mapper=cbb_v3_odds_alternate_market_pre_game_odds_line_movement_error_mapper,
             request_options=request_options,
         )
 
     async def cbb_v3_odds_betting_events_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[BettingEvent2], CbbV3OddsBettingEventsByDateErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[BettingEventCbbApi], CbbV3OddsBettingEventsByDateErrorBody]:
         """The list of current BettingEvents for the given date, from which Betting Market data can be gathered via the
         Betting Markets by Event endpoint, for all available Betting Market types (e.g. Player Props, Team Props.)
 
@@ -3440,14 +3483,18 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             url_template=self._server.default("/v3/cbb/odds/{format}/BettingEventsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BettingEvent2]],
+            decoder=async_json_decoder[list[BettingEventCbbApi]],
             error_mapper=cbb_v3_odds_betting_events_by_date_error_mapper,
             request_options=request_options,
         )
 
     async def cbb_v3_odds_betting_events_by_season(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[BettingEvent2], CbbV3OddsBettingEventsBySeasonErrorBody]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[BettingEventCbbApi], CbbV3OddsBettingEventsBySeasonErrorBody]:
         """The list of current BettingEvents for the given season, from which Betting Market data can be gathered via
         the Betting Markets by Event endpoint, for all available Betting Market types (e.g. Player Props, Team Props.)
 
@@ -3464,14 +3511,18 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             url_template=self._server.default("/v3/cbb/odds/{format}/BettingEvents/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BettingEvent2]],
+            decoder=async_json_decoder[list[BettingEventCbbApi]],
             error_mapper=cbb_v3_odds_betting_events_by_season_error_mapper,
             request_options=request_options,
         )
 
     async def cbb_v3_odds_betting_futures_by_season(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[BettingEvent2], CbbV3OddsBettingFuturesBySeasonErrorBody]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[BettingEventCbbApi], CbbV3OddsBettingFuturesBySeasonErrorBody]:
         """Returns available Futures markets for the given season. Does not include line movement.
 
         Args:
@@ -3487,7 +3538,7 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             url_template=self._server.default("/v3/cbb/odds/{format}/BettingFuturesBySeason/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BettingEvent2]],
+            decoder=async_json_decoder[list[BettingEventCbbApi]],
             error_mapper=cbb_v3_odds_betting_futures_by_season_error_mapper,
             request_options=request_options,
         )
@@ -3498,8 +3549,8 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingEvent2], CbbV3OddsBettingFuturesBySeasonSportsbookGroupErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[BettingEventCbbApi], CbbV3OddsBettingFuturesBySeasonSportsbookGroupErrorBody]:
         """Returns available Futures markets for the given season. Does not include line movement. A Sportsbook Group
         must be specified as a URL parameter.
 
@@ -3523,14 +3574,18 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
                 param[str]("sportsbookgroup", sportsbookgroup),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BettingEvent2]],
+            decoder=async_json_decoder[list[BettingEventCbbApi]],
             error_mapper=cbb_v3_odds_betting_futures_by_season_sportsbook_group_error_mapper,
             request_options=request_options,
         )
 
     async def cbb_v3_odds_betting_market(
-        self, market_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[BettingMarket, CbbV3OddsBettingMarketErrorBody]:
+        self,
+        market_id: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[BettingMarketCbbApi, CbbV3OddsBettingMarketErrorBody]:
         """Returns full line movement for a given BettingMarket. Due to the sheer size of the output and the level of
         detail, it is intended for historical data purposes and not for the most up-to-the-second lines.
 
@@ -3547,7 +3602,7 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             url_template=self._server.default("/v3/cbb/odds/{format}/BettingMarket/{marketId}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("marketId", market_id)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[BettingMarket],
+            decoder=async_json_decoder[BettingMarketCbbApi],
             error_mapper=cbb_v3_odds_betting_market_error_mapper,
             request_options=request_options,
         )
@@ -3558,8 +3613,8 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[BettingMarket, CbbV3OddsBettingMarketSportsbookGroupErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[BettingMarketCbbApi, CbbV3OddsBettingMarketSportsbookGroupErrorBody]:
         """Returns full line movement for a given BettingMarket. Due to the sheer size of the output and the level of
         detail, it is intended for historical data purposes and not for the most up-to-the-second lines. A Sportsbook
         Group must be specified as a URL parameter.
@@ -3582,7 +3637,7 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
                 param[str]("sportsbookgroup", sportsbookgroup),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[BettingMarket],
+            decoder=async_json_decoder[BettingMarketCbbApi],
             error_mapper=cbb_v3_odds_betting_market_sportsbook_group_error_mapper,
             request_options=request_options,
         )
@@ -3593,8 +3648,8 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket], CbbV3OddsBettingMarketsByEventErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[BettingMarketCbbApi], CbbV3OddsBettingMarketsByEventErrorBody]:
         """Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given
         BettingEventID.
 
@@ -3624,7 +3679,7 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             path_params=[param[FormatOrStr]("format", format_), param[str]("eventId", event_id)],
             query_params=[param[IncludeOrStr | None]("include", include)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BettingMarket]],
+            decoder=async_json_decoder[list[BettingMarketCbbApi]],
             error_mapper=cbb_v3_odds_betting_markets_by_event_error_mapper,
             request_options=request_options,
         )
@@ -3636,8 +3691,8 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket], CbbV3OddsBettingMarketsByEventSportsbookGroupErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[BettingMarketCbbApi], CbbV3OddsBettingMarketsByEventSportsbookGroupErrorBody]:
         """Returns the markets and available outcomes for a given BettingEventID. A Sportsbook Group must be specified
         as a URL parameter.
 
@@ -3674,7 +3729,7 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             ],
             query_params=[param[IncludeOrStr | None]("include", include)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BettingMarket]],
+            decoder=async_json_decoder[list[BettingMarketCbbApi]],
             error_mapper=cbb_v3_odds_betting_markets_by_event_sportsbook_group_error_mapper,
             request_options=request_options,
         )
@@ -3685,8 +3740,8 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket], CbbV3OddsBettingMarketsByGameErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[BettingMarketCbbApi], CbbV3OddsBettingMarketsByGameErrorBody]:
         """Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given
         GameID.
 
@@ -3715,7 +3770,7 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             path_params=[param[FormatOrStr]("format", format_), param[str]("gameid", gameid)],
             query_params=[param[IncludeOrStr | None]("include", include)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BettingMarket]],
+            decoder=async_json_decoder[list[BettingMarketCbbApi]],
             error_mapper=cbb_v3_odds_betting_markets_by_game_error_mapper,
             request_options=request_options,
         )
@@ -3727,8 +3782,8 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket], CbbV3OddsBettingMarketsByGameSportsbookGroupErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[BettingMarketCbbApi], CbbV3OddsBettingMarketsByGameSportsbookGroupErrorBody]:
         """Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given
         GameID. A Sportsbook Group must be specified as a URL parameter.
 
@@ -3764,7 +3819,7 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             ],
             query_params=[param[IncludeOrStr | None]("include", include)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BettingMarket]],
+            decoder=async_json_decoder[list[BettingMarketCbbApi]],
             error_mapper=cbb_v3_odds_betting_markets_by_game_sportsbook_group_error_mapper,
             request_options=request_options,
         )
@@ -3776,8 +3831,8 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket], CbbV3OddsBettingMarketsByMarketTypeErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[BettingMarketCbbApi], CbbV3OddsBettingMarketsByMarketTypeErrorBody]:
         """Returns Markets and available outcomes for a given event and market type requested. A lighter call than by
         BettingEventID as it only includes markets tagged with the specific MarketType, a full list of which is
         available for each sport in its Betting Metadata endpoint.
@@ -3817,7 +3872,7 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             ],
             query_params=[param[IncludeOrStr | None]("include", include)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BettingMarket]],
+            decoder=async_json_decoder[list[BettingMarketCbbApi]],
             error_mapper=cbb_v3_odds_betting_markets_by_market_type_error_mapper,
             request_options=request_options,
         )
@@ -3830,8 +3885,8 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket], CbbV3OddsBettingMarketsByMarketTypeSportsbookGroupErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[BettingMarketCbbApi], CbbV3OddsBettingMarketsByMarketTypeSportsbookGroupErrorBody]:
         """Returns Markets and available outcomes for a given event and market type requested. A lighter call than by
         BettingEventID as it only includes markets tagged with the specific MarketType, a full list of which is
         available for each sport in its Betting Metadata endpoint. A Sportsbook Group must be specified as a URL
@@ -3874,14 +3929,14 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             ],
             query_params=[param[IncludeOrStr | None]("include", include)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BettingMarket]],
+            decoder=async_json_decoder[list[BettingMarketCbbApi]],
             error_mapper=cbb_v3_odds_betting_markets_by_market_type_sportsbook_group_error_mapper,
             request_options=request_options,
         )
 
     async def cbb_v3_odds_betting_metadata(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[BettingEntityMetadataCollection, CbbV3OddsBettingMetadataErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[BettingEntityMetadataCollectionCbbApi, CbbV3OddsBettingMetadataErrorBody]:
         """Returns the list of MarketTypes, BetTypes, PeriodTypes, OutcomeTypes, and ResultTypes to map the IDs to
         descriptive names. Also includes a list of the MarketType, BetType & PeriodType combinations which we will have
         resulting for.
@@ -3898,7 +3953,7 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             url_template=self._server.default("/v3/cbb/odds/{format}/BettingMetadata"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[BettingEntityMetadataCollection],
+            decoder=async_json_decoder[BettingEntityMetadataCollectionCbbApi],
             error_mapper=cbb_v3_odds_betting_metadata_error_mapper,
             request_options=request_options,
         )
@@ -3909,8 +3964,8 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket], CbbV3OddsBettingPlayerPropsByGameErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[BettingMarketCbbApi], CbbV3OddsBettingPlayerPropsByGameErrorBody]:
         """This works in the same way as Betting Markets by Market Type but is prefiltered to the Player Props type
         only. Ideal if your application will only ever require Player Props, but if you also want Team Props etc. it is
         recommended to use the by Market Type endpoint.
@@ -3940,7 +3995,7 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             path_params=[param[FormatOrStr]("format", format_), param[str]("gameId", game_id)],
             query_params=[param[IncludeOrStr | None]("include", include)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BettingMarket]],
+            decoder=async_json_decoder[list[BettingMarketCbbApi]],
             error_mapper=cbb_v3_odds_betting_player_props_by_game_error_mapper,
             request_options=request_options,
         )
@@ -3952,8 +4007,8 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket], CbbV3OddsBettingPlayerPropsByGameSportsbookGroupErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[BettingMarketCbbApi], CbbV3OddsBettingPlayerPropsByGameSportsbookGroupErrorBody]:
         """This works in the same way as Betting Markets by Market Type but is prefiltered to the Player Props type
         only. Ideal if your application will only ever require Player Props, but if you also want Team Props etc. it is
         recommended to use the by Market Type endpoint. A Sportsbook Group must be specified as a URL parameter.
@@ -3990,14 +4045,18 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             ],
             query_params=[param[IncludeOrStr | None]("include", include)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BettingMarket]],
+            decoder=async_json_decoder[list[BettingMarketCbbApi]],
             error_mapper=cbb_v3_odds_betting_player_props_by_game_sportsbook_group_error_mapper,
             request_options=request_options,
         )
 
     async def cbb_v3_odds_betting_results_by_market(
-        self, market_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[BettingMarketResult, CbbV3OddsBettingResultsByMarketErrorBody]:
+        self,
+        market_id: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[BettingMarketResultCbbApi, CbbV3OddsBettingResultsByMarketErrorBody]:
         """Provide a market ID that supports resulting (i.e. has a ResultType) and this endpoint will return a result:
         for markets with a ResultType, each line will be graded and it will be determined whether the bet would have won
         or lost.
@@ -4016,7 +4075,7 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             url_template=self._server.default("/v3/cbb/odds/{format}/BettingMarketResults/{marketId}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("marketId", market_id)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[BettingMarketResult],
+            decoder=async_json_decoder[BettingMarketResultCbbApi],
             error_mapper=cbb_v3_odds_betting_results_by_market_error_mapper,
             request_options=request_options,
         )
@@ -4027,8 +4086,8 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[BettingMarketResult, CbbV3OddsBettingResultsByMarketSportsbookGroupErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[BettingMarketResultCbbApi, CbbV3OddsBettingResultsByMarketSportsbookGroupErrorBody]:
         """Provide a market ID that supports resulting (i.e. has a ResultType) and this endpoint will return a result:
         for markets with a ResultType, each line will be graded and it will be determined whether the bet would have won
         or lost. A Sportsbook Group must be specified as a URL parameter.
@@ -4054,14 +4113,18 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
                 param[str]("sportsbookgroup", sportsbookgroup),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[BettingMarketResult],
+            decoder=async_json_decoder[BettingMarketResultCbbApi],
             error_mapper=cbb_v3_odds_betting_results_by_market_sportsbook_group_error_mapper,
             request_options=request_options,
         )
 
     async def cbb_v3_odds_betting_splits_by_betting_market(
-        self, market_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[BettingMarketSplit, CbbV3OddsBettingSplitsByBettingMarketErrorBody]:
+        self,
+        market_id: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[BettingMarketSplitCbbApi, CbbV3OddsBettingSplitsByBettingMarketErrorBody]:
         """List of Money and Bet Percentage splits for each outcome type available in this market. This specific
         endpoint will return the movement from this market as well as the most recent.
 
@@ -4079,14 +4142,18 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             url_template=self._server.default("/v3/cbb/odds/{format}/BettingSplitsByMarketId/{marketId}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("marketId", market_id)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[BettingMarketSplit],
+            decoder=async_json_decoder[BettingMarketSplitCbbApi],
             error_mapper=cbb_v3_odds_betting_splits_by_betting_market_error_mapper,
             request_options=request_options,
         )
 
     async def cbb_v3_odds_betting_splits_by_game(
-        self, game_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[GameBettingSplit1, CbbV3OddsBettingSplitsByGameErrorBody]:
+        self,
+        game_id: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[GameBettingSplitCbbApi, CbbV3OddsBettingSplitsByGameErrorBody]:
         """List of Money and Bet Percentage splits for each market and their respective outcome types available in this
         game. This specific endpoint will return current splits for each available market and no line movement.
 
@@ -4104,7 +4171,7 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             url_template=self._server.default("/v3/cbb/odds/{format}/BettingSplitsByGameId/{gameId}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("gameId", game_id)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[GameBettingSplit1],
+            decoder=async_json_decoder[GameBettingSplitCbbApi],
             error_mapper=cbb_v3_odds_betting_splits_by_game_error_mapper,
             request_options=request_options,
         )
@@ -4115,8 +4182,8 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         opponent: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[MatchupTrends5, CbbV3OddsBettingTrendsByMatchupErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[MatchupTrendsCbbApi, CbbV3OddsBettingTrendsByMatchupErrorBody]:
         """Returns trends data for a given pairing of teams. Will return data even if the teams are not set to play this
         season. Intended for use on a specific game though it will work for other comparisons if applicable.
 
@@ -4133,17 +4200,19 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             http_method="GET",
             url_template=self._server.default("/v3/cbb/odds/{format}/MatchupTrends/{team}/{opponent}"),
             path_params=[
-                param[FormatOrStr]("format", format_), param[str]("team", team), param[str]("opponent", opponent)
+                param[FormatOrStr]("format", format_),
+                param[str]("team", team),
+                param[str]("opponent", opponent),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[MatchupTrends5],
+            decoder=async_json_decoder[MatchupTrendsCbbApi],
             error_mapper=cbb_v3_odds_betting_trends_by_matchup_error_mapper,
             request_options=request_options,
         )
 
     async def cbb_v3_odds_betting_trends_by_team(
-        self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[TeamTrends3, CbbV3OddsBettingTrendsByTeamErrorBody]:
+        self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[TeamTrendsCbbApi, CbbV3OddsBettingTrendsByTeamErrorBody]:
         """Describes recent team trends and performance against betting data in recent sets of games
 
         Args:
@@ -4159,14 +4228,14 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             url_template=self._server.default("/v3/cbb/odds/{format}/TeamTrends/{team}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("team", team)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[TeamTrends3],
+            decoder=async_json_decoder[TeamTrendsCbbApi],
             error_mapper=cbb_v3_odds_betting_trends_by_team_error_mapper,
             request_options=request_options,
         )
 
     async def cbb_v3_odds_in_game_odds_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[GameInfo5], CbbV3OddsInGameOddsByDateErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[GameInfoCbbApi], CbbV3OddsInGameOddsByDateErrorBody]:
         """Provides in-play odds data for a given date. This means odds for games which are in-progress. Only serves the
         most recently seen data & does not include line movement.
 
@@ -4183,7 +4252,7 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             url_template=self._server.default("/v3/cbb/odds/{format}/LiveGameOddsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[GameInfo5]],
+            decoder=async_json_decoder[list[GameInfoCbbApi]],
             error_mapper=cbb_v3_odds_in_game_odds_by_date_error_mapper,
             request_options=request_options,
         )
@@ -4194,8 +4263,8 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[GameInfo5], CbbV3OddsInGameOddsByDateSportsbookGroupErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[GameInfoCbbApi], CbbV3OddsInGameOddsByDateSportsbookGroupErrorBody]:
         """Returns in-play game odds (spread, moneyline, total) for games on a given date. Only returns the most
         recently seen odds, not inclusive of line movement. As this is in-game, it will only return results while the
         game is in progress. A Sportsbook Group must be specified as a URL parameter.
@@ -4218,14 +4287,18 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
                 param[str]("sportsbookgroup", sportsbookgroup),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[GameInfo5]],
+            decoder=async_json_decoder[list[GameInfoCbbApi]],
             error_mapper=cbb_v3_odds_in_game_odds_by_date_sportsbook_group_error_mapper,
             request_options=request_options,
         )
 
     async def cbb_v3_odds_in_game_odds_line_movement(
-        self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[GameInfo5], CbbV3OddsInGameOddsLineMovementErrorBody]:
+        self,
+        gameid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[GameInfoCbbApi], CbbV3OddsInGameOddsLineMovementErrorBody]:
         """Returns in-play game odds (spread, moneyline, total) for games on a given date. Returns the full line
         movement for the given game. This endpoint has a longer cache as it is meant for historical data/line movement
         rather than the most up to the second line.
@@ -4244,7 +4317,7 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             url_template=self._server.default("/v3/cbb/odds/{format}/LiveGameOddsLineMovement/{gameid}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("gameid", gameid)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[GameInfo5]],
+            decoder=async_json_decoder[list[GameInfoCbbApi]],
             error_mapper=cbb_v3_odds_in_game_odds_line_movement_error_mapper,
             request_options=request_options,
         )
@@ -4255,8 +4328,8 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[GameInfo5], CbbV3OddsInGameOddsLineMovementSportsbookGroupErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[GameInfoCbbApi], CbbV3OddsInGameOddsLineMovementSportsbookGroupErrorBody]:
         """Returns in-play game odds (spread, moneyline, total) for games on a given date. Returns the full line
         movement for the given game. This endpoint has a longer cache as it is meant for historical data/line movement
         rather than the most up to the second line. A Sportsbook Group must be specified as a URL parameter.
@@ -4280,7 +4353,7 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
                 param[str]("sportsbookgroup", sportsbookgroup),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[GameInfo5]],
+            decoder=async_json_decoder[list[GameInfoCbbApi]],
             error_mapper=cbb_v3_odds_in_game_odds_line_movement_sportsbook_group_error_mapper,
             request_options=request_options,
         )
@@ -4291,8 +4364,8 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[GameInfoResult5], CbbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[GameInfoResultCbbApi], CbbV3OddsInGameOddsLineMovementWithResultingSportsbookGroupErrorBody]:
         """Returns in-play game odds (spread, moneyline, total) for games on a given date. This also includes Resulting:
         for markets with a ResultType, each line will be graded and it will be determined whether the bet would have won
         or lost. Returns the full line movement for the given game. This endpoint has a longer cache as it is meant for
@@ -4320,7 +4393,7 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
                 param[str]("sportsbookgroup", sportsbookgroup),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[GameInfoResult5]],
+            decoder=async_json_decoder[list[GameInfoResultCbbApi]],
             error_mapper=cbb_v3_odds_in_game_odds_line_movement_with_resulting_sportsbook_group_error_mapper,
             request_options=request_options,
         )
@@ -4331,8 +4404,8 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[GameInfo5], CbbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[GameInfoCbbApi], CbbV3OddsPreGameAndPeriodGameOddsByDateSportsbookGroupErrorBody]:
         """Returns the full-game and non-full-game odds (spread, moneyline, total) for games in a given week and season.
         Only returns the most recently seen odds, not inclusive of line movement. A Sportsbook Group must be specified
         as a URL parameter.
@@ -4355,7 +4428,7 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
                 param[str]("sportsbookgroup", sportsbookgroup),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[GameInfo5]],
+            decoder=async_json_decoder[list[GameInfoCbbApi]],
             error_mapper=cbb_v3_odds_pre_game_and_period_game_odds_by_date_sportsbook_group_error_mapper,
             request_options=request_options,
         )
@@ -4366,8 +4439,8 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[GameInfo5], CbbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[GameInfoCbbApi], CbbV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupErrorBody]:
         """Returns the game odds ( for games on a given date. In this endpoint both full-game and partial-game odds are
         included. Returns the full line movement for the given game. This endpoint has a longer cache as it is meant for
         historical data/line movement rather than the most up to the second line. A Sportsbook Group must be specified
@@ -4394,7 +4467,7 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
                 param[str]("sportsbookgroup", sportsbookgroup),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[GameInfo5]],
+            decoder=async_json_decoder[list[GameInfoCbbApi]],
             error_mapper=cbb_v3_odds_pre_game_and_period_game_odds_line_movement_sportsbook_group_error_mapper,
             request_options=request_options,
         )
@@ -4405,9 +4478,9 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
-        list[GameInfoResult5], CbbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupErrorBody
+        list[GameInfoResultCbbApi], CbbV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupErrorBody
     ]:
         """Returns the game odds ( for games on a given date. In this endpoint both full-game and partial-game odds are
         included. This also includes Resulting: for markets with a ResultType, each line will be graded and it will be
@@ -4436,14 +4509,14 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
                 param[str]("sportsbookgroup", sportsbookgroup),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[GameInfoResult5]],
+            decoder=async_json_decoder[list[GameInfoResultCbbApi]],
             error_mapper=cbb_v3_odds_pre_game_and_period_game_odds_line_movement_with_resulting_sportsbook_group_error_mapper,
             request_options=request_options,
         )
 
     async def cbb_v3_odds_pre_game_odds_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[GameInfo5], CbbV3OddsPreGameOddsByDateErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[GameInfoCbbApi], CbbV3OddsPreGameOddsByDateErrorBody]:
         """Returns the full-game core odds for games in a given date. This means moneyline, spread, and total. Only
         returns the most recently seen odds, not-including line movement.
 
@@ -4460,14 +4533,18 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             url_template=self._server.default("/v3/cbb/odds/{format}/GameOddsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[GameInfo5]],
+            decoder=async_json_decoder[list[GameInfoCbbApi]],
             error_mapper=cbb_v3_odds_pre_game_odds_by_date_error_mapper,
             request_options=request_options,
         )
 
     async def cbb_v3_odds_pre_game_odds_line_movement(
-        self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[GameInfo5], CbbV3OddsPreGameOddsLineMovementErrorBody]:
+        self,
+        gameid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[GameInfoCbbApi], CbbV3OddsPreGameOddsLineMovementErrorBody]:
         """Returns the full-game core odds for a given GameID. This means moneyline, spread, and total. Only returns the
         most recently seen odds, not-including line movement. This endpoint has a longer cache as it is meant for
         historical data/line movement rather than the most up to the second line.
@@ -4486,14 +4563,14 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             url_template=self._server.default("/v3/cbb/odds/{format}/GameOddsLineMovement/{gameid}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("gameid", gameid)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[GameInfo5]],
+            decoder=async_json_decoder[list[GameInfoCbbApi]],
             error_mapper=cbb_v3_odds_pre_game_odds_line_movement_error_mapper,
             request_options=request_options,
         )
 
     async def cbb_v3_odds_sportsbooks_by_active(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Sportsbook], CbbV3OddsSportsbooksByActiveErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[SportsbookCbbApi], CbbV3OddsSportsbooksByActiveErrorBody]:
         """A list of all available sportsbooks with their associated unique IDs.
 
         Args:
@@ -4508,7 +4585,7 @@ class AsyncCbbV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             url_template=self._server.default("/v3/cbb/odds/{format}/ActiveSportsbooks"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Sportsbook]],
+            decoder=async_json_decoder[list[SportsbookCbbApi]],
             error_mapper=cbb_v3_odds_sportsbooks_by_active_error_mapper,
             request_options=request_options,
         )

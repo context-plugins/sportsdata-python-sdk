@@ -6,6 +6,7 @@ from ..core import (
     ApiResult,
     AsyncAnySchemes,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -69,12 +70,12 @@ from ..errors.nba_v3_stats_team_stats_allowed_by_position_error import (
 )
 from ..models.box_score import BoxScore
 from ..models.enums.format import Format, FormatOrStr
-from ..models.fantasy_game1 import FantasyGame1
-from ..models.player_game1 import PlayerGame1
-from ..models.player_info import PlayerInfo
-from ..models.player_season1 import PlayerSeason1
-from ..models.team_game1 import TeamGame1
-from ..models.team_season1 import TeamSeason1
+from ..models.fantasy_game_nba_api import FantasyGameNbaApi
+from ..models.player_game_nba_api import PlayerGameNbaApi
+from ..models.player_info_nba_api import PlayerInfoNbaApi
+from ..models.player_season_nba_api import PlayerSeasonNbaApi
+from ..models.team_game_nba_api import TeamGameNbaApi
+from ..models.team_season_nba_api import TeamSeasonNbaApi
 from ..server.server import Server
 
 
@@ -84,7 +85,7 @@ class NbaV3Stats:
 
     def nba_v3_stats_all_stars(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerInfo]:
+    ) -> list[PlayerInfoNbaApi]:
         """A list of players selected for the All-Star Game for a given season.
 
         Args:
@@ -228,7 +229,7 @@ class NbaV3Stats:
 
     def nba_v3_stats_fantasy_points_by_date(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[FantasyGame1]:
+    ) -> list[FantasyGameNbaApi]:
         """A simple list of fantasy points scored for all players who took part in games on a given date.
 
         Args:
@@ -256,7 +257,7 @@ class NbaV3Stats:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[PlayerGame1]:
+    ) -> list[PlayerGameNbaApi]:
         """Specify a season, a player, and number of games (either an integer or <code>all</code>) to see all of their
         box score logs. Refreshed after their most recent game is complete.
 
@@ -281,7 +282,7 @@ class NbaV3Stats:
 
     def nba_v3_stats_player_game_stats_by_date_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerGame1]:
+    ) -> list[PlayerGameNbaApi]:
         """Returns the box score statistical record for all involved players across all teams' games on a given date
         after each game has concluded.
 
@@ -304,7 +305,7 @@ class NbaV3Stats:
 
     def nba_v3_stats_player_game_stats_by_date_live_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerGame1]:
+    ) -> list[PlayerGameNbaApi]:
         """Returns the box score statistical record for all involved players across a given date, updated live as the
         game takes place.
 
@@ -327,7 +328,7 @@ class NbaV3Stats:
 
     def nba_v3_stats_player_season_stats(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerSeason1]:
+    ) -> list[PlayerSeasonNbaApi]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for all players for a
         given season.
 
@@ -355,7 +356,7 @@ class NbaV3Stats:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[PlayerSeason1]:
+    ) -> list[PlayerSeasonNbaApi]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for a given team's
         players in a given season.
 
@@ -379,7 +380,7 @@ class NbaV3Stats:
 
     def nba_v3_stats_team_game_stats_by_date_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[TeamGame1]:
+    ) -> list[TeamGameNbaApi]:
         """Returns the box score statistical record team-wide (aggregated from all players) for a games on a given date,
         delivered as each game concludes.
 
@@ -402,7 +403,7 @@ class NbaV3Stats:
 
     def nba_v3_stats_team_stats_allowed_by_position(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[TeamSeason1]:
+    ) -> list[TeamSeasonNbaApi]:
         """For each team, deliveres a season total of statistical records for their opponents' positions (e.g. all field
         goals made against this team by Centers.)
 
@@ -433,8 +434,12 @@ class AsyncNbaV3Stats:
         self._with_raw_response = AsyncNbaV3StatsWithRawResponse(client, server, auth)
 
     async def nba_v3_stats_all_stars(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerInfo]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[PlayerInfoNbaApi]:
         """A list of players selected for the All-Star Game for a given season.
 
         Args:
@@ -455,7 +460,11 @@ class AsyncNbaV3Stats:
         )
 
     async def nba_v3_stats_box_score_final(
-        self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        gameid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BoxScore:
         """Full statistical information for a specified game, down to the team and player stat level, delivered after
         the game is complete.
@@ -479,7 +488,11 @@ class AsyncNbaV3Stats:
         )
 
     async def nba_v3_stats_box_score_live_final(
-        self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        gameid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BoxScore:
         """Full statistical information for a specified game, down to the team and player stat level, delivered live
         during the game, called per individual game.
@@ -503,7 +516,7 @@ class AsyncNbaV3Stats:
         )
 
     async def nba_v3_stats_box_scores_by_date_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> list[BoxScore]:
         """Full statistical information for a specified date for each game that took place, down to the team and player
         stat level, delivered after the game is complete.
@@ -526,7 +539,7 @@ class AsyncNbaV3Stats:
         )
 
     async def nba_v3_stats_box_scores_by_date_live_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> list[BoxScore]:
         """Full statistical information for a specified game, down to the team and player stat level, delivered live
         during the games, called for all games on a given date.
@@ -554,7 +567,7 @@ class AsyncNbaV3Stats:
         minutes: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[BoxScore]:
         """This method returns all box scores for a given date, but only returns player stats that have changed in the
         last X minutes as specified in your API call. By definition this is a live endpoint, not final.
@@ -579,8 +592,8 @@ class AsyncNbaV3Stats:
         )
 
     async def nba_v3_stats_fantasy_points_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[FantasyGame1]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[FantasyGameNbaApi]:
         """A simple list of fantasy points scored for all players who took part in games on a given date.
 
         Args:
@@ -607,8 +620,8 @@ class AsyncNbaV3Stats:
         numberofgames: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[PlayerGame1]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[PlayerGameNbaApi]:
         """Specify a season, a player, and number of games (either an integer or <code>all</code>) to see all of their
         box score logs. Refreshed after their most recent game is complete.
 
@@ -632,8 +645,8 @@ class AsyncNbaV3Stats:
         )
 
     async def nba_v3_stats_player_game_stats_by_date_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerGame1]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[PlayerGameNbaApi]:
         """Returns the box score statistical record for all involved players across all teams' games on a given date
         after each game has concluded.
 
@@ -655,8 +668,8 @@ class AsyncNbaV3Stats:
         )
 
     async def nba_v3_stats_player_game_stats_by_date_live_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerGame1]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[PlayerGameNbaApi]:
         """Returns the box score statistical record for all involved players across a given date, updated live as the
         game takes place.
 
@@ -678,8 +691,12 @@ class AsyncNbaV3Stats:
         )
 
     async def nba_v3_stats_player_season_stats(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerSeason1]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[PlayerSeasonNbaApi]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for all players for a
         given season.
 
@@ -706,8 +723,8 @@ class AsyncNbaV3Stats:
         team: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[PlayerSeason1]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[PlayerSeasonNbaApi]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for a given team's
         players in a given season.
 
@@ -730,8 +747,8 @@ class AsyncNbaV3Stats:
         )
 
     async def nba_v3_stats_team_game_stats_by_date_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[TeamGame1]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[TeamGameNbaApi]:
         """Returns the box score statistical record team-wide (aggregated from all players) for a games on a given date,
         delivered as each game concludes.
 
@@ -753,8 +770,12 @@ class AsyncNbaV3Stats:
         )
 
     async def nba_v3_stats_team_stats_allowed_by_position(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[TeamSeason1]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[TeamSeasonNbaApi]:
         """For each team, deliveres a season total of statistical records for their opponents' positions (e.g. all field
         goals made against this team by Centers.)
 
@@ -783,7 +804,7 @@ class AsyncNbaV3Stats:
 class NbaV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def nba_v3_stats_all_stars(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerInfo], NbaV3StatsAllStarsErrorBody]:
+    ) -> ApiResult[list[PlayerInfoNbaApi], NbaV3StatsAllStarsErrorBody]:
         """A list of players selected for the All-Star Game for a given season.
 
         Args:
@@ -799,7 +820,7 @@ class NbaV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             url_template=self._server.default("/v3/nba/stats/{format}/AllStars/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[PlayerInfo]],
+            decoder=json_decoder[list[PlayerInfoNbaApi]],
             error_mapper=nba_v3_stats_all_stars_error_mapper,
             request_options=request_options,
         )
@@ -927,7 +948,9 @@ class NbaV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             http_method="GET",
             url_template=self._server.default("/v3/nba/stats/{format}/BoxScoresDelta/{date}/{minutes}"),
             path_params=[
-                param[FormatOrStr]("format", format_), param[str]("date", date), param[str]("minutes", minutes)
+                param[FormatOrStr]("format", format_),
+                param[str]("date", date),
+                param[str]("minutes", minutes),
             ],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
             decoder=json_decoder[list[BoxScore]],
@@ -937,7 +960,7 @@ class NbaV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
 
     def nba_v3_stats_fantasy_points_by_date(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[FantasyGame1], NbaV3StatsFantasyPointsByDateErrorBody]:
+    ) -> ApiResult[list[FantasyGameNbaApi], NbaV3StatsFantasyPointsByDateErrorBody]:
         """A simple list of fantasy points scored for all players who took part in games on a given date.
 
         Args:
@@ -953,7 +976,7 @@ class NbaV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             url_template=self._server.default("/v3/nba/stats/{format}/FantasyGameStatsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[FantasyGame1]],
+            decoder=json_decoder[list[FantasyGameNbaApi]],
             error_mapper=nba_v3_stats_fantasy_points_by_date_error_mapper,
             request_options=request_options,
         )
@@ -966,7 +989,7 @@ class NbaV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[PlayerGame1], NbaV3StatsPlayerGameLogsBySeasonErrorBody]:
+    ) -> ApiResult[list[PlayerGameNbaApi], NbaV3StatsPlayerGameLogsBySeasonErrorBody]:
         """Specify a season, a player, and number of games (either an integer or <code>all</code>) to see all of their
         box score logs. Refreshed after their most recent game is complete.
 
@@ -992,14 +1015,14 @@ class NbaV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
                 param[str]("numberofgames", numberofgames),
             ],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[PlayerGame1]],
+            decoder=json_decoder[list[PlayerGameNbaApi]],
             error_mapper=nba_v3_stats_player_game_logs_by_season_error_mapper,
             request_options=request_options,
         )
 
     def nba_v3_stats_player_game_stats_by_date_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerGame1], NbaV3StatsPlayerGameStatsByDateFinalErrorBody]:
+    ) -> ApiResult[list[PlayerGameNbaApi], NbaV3StatsPlayerGameStatsByDateFinalErrorBody]:
         """Returns the box score statistical record for all involved players across all teams' games on a given date
         after each game has concluded.
 
@@ -1016,14 +1039,14 @@ class NbaV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             url_template=self._server.default("/v3/nba/stats/{format}/PlayerGameStatsByDateFinal/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[PlayerGame1]],
+            decoder=json_decoder[list[PlayerGameNbaApi]],
             error_mapper=nba_v3_stats_player_game_stats_by_date_final_error_mapper,
             request_options=request_options,
         )
 
     def nba_v3_stats_player_game_stats_by_date_live_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerGame1], NbaV3StatsPlayerGameStatsByDateLiveFinalErrorBody]:
+    ) -> ApiResult[list[PlayerGameNbaApi], NbaV3StatsPlayerGameStatsByDateLiveFinalErrorBody]:
         """Returns the box score statistical record for all involved players across a given date, updated live as the
         game takes place.
 
@@ -1040,14 +1063,14 @@ class NbaV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             url_template=self._server.default("/v3/nba/stats/{format}/PlayerGameStatsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[PlayerGame1]],
+            decoder=json_decoder[list[PlayerGameNbaApi]],
             error_mapper=nba_v3_stats_player_game_stats_by_date_live_final_error_mapper,
             request_options=request_options,
         )
 
     def nba_v3_stats_player_season_stats(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerSeason1], NbaV3StatsPlayerSeasonStatsErrorBody]:
+    ) -> ApiResult[list[PlayerSeasonNbaApi], NbaV3StatsPlayerSeasonStatsErrorBody]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for all players for a
         given season.
 
@@ -1064,7 +1087,7 @@ class NbaV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             url_template=self._server.default("/v3/nba/stats/{format}/PlayerSeasonStats/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[PlayerSeason1]],
+            decoder=json_decoder[list[PlayerSeasonNbaApi]],
             error_mapper=nba_v3_stats_player_season_stats_error_mapper,
             request_options=request_options,
         )
@@ -1076,7 +1099,7 @@ class NbaV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[PlayerSeason1], NbaV3StatsPlayerSeasonStatsByTeamErrorBody]:
+    ) -> ApiResult[list[PlayerSeasonNbaApi], NbaV3StatsPlayerSeasonStatsByTeamErrorBody]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for a given team's
         players in a given season.
 
@@ -1094,14 +1117,14 @@ class NbaV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             url_template=self._server.default("/v3/nba/stats/{format}/PlayerSeasonStatsByTeam/{season}/{team}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season), param[str]("team", team)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[PlayerSeason1]],
+            decoder=json_decoder[list[PlayerSeasonNbaApi]],
             error_mapper=nba_v3_stats_player_season_stats_by_team_error_mapper,
             request_options=request_options,
         )
 
     def nba_v3_stats_team_game_stats_by_date_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[TeamGame1], NbaV3StatsTeamGameStatsByDateFinalErrorBody]:
+    ) -> ApiResult[list[TeamGameNbaApi], NbaV3StatsTeamGameStatsByDateFinalErrorBody]:
         """Returns the box score statistical record team-wide (aggregated from all players) for a games on a given date,
         delivered as each game concludes.
 
@@ -1118,14 +1141,14 @@ class NbaV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             url_template=self._server.default("/v3/nba/stats/{format}/TeamGameStatsByDateFinal/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[TeamGame1]],
+            decoder=json_decoder[list[TeamGameNbaApi]],
             error_mapper=nba_v3_stats_team_game_stats_by_date_final_error_mapper,
             request_options=request_options,
         )
 
     def nba_v3_stats_team_stats_allowed_by_position(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[TeamSeason1], NbaV3StatsTeamStatsAllowedByPositionErrorBody]:
+    ) -> ApiResult[list[TeamSeasonNbaApi], NbaV3StatsTeamStatsAllowedByPositionErrorBody]:
         """For each team, deliveres a season total of statistical records for their opponents' positions (e.g. all field
         goals made against this team by Centers.)
 
@@ -1142,7 +1165,7 @@ class NbaV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
             url_template=self._server.default("/v3/nba/stats/{format}/TeamStatsAllowedByPosition/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[TeamSeason1]],
+            decoder=json_decoder[list[TeamSeasonNbaApi]],
             error_mapper=nba_v3_stats_team_stats_allowed_by_position_error_mapper,
             request_options=request_options,
         )
@@ -1150,8 +1173,12 @@ class NbaV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
 
 class AsyncNbaV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def nba_v3_stats_all_stars(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerInfo], NbaV3StatsAllStarsErrorBody]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[PlayerInfoNbaApi], NbaV3StatsAllStarsErrorBody]:
         """A list of players selected for the All-Star Game for a given season.
 
         Args:
@@ -1167,13 +1194,17 @@ class AsyncNbaV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             url_template=self._server.default("/v3/nba/stats/{format}/AllStars/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[PlayerInfo]],
+            decoder=async_json_decoder[list[PlayerInfoNbaApi]],
             error_mapper=nba_v3_stats_all_stars_error_mapper,
             request_options=request_options,
         )
 
     async def nba_v3_stats_box_score_final(
-        self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        gameid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BoxScore, NbaV3StatsBoxScoreFinalErrorBody]:
         """Full statistical information for a specified game, down to the team and player stat level, delivered after
         the game is complete.
@@ -1198,7 +1229,11 @@ class AsyncNbaV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         )
 
     async def nba_v3_stats_box_score_live_final(
-        self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        gameid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BoxScore, NbaV3StatsBoxScoreLiveFinalErrorBody]:
         """Full statistical information for a specified game, down to the team and player stat level, delivered live
         during the game, called per individual game.
@@ -1223,7 +1258,7 @@ class AsyncNbaV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         )
 
     async def nba_v3_stats_box_scores_by_date_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[list[BoxScore], NbaV3StatsBoxScoresByDateFinalErrorBody]:
         """Full statistical information for a specified date for each game that took place, down to the team and player
         stat level, delivered after the game is complete.
@@ -1247,7 +1282,7 @@ class AsyncNbaV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         )
 
     async def nba_v3_stats_box_scores_by_date_live_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[list[BoxScore], NbaV3StatsBoxScoresByDateLiveFinalErrorBody]:
         """Full statistical information for a specified game, down to the team and player stat level, delivered live
         during the games, called for all games on a given date.
@@ -1276,7 +1311,7 @@ class AsyncNbaV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         minutes: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[BoxScore], NbaV3StatsBoxScoresDeltaByDateErrorBody]:
         """This method returns all box scores for a given date, but only returns player stats that have changed in the
         last X minutes as specified in your API call. By definition this is a live endpoint, not final.
@@ -1295,7 +1330,9 @@ class AsyncNbaV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             http_method="GET",
             url_template=self._server.default("/v3/nba/stats/{format}/BoxScoresDelta/{date}/{minutes}"),
             path_params=[
-                param[FormatOrStr]("format", format_), param[str]("date", date), param[str]("minutes", minutes)
+                param[FormatOrStr]("format", format_),
+                param[str]("date", date),
+                param[str]("minutes", minutes),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
             decoder=async_json_decoder[list[BoxScore]],
@@ -1304,8 +1341,8 @@ class AsyncNbaV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         )
 
     async def nba_v3_stats_fantasy_points_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[FantasyGame1], NbaV3StatsFantasyPointsByDateErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[FantasyGameNbaApi], NbaV3StatsFantasyPointsByDateErrorBody]:
         """A simple list of fantasy points scored for all players who took part in games on a given date.
 
         Args:
@@ -1321,7 +1358,7 @@ class AsyncNbaV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             url_template=self._server.default("/v3/nba/stats/{format}/FantasyGameStatsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[FantasyGame1]],
+            decoder=async_json_decoder[list[FantasyGameNbaApi]],
             error_mapper=nba_v3_stats_fantasy_points_by_date_error_mapper,
             request_options=request_options,
         )
@@ -1333,8 +1370,8 @@ class AsyncNbaV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         numberofgames: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[PlayerGame1], NbaV3StatsPlayerGameLogsBySeasonErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[PlayerGameNbaApi], NbaV3StatsPlayerGameLogsBySeasonErrorBody]:
         """Specify a season, a player, and number of games (either an integer or <code>all</code>) to see all of their
         box score logs. Refreshed after their most recent game is complete.
 
@@ -1360,14 +1397,14 @@ class AsyncNbaV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
                 param[str]("numberofgames", numberofgames),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[PlayerGame1]],
+            decoder=async_json_decoder[list[PlayerGameNbaApi]],
             error_mapper=nba_v3_stats_player_game_logs_by_season_error_mapper,
             request_options=request_options,
         )
 
     async def nba_v3_stats_player_game_stats_by_date_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerGame1], NbaV3StatsPlayerGameStatsByDateFinalErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[PlayerGameNbaApi], NbaV3StatsPlayerGameStatsByDateFinalErrorBody]:
         """Returns the box score statistical record for all involved players across all teams' games on a given date
         after each game has concluded.
 
@@ -1384,14 +1421,14 @@ class AsyncNbaV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             url_template=self._server.default("/v3/nba/stats/{format}/PlayerGameStatsByDateFinal/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[PlayerGame1]],
+            decoder=async_json_decoder[list[PlayerGameNbaApi]],
             error_mapper=nba_v3_stats_player_game_stats_by_date_final_error_mapper,
             request_options=request_options,
         )
 
     async def nba_v3_stats_player_game_stats_by_date_live_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerGame1], NbaV3StatsPlayerGameStatsByDateLiveFinalErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[PlayerGameNbaApi], NbaV3StatsPlayerGameStatsByDateLiveFinalErrorBody]:
         """Returns the box score statistical record for all involved players across a given date, updated live as the
         game takes place.
 
@@ -1408,14 +1445,18 @@ class AsyncNbaV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             url_template=self._server.default("/v3/nba/stats/{format}/PlayerGameStatsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[PlayerGame1]],
+            decoder=async_json_decoder[list[PlayerGameNbaApi]],
             error_mapper=nba_v3_stats_player_game_stats_by_date_live_final_error_mapper,
             request_options=request_options,
         )
 
     async def nba_v3_stats_player_season_stats(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerSeason1], NbaV3StatsPlayerSeasonStatsErrorBody]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[PlayerSeasonNbaApi], NbaV3StatsPlayerSeasonStatsErrorBody]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for all players for a
         given season.
 
@@ -1432,7 +1473,7 @@ class AsyncNbaV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             url_template=self._server.default("/v3/nba/stats/{format}/PlayerSeasonStats/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[PlayerSeason1]],
+            decoder=async_json_decoder[list[PlayerSeasonNbaApi]],
             error_mapper=nba_v3_stats_player_season_stats_error_mapper,
             request_options=request_options,
         )
@@ -1443,8 +1484,8 @@ class AsyncNbaV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         team: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[PlayerSeason1], NbaV3StatsPlayerSeasonStatsByTeamErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[PlayerSeasonNbaApi], NbaV3StatsPlayerSeasonStatsByTeamErrorBody]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for a given team's
         players in a given season.
 
@@ -1462,14 +1503,14 @@ class AsyncNbaV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             url_template=self._server.default("/v3/nba/stats/{format}/PlayerSeasonStatsByTeam/{season}/{team}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season), param[str]("team", team)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[PlayerSeason1]],
+            decoder=async_json_decoder[list[PlayerSeasonNbaApi]],
             error_mapper=nba_v3_stats_player_season_stats_by_team_error_mapper,
             request_options=request_options,
         )
 
     async def nba_v3_stats_team_game_stats_by_date_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[TeamGame1], NbaV3StatsTeamGameStatsByDateFinalErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[TeamGameNbaApi], NbaV3StatsTeamGameStatsByDateFinalErrorBody]:
         """Returns the box score statistical record team-wide (aggregated from all players) for a games on a given date,
         delivered as each game concludes.
 
@@ -1486,14 +1527,18 @@ class AsyncNbaV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             url_template=self._server.default("/v3/nba/stats/{format}/TeamGameStatsByDateFinal/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[TeamGame1]],
+            decoder=async_json_decoder[list[TeamGameNbaApi]],
             error_mapper=nba_v3_stats_team_game_stats_by_date_final_error_mapper,
             request_options=request_options,
         )
 
     async def nba_v3_stats_team_stats_allowed_by_position(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[TeamSeason1], NbaV3StatsTeamStatsAllowedByPositionErrorBody]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[TeamSeasonNbaApi], NbaV3StatsTeamStatsAllowedByPositionErrorBody]:
         """For each team, deliveres a season total of statistical records for their opponents' positions (e.g. all field
         goals made against this team by Centers.)
 
@@ -1510,7 +1555,7 @@ class AsyncNbaV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
             url_template=self._server.default("/v3/nba/stats/{format}/TeamStatsAllowedByPosition/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[TeamSeason1]],
+            decoder=async_json_decoder[list[TeamSeasonNbaApi]],
             error_mapper=nba_v3_stats_team_stats_allowed_by_position_error_mapper,
             request_options=request_options,
         )

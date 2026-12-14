@@ -6,6 +6,7 @@ from ..core import (
     ApiResult,
     AsyncAnySchemes,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -46,14 +47,14 @@ from ..errors.mlb_v3_projections_starting_lineups_by_date_error import (
     MlbV3ProjectionsStartingLineupsByDateErrorBody,
     mlb_v3_projections_starting_lineups_by_date_error_mapper,
 )
-from ..models.dfs_slate import DfsSlate
-from ..models.dfs_slate_with_ownership_projection import DfsSlateWithOwnershipProjection
+from ..models.dfs_slate_mlb_api import DfsSlateMlbApi
+from ..models.dfs_slate_with_ownership_projection_mlb_api import DfsSlateWithOwnershipProjectionMlbApi
 from ..models.enums.format import Format, FormatOrStr
-from ..models.player2 import Player2
-from ..models.player_game_projection2 import PlayerGameProjection2
-from ..models.player_season_projection2 import PlayerSeasonProjection2
-from ..models.starting_lineups1 import StartingLineups1
-from ..models.team_depth_chart1 import TeamDepthChart1
+from ..models.player_game_projection_mlb_api import PlayerGameProjectionMlbApi
+from ..models.player_mlb_api import PlayerMlbApi
+from ..models.player_season_projection_mlb_api import PlayerSeasonProjectionMlbApi
+from ..models.starting_lineups_mlb_api import StartingLineupsMlbApi
+from ..models.team_depth_chart_mlb_api import TeamDepthChartMlbApi
 from ..server.server import Server
 
 
@@ -63,7 +64,7 @@ class MlbV3Projections:
 
     def mlb_v3_projections_depth_charts(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[TeamDepthChart1]:
+    ) -> list[TeamDepthChartMlbApi]:
         """Returns Depth Charts for all active MLB teams.
 
         Args:
@@ -82,7 +83,7 @@ class MlbV3Projections:
 
     def mlb_v3_projections_dfs_slate_ownership_projections_by_slate(
         self, slate_id: int, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> DfsSlateWithOwnershipProjection:
+    ) -> DfsSlateWithOwnershipProjectionMlbApi:
         """Slate Ownership Projections for a specific slate. Projections are for Guaranteed Prize Pool (GPP) format
         ownership. Will return an empty list if the slate is not yet projected or not a slate we have projections for.
 
@@ -106,7 +107,7 @@ class MlbV3Projections:
 
     def mlb_v3_projections_dfs_slate_ownership_projections_upcoming(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[DfsSlateWithOwnershipProjection]:
+    ) -> list[DfsSlateWithOwnershipProjectionMlbApi]:
         """Returns DFS Slates which have not yet started for which we have DFS Ownership projections.
 
         Args:
@@ -127,7 +128,7 @@ class MlbV3Projections:
 
     def mlb_v3_projections_dfs_slates_by_date(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[DfsSlate]:
+    ) -> list[DfsSlateMlbApi]:
         """Returns DFS Slates which have not yet started for which we have DFS projections.
 
         Args:
@@ -149,7 +150,7 @@ class MlbV3Projections:
 
     def mlb_v3_projections_player_details_by_injured(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Player2]:
+    ) -> list[PlayerMlbApi]:
         """This endpoint provides all currently injured MLB players, along with injury details.
 
         Args:
@@ -170,7 +171,7 @@ class MlbV3Projections:
 
     def mlb_v3_projections_projected_player_game_stats_by_date(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerGameProjection2]:
+    ) -> list[PlayerGameProjectionMlbApi]:
         """SportsDataIO's proprietary projections, including DFS salary information and injuries, for fantasy players,
         called by date.
 
@@ -193,7 +194,7 @@ class MlbV3Projections:
 
     def mlb_v3_projections_projected_player_season_stats_with_adp(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerSeasonProjection2]:
+    ) -> list[PlayerSeasonProjectionMlbApi]:
         """SportsDataIO's proprietary projections, including average draft position, for all active players for the
         season.
 
@@ -216,7 +217,7 @@ class MlbV3Projections:
 
     def mlb_v3_projections_starting_lineups_by_date(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[StartingLineups1]:
+    ) -> list[StartingLineupsMlbApi]:
         """Returns both projected and confirmed starting lineups for all games on a given date.
 
         Args:
@@ -246,8 +247,8 @@ class AsyncMlbV3Projections:
         self._with_raw_response = AsyncMlbV3ProjectionsWithRawResponse(client, server, auth)
 
     async def mlb_v3_projections_depth_charts(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[TeamDepthChart1]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[TeamDepthChartMlbApi]:
         """Returns Depth Charts for all active MLB teams.
 
         Args:
@@ -267,8 +268,12 @@ class AsyncMlbV3Projections:
         )
 
     async def mlb_v3_projections_dfs_slate_ownership_projections_by_slate(
-        self, slate_id: int, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> DfsSlateWithOwnershipProjection:
+        self,
+        slate_id: int,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> DfsSlateWithOwnershipProjectionMlbApi:
         """Slate Ownership Projections for a specific slate. Projections are for Guaranteed Prize Pool (GPP) format
         ownership. Will return an empty list if the slate is not yet projected or not a slate we have projections for.
 
@@ -291,8 +296,8 @@ class AsyncMlbV3Projections:
         )
 
     async def mlb_v3_projections_dfs_slate_ownership_projections_upcoming(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[DfsSlateWithOwnershipProjection]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[DfsSlateWithOwnershipProjectionMlbApi]:
         """Returns DFS Slates which have not yet started for which we have DFS Ownership projections.
 
         Args:
@@ -312,8 +317,8 @@ class AsyncMlbV3Projections:
         )
 
     async def mlb_v3_projections_dfs_slates_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[DfsSlate]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[DfsSlateMlbApi]:
         """Returns DFS Slates which have not yet started for which we have DFS projections.
 
         Args:
@@ -334,8 +339,8 @@ class AsyncMlbV3Projections:
         )
 
     async def mlb_v3_projections_player_details_by_injured(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Player2]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[PlayerMlbApi]:
         """This endpoint provides all currently injured MLB players, along with injury details.
 
         Args:
@@ -355,8 +360,8 @@ class AsyncMlbV3Projections:
         )
 
     async def mlb_v3_projections_projected_player_game_stats_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerGameProjection2]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[PlayerGameProjectionMlbApi]:
         """SportsDataIO's proprietary projections, including DFS salary information and injuries, for fantasy players,
         called by date.
 
@@ -378,8 +383,12 @@ class AsyncMlbV3Projections:
         )
 
     async def mlb_v3_projections_projected_player_season_stats_with_adp(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerSeasonProjection2]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[PlayerSeasonProjectionMlbApi]:
         """SportsDataIO's proprietary projections, including average draft position, for all active players for the
         season.
 
@@ -401,8 +410,8 @@ class AsyncMlbV3Projections:
         )
 
     async def mlb_v3_projections_starting_lineups_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[StartingLineups1]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[StartingLineupsMlbApi]:
         """Returns both projected and confirmed starting lineups for all games on a given date.
 
         Args:
@@ -430,7 +439,7 @@ class AsyncMlbV3Projections:
 class MlbV3ProjectionsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def mlb_v3_projections_depth_charts(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[TeamDepthChart1], MlbV3ProjectionsDepthChartsErrorBody]:
+    ) -> ApiResult[list[TeamDepthChartMlbApi], MlbV3ProjectionsDepthChartsErrorBody]:
         """Returns Depth Charts for all active MLB teams.
 
         Args:
@@ -445,14 +454,14 @@ class MlbV3ProjectionsWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
             url_template=self._server.default("/v3/mlb/projections/{format}/DepthCharts"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[TeamDepthChart1]],
+            decoder=json_decoder[list[TeamDepthChartMlbApi]],
             error_mapper=mlb_v3_projections_depth_charts_error_mapper,
             request_options=request_options,
         )
 
     def mlb_v3_projections_dfs_slate_ownership_projections_by_slate(
         self, slate_id: int, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[DfsSlateWithOwnershipProjection, MlbV3ProjectionsDfsSlateOwnershipProjectionsBySlateErrorBody]:
+    ) -> ApiResult[DfsSlateWithOwnershipProjectionMlbApi, MlbV3ProjectionsDfsSlateOwnershipProjectionsBySlateErrorBody]:
         """Slate Ownership Projections for a specific slate. Projections are for Guaranteed Prize Pool (GPP) format
         ownership. Will return an empty list if the slate is not yet projected or not a slate we have projections for.
 
@@ -472,7 +481,7 @@ class MlbV3ProjectionsWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
             ),
             path_params=[param[FormatOrStr]("format", format_), param[int]("slateId", slate_id)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[DfsSlateWithOwnershipProjection],
+            decoder=json_decoder[DfsSlateWithOwnershipProjectionMlbApi],
             error_mapper=mlb_v3_projections_dfs_slate_ownership_projections_by_slate_error_mapper,
             request_options=request_options,
         )
@@ -480,7 +489,7 @@ class MlbV3ProjectionsWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
     def mlb_v3_projections_dfs_slate_ownership_projections_upcoming(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
     ) -> ApiResult[
-        list[DfsSlateWithOwnershipProjection], MlbV3ProjectionsDfsSlateOwnershipProjectionsUpcomingErrorBody
+        list[DfsSlateWithOwnershipProjectionMlbApi], MlbV3ProjectionsDfsSlateOwnershipProjectionsUpcomingErrorBody
     ]:
         """Returns DFS Slates which have not yet started for which we have DFS Ownership projections.
 
@@ -496,14 +505,14 @@ class MlbV3ProjectionsWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
             url_template=self._server.default("/v3/mlb/projections/{format}/UpcomingDfsSlateOwnershipProjections"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[DfsSlateWithOwnershipProjection]],
+            decoder=json_decoder[list[DfsSlateWithOwnershipProjectionMlbApi]],
             error_mapper=mlb_v3_projections_dfs_slate_ownership_projections_upcoming_error_mapper,
             request_options=request_options,
         )
 
     def mlb_v3_projections_dfs_slates_by_date(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[DfsSlate], MlbV3ProjectionsDfsSlatesByDateErrorBody]:
+    ) -> ApiResult[list[DfsSlateMlbApi], MlbV3ProjectionsDfsSlatesByDateErrorBody]:
         """Returns DFS Slates which have not yet started for which we have DFS projections.
 
         Args:
@@ -519,14 +528,14 @@ class MlbV3ProjectionsWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
             url_template=self._server.default("/v3/mlb/projections/{format}/DfsSlatesByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[DfsSlate]],
+            decoder=json_decoder[list[DfsSlateMlbApi]],
             error_mapper=mlb_v3_projections_dfs_slates_by_date_error_mapper,
             request_options=request_options,
         )
 
     def mlb_v3_projections_player_details_by_injured(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Player2], MlbV3ProjectionsPlayerDetailsByInjuredErrorBody]:
+    ) -> ApiResult[list[PlayerMlbApi], MlbV3ProjectionsPlayerDetailsByInjuredErrorBody]:
         """This endpoint provides all currently injured MLB players, along with injury details.
 
         Args:
@@ -541,14 +550,14 @@ class MlbV3ProjectionsWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
             url_template=self._server.default("/v3/mlb/projections/{format}/InjuredPlayers"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Player2]],
+            decoder=json_decoder[list[PlayerMlbApi]],
             error_mapper=mlb_v3_projections_player_details_by_injured_error_mapper,
             request_options=request_options,
         )
 
     def mlb_v3_projections_projected_player_game_stats_by_date(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerGameProjection2], MlbV3ProjectionsProjectedPlayerGameStatsByDateErrorBody]:
+    ) -> ApiResult[list[PlayerGameProjectionMlbApi], MlbV3ProjectionsProjectedPlayerGameStatsByDateErrorBody]:
         """SportsDataIO's proprietary projections, including DFS salary information and injuries, for fantasy players,
         called by date.
 
@@ -565,14 +574,14 @@ class MlbV3ProjectionsWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
             url_template=self._server.default("/v3/mlb/projections/{format}/PlayerGameProjectionStatsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[PlayerGameProjection2]],
+            decoder=json_decoder[list[PlayerGameProjectionMlbApi]],
             error_mapper=mlb_v3_projections_projected_player_game_stats_by_date_error_mapper,
             request_options=request_options,
         )
 
     def mlb_v3_projections_projected_player_season_stats_with_adp(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerSeasonProjection2], MlbV3ProjectionsProjectedPlayerSeasonStatsWithAdpErrorBody]:
+    ) -> ApiResult[list[PlayerSeasonProjectionMlbApi], MlbV3ProjectionsProjectedPlayerSeasonStatsWithAdpErrorBody]:
         """SportsDataIO's proprietary projections, including average draft position, for all active players for the
         season.
 
@@ -589,14 +598,14 @@ class MlbV3ProjectionsWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
             url_template=self._server.default("/v3/mlb/projections/{format}/PlayerSeasonProjectionStats/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[PlayerSeasonProjection2]],
+            decoder=json_decoder[list[PlayerSeasonProjectionMlbApi]],
             error_mapper=mlb_v3_projections_projected_player_season_stats_with_adp_error_mapper,
             request_options=request_options,
         )
 
     def mlb_v3_projections_starting_lineups_by_date(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[StartingLineups1], MlbV3ProjectionsStartingLineupsByDateErrorBody]:
+    ) -> ApiResult[list[StartingLineupsMlbApi], MlbV3ProjectionsStartingLineupsByDateErrorBody]:
         """Returns both projected and confirmed starting lineups for all games on a given date.
 
         Args:
@@ -612,7 +621,7 @@ class MlbV3ProjectionsWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
             url_template=self._server.default("/v3/mlb/projections/{format}/StartingLineupsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[StartingLineups1]],
+            decoder=json_decoder[list[StartingLineupsMlbApi]],
             error_mapper=mlb_v3_projections_starting_lineups_by_date_error_mapper,
             request_options=request_options,
         )
@@ -620,8 +629,8 @@ class MlbV3ProjectionsWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
 
 class AsyncMlbV3ProjectionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def mlb_v3_projections_depth_charts(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[TeamDepthChart1], MlbV3ProjectionsDepthChartsErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[TeamDepthChartMlbApi], MlbV3ProjectionsDepthChartsErrorBody]:
         """Returns Depth Charts for all active MLB teams.
 
         Args:
@@ -636,14 +645,18 @@ class AsyncMlbV3ProjectionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             url_template=self._server.default("/v3/mlb/projections/{format}/DepthCharts"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[TeamDepthChart1]],
+            decoder=async_json_decoder[list[TeamDepthChartMlbApi]],
             error_mapper=mlb_v3_projections_depth_charts_error_mapper,
             request_options=request_options,
         )
 
     async def mlb_v3_projections_dfs_slate_ownership_projections_by_slate(
-        self, slate_id: int, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[DfsSlateWithOwnershipProjection, MlbV3ProjectionsDfsSlateOwnershipProjectionsBySlateErrorBody]:
+        self,
+        slate_id: int,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[DfsSlateWithOwnershipProjectionMlbApi, MlbV3ProjectionsDfsSlateOwnershipProjectionsBySlateErrorBody]:
         """Slate Ownership Projections for a specific slate. Projections are for Guaranteed Prize Pool (GPP) format
         ownership. Will return an empty list if the slate is not yet projected or not a slate we have projections for.
 
@@ -663,15 +676,15 @@ class AsyncMlbV3ProjectionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             ),
             path_params=[param[FormatOrStr]("format", format_), param[int]("slateId", slate_id)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[DfsSlateWithOwnershipProjection],
+            decoder=async_json_decoder[DfsSlateWithOwnershipProjectionMlbApi],
             error_mapper=mlb_v3_projections_dfs_slate_ownership_projections_by_slate_error_mapper,
             request_options=request_options,
         )
 
     async def mlb_v3_projections_dfs_slate_ownership_projections_upcoming(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[
-        list[DfsSlateWithOwnershipProjection], MlbV3ProjectionsDfsSlateOwnershipProjectionsUpcomingErrorBody
+        list[DfsSlateWithOwnershipProjectionMlbApi], MlbV3ProjectionsDfsSlateOwnershipProjectionsUpcomingErrorBody
     ]:
         """Returns DFS Slates which have not yet started for which we have DFS Ownership projections.
 
@@ -687,14 +700,14 @@ class AsyncMlbV3ProjectionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             url_template=self._server.default("/v3/mlb/projections/{format}/UpcomingDfsSlateOwnershipProjections"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[DfsSlateWithOwnershipProjection]],
+            decoder=async_json_decoder[list[DfsSlateWithOwnershipProjectionMlbApi]],
             error_mapper=mlb_v3_projections_dfs_slate_ownership_projections_upcoming_error_mapper,
             request_options=request_options,
         )
 
     async def mlb_v3_projections_dfs_slates_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[DfsSlate], MlbV3ProjectionsDfsSlatesByDateErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[DfsSlateMlbApi], MlbV3ProjectionsDfsSlatesByDateErrorBody]:
         """Returns DFS Slates which have not yet started for which we have DFS projections.
 
         Args:
@@ -710,14 +723,14 @@ class AsyncMlbV3ProjectionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             url_template=self._server.default("/v3/mlb/projections/{format}/DfsSlatesByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[DfsSlate]],
+            decoder=async_json_decoder[list[DfsSlateMlbApi]],
             error_mapper=mlb_v3_projections_dfs_slates_by_date_error_mapper,
             request_options=request_options,
         )
 
     async def mlb_v3_projections_player_details_by_injured(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Player2], MlbV3ProjectionsPlayerDetailsByInjuredErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[PlayerMlbApi], MlbV3ProjectionsPlayerDetailsByInjuredErrorBody]:
         """This endpoint provides all currently injured MLB players, along with injury details.
 
         Args:
@@ -732,14 +745,14 @@ class AsyncMlbV3ProjectionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             url_template=self._server.default("/v3/mlb/projections/{format}/InjuredPlayers"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Player2]],
+            decoder=async_json_decoder[list[PlayerMlbApi]],
             error_mapper=mlb_v3_projections_player_details_by_injured_error_mapper,
             request_options=request_options,
         )
 
     async def mlb_v3_projections_projected_player_game_stats_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerGameProjection2], MlbV3ProjectionsProjectedPlayerGameStatsByDateErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[PlayerGameProjectionMlbApi], MlbV3ProjectionsProjectedPlayerGameStatsByDateErrorBody]:
         """SportsDataIO's proprietary projections, including DFS salary information and injuries, for fantasy players,
         called by date.
 
@@ -756,14 +769,18 @@ class AsyncMlbV3ProjectionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             url_template=self._server.default("/v3/mlb/projections/{format}/PlayerGameProjectionStatsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[PlayerGameProjection2]],
+            decoder=async_json_decoder[list[PlayerGameProjectionMlbApi]],
             error_mapper=mlb_v3_projections_projected_player_game_stats_by_date_error_mapper,
             request_options=request_options,
         )
 
     async def mlb_v3_projections_projected_player_season_stats_with_adp(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerSeasonProjection2], MlbV3ProjectionsProjectedPlayerSeasonStatsWithAdpErrorBody]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[PlayerSeasonProjectionMlbApi], MlbV3ProjectionsProjectedPlayerSeasonStatsWithAdpErrorBody]:
         """SportsDataIO's proprietary projections, including average draft position, for all active players for the
         season.
 
@@ -780,14 +797,14 @@ class AsyncMlbV3ProjectionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             url_template=self._server.default("/v3/mlb/projections/{format}/PlayerSeasonProjectionStats/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[PlayerSeasonProjection2]],
+            decoder=async_json_decoder[list[PlayerSeasonProjectionMlbApi]],
             error_mapper=mlb_v3_projections_projected_player_season_stats_with_adp_error_mapper,
             request_options=request_options,
         )
 
     async def mlb_v3_projections_starting_lineups_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[StartingLineups1], MlbV3ProjectionsStartingLineupsByDateErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[StartingLineupsMlbApi], MlbV3ProjectionsStartingLineupsByDateErrorBody]:
         """Returns both projected and confirmed starting lineups for all games on a given date.
 
         Args:
@@ -803,7 +820,7 @@ class AsyncMlbV3ProjectionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
             url_template=self._server.default("/v3/mlb/projections/{format}/StartingLineupsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[StartingLineups1]],
+            decoder=async_json_decoder[list[StartingLineupsMlbApi]],
             error_mapper=mlb_v3_projections_starting_lineups_by_date_error_mapper,
             request_options=request_options,
         )

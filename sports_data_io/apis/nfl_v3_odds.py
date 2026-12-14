@@ -6,6 +6,7 @@ from ..core import (
     ApiResult,
     AsyncAnySchemes,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -1227,7 +1228,7 @@ class AsyncNflV3Odds:
         self._with_raw_response = AsyncNflV3OddsWithRawResponse(client, server, auth)
 
     async def nfl_v3_odds_betting_events_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> list[BettingEvent]:
         """The list of current BettingEvents for the given date, from which Betting Market data can be gathered via the
         Betting Markets by Event endpoint, for all available Betting Market types (e.g. Player Props, Team Props.)
@@ -1250,7 +1251,11 @@ class AsyncNflV3Odds:
         )
 
     async def nfl_v3_odds_betting_events_by_season(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[BettingEvent]:
         """The list of current BettingEvents for the given season, from which Betting Market data can be gathered via
         the Betting Markets by Event endpoint, for all available Betting Market types (e.g. Player Props, Team Props.)
@@ -1273,7 +1278,11 @@ class AsyncNflV3Odds:
         )
 
     async def nfl_v3_odds_betting_futures_by_season(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[BettingEvent]:
         """Returns available Futures markets for the given season. Does not include line movement.
 
@@ -1301,7 +1310,7 @@ class AsyncNflV3Odds:
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[BettingEvent]:
         """Returns available Futures markets for the given season. Does not include line movement. A Sportsbook Group
         must be specified as a URL parameter.
@@ -1326,7 +1335,11 @@ class AsyncNflV3Odds:
         )
 
     async def nfl_v3_odds_betting_market(
-        self, market_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        market_id: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BettingMarket:
         """Returns full line movement for a given BettingMarket. Due to the sheer size of the output and the level of
         detail, it is intended for historical data purposes and not for the most up-to-the-second lines.
@@ -1354,7 +1367,7 @@ class AsyncNflV3Odds:
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BettingMarket:
         """Returns full line movement for a given BettingMarket. Due to the sheer size of the output and the level of
         detail, it is intended for historical data purposes and not for the most up-to-the-second lines.<br><br>A
@@ -1384,7 +1397,7 @@ class AsyncNflV3Odds:
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[BettingMarket]:
         """Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given
         BettingEventID.
@@ -1425,7 +1438,7 @@ class AsyncNflV3Odds:
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[BettingMarket]:
         """Returns the markets and available outcomes for a given BettingEventID. A Sportsbook Group must be specified
         as a URL parameter.
@@ -1466,7 +1479,7 @@ class AsyncNflV3Odds:
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[BettingMarket]:
         """Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given
         GameID.
@@ -1507,7 +1520,7 @@ class AsyncNflV3Odds:
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[BettingMarket]:
         """Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given
         GameID. A Sportsbook Group must be specified as a URL parameter.
@@ -1548,7 +1561,7 @@ class AsyncNflV3Odds:
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[BettingMarket]:
         """Returns Markets and available outcomes for a given event and market type requested. A lighter call than by
         BettingEventID as it only includes markets tagged with the specific MarketType, a full list of which is
@@ -1594,7 +1607,7 @@ class AsyncNflV3Odds:
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[BettingMarket]:
         """Returns Markets and available outcomes for a given event and market type requested. A lighter call than by
         BettingEventID as it only includes markets tagged with the specific MarketType, a full list of which is
@@ -1640,7 +1653,7 @@ class AsyncNflV3Odds:
         )
 
     async def nfl_v3_odds_betting_metadata(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> BettingEntityMetadataCollection:
         """Returns the list of MarketTypes, BetTypes, PeriodTypes, OutcomeTypes, and ResultTypes to map the IDs to
         descriptive names. Also includes a list of the MarketType, BetType & PeriodType combinations which we will have
@@ -1666,7 +1679,7 @@ class AsyncNflV3Odds:
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[BettingMarket]:
         """This works in the same way as Betting Markets by Market Type but is prefiltered to the Player Props type
         only. Ideal if your application will only ever require Player Props, but if you also want Team Props etc. it is
@@ -1707,7 +1720,7 @@ class AsyncNflV3Odds:
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[BettingMarket]:
         """This works in the same way as Betting Markets by Market Type but is prefiltered to the Player Props type
         only. Ideal if your application will only ever require Player Props, but if you also want Team Props etc. it is
@@ -1743,7 +1756,11 @@ class AsyncNflV3Odds:
         )
 
     async def nfl_v3_odds_betting_results_by_market(
-        self, market_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        market_id: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BettingMarketResult:
         """Provide a market ID that supports resulting (i.e. has a ResultType) and this endpoint will return a result:
         for markets with a ResultType, each line will be graded and it will be determined whether the bet would have won
@@ -1772,7 +1789,7 @@ class AsyncNflV3Odds:
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BettingMarketResult:
         """Provide a market ID that supports resulting (i.e. has a ResultType) and this endpoint will return a result:
         for markets with a ResultType, each line will be graded and it will be determined whether the bet would have won
@@ -1797,7 +1814,11 @@ class AsyncNflV3Odds:
         )
 
     async def nfl_v3_odds_betting_splits_by_betting_market(
-        self, market_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        market_id: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> BettingMarketSplit:
         """List of Money and Bet Percentage splits for each outcome type available in this market. This specific
         endpoint will return the movement from this market as well as the most recent.
@@ -1821,7 +1842,11 @@ class AsyncNflV3Odds:
         )
 
     async def nfl_v3_odds_betting_splits_by_game(
-        self, score_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        score_id: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> GameBettingSplit:
         """List of Money and Bet Percentage splits for each market and their respective outcome types available in this
         game. This specific endpoint will return current splits for each available market and no line movement.
@@ -1849,7 +1874,7 @@ class AsyncNflV3Odds:
         opponent: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> MatchupTrends:
         """Returns trends data for a given pairing of teams. Will return data even if the teams are not set to play this
         season. Intended for use on a specific game, though it will work for other comparisons if applicable.
@@ -1873,7 +1898,7 @@ class AsyncNflV3Odds:
         )
 
     async def nfl_v3_odds_betting_trends_by_team(
-        self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> TeamTrends:
         """Describes recent team trends and performance against betting data in recent sets of games.
 
@@ -1900,7 +1925,7 @@ class AsyncNflV3Odds:
         week: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[GameInfo]:
         """Returns in-play game odds (spread, moneyline, total) for games in a given week and season. Only returns the
         most recently seen odds, not inclusive of line movement. As this is in-game, it will only return results while
@@ -1932,7 +1957,7 @@ class AsyncNflV3Odds:
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[GameInfo]:
         """Returns in-play game odds (spread, moneyline, total) for games in a given week and season. Only returns the
         most recently seen odds, not inclusive of line movement. As this is in-game, it will only return results while
@@ -1959,7 +1984,11 @@ class AsyncNflV3Odds:
         )
 
     async def nfl_v3_odds_in_game_odds_line_movement(
-        self, scoreid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        scoreid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[GameInfo]:
         """Returns in-play game odds (spread, moneyline, total) for games in a given week and season. Returns the full
         line movement for the given game. This endpoint has a longer cache as it is meant for historical data/line
@@ -1989,7 +2018,7 @@ class AsyncNflV3Odds:
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[GameInfo]:
         """Returns in-play game odds (spread, moneyline, total) for games in a given week and season. Returns the full
         line movement for the given game. This endpoint has a longer cache as it is meant for historical data/line
@@ -2020,7 +2049,7 @@ class AsyncNflV3Odds:
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[GameInfoResult]:
         """Provides in-play odds line movement data for a given game. This means odds for games which are in-progress.
         Serves full line movement and is intended for showing the trend over a game rather than the most up-to-the
@@ -2051,7 +2080,7 @@ class AsyncNflV3Odds:
         week: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[GameInfo]:
         """Returns the non-full-game odds (spread, moneyline, total) for games in a given week and season. Non-full-game
         means 1st-half or 1st-quarter, for example, rather than full game. Only returns the most recently seen odds, not
@@ -2077,7 +2106,11 @@ class AsyncNflV3Odds:
         )
 
     async def nfl_v3_odds_period_game_odds_line_movement(
-        self, scoreid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        scoreid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[GameInfo]:
         """Returns the non-full-game odds (spread, moneyline, total) for games in a given week and season. Non-full-game
         means 1st-half or 1st-quarter, for example, rather than full game. Only returns the most recently seen odds, not
@@ -2108,7 +2141,7 @@ class AsyncNflV3Odds:
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[GameInfo]:
         """Returns the full-game and non-full-game odds (spread, moneyline, total) for games in a given week and season.
         Only returns the most recently seen odds, not inclusive of line movement. A Sportsbook Group must be specified
@@ -2140,7 +2173,7 @@ class AsyncNflV3Odds:
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[GameInfo]:
         """Returns the game odds (for games in a given week and season. In this endpoint both full-game and partial-game
         odds are included. Returns the full line movement for the given game. This endpoint has a longer cache as it is
@@ -2172,7 +2205,7 @@ class AsyncNflV3Odds:
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[GameInfoResult]:
         """Returns the game odds ( for games in a given week and season. In this endpoint both full-game and
         partial-game odds are included.<br><br>This also includes Resulting: for markets with a ResultType, each line
@@ -2205,7 +2238,7 @@ class AsyncNflV3Odds:
         week: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[GameInfo]:
         """Returns the full-game core odds for games in a given week & season. This means moneyline, spread, and total.
         Only returns the most recently seen odds, not-including line movement.
@@ -2230,7 +2263,11 @@ class AsyncNflV3Odds:
         )
 
     async def nfl_v3_odds_pre_game_odds_line_movement(
-        self, scoreid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        scoreid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[GameInfo]:
         """Returns the full-game core odds for a given ScoreID. This means moneyline, spread, and total. Only returns
         the most recently seen odds, not-including line movement. This endpoint has a longer cache as it is meant for
@@ -2255,7 +2292,7 @@ class AsyncNflV3Odds:
         )
 
     async def nfl_v3_odds_sportsbooks_active(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> list[Sportsbook]:
         """Returns a list for mapping SportsbookID to the Sportsbook name.
 
@@ -2993,7 +3030,9 @@ class NflV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             http_method="GET",
             url_template=self._server.default("/v3/nfl/odds/{format}/MatchupTrends/{team}/{opponent}"),
             path_params=[
-                param[FormatOrStr]("format", format_), param[str]("team", team), param[str]("opponent", opponent)
+                param[FormatOrStr]("format", format_),
+                param[str]("team", team),
+                param[str]("opponent", opponent),
             ],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
             decoder=json_decoder[MatchupTrends],
@@ -3459,7 +3498,7 @@ class NflV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
 
 class AsyncNflV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def nfl_v3_odds_betting_events_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[list[BettingEvent], NflV3OddsBettingEventsByDateErrorBody]:
         """The list of current BettingEvents for the given date, from which Betting Market data can be gathered via the
         Betting Markets by Event endpoint, for all available Betting Market types (e.g. Player Props, Team Props.)
@@ -3483,7 +3522,11 @@ class AsyncNflV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         )
 
     async def nfl_v3_odds_betting_events_by_season(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[BettingEvent], NflV3OddsBettingEventsBySeasonErrorBody]:
         """The list of current BettingEvents for the given season, from which Betting Market data can be gathered via
         the Betting Markets by Event endpoint, for all available Betting Market types (e.g. Player Props, Team Props.)
@@ -3507,7 +3550,11 @@ class AsyncNflV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         )
 
     async def nfl_v3_odds_betting_futures_by_season(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[BettingEvent], NflV3OddsBettingFuturesBySeasonErrorBody]:
         """Returns available Futures markets for the given season. Does not include line movement.
 
@@ -3536,7 +3583,7 @@ class AsyncNflV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[BettingEvent], NflV3OddsBettingFuturesBySeasonSportsbookGroupErrorBody]:
         """Returns available Futures markets for the given season. Does not include line movement. A Sportsbook Group
         must be specified as a URL parameter.
@@ -3568,7 +3615,11 @@ class AsyncNflV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         )
 
     async def nfl_v3_odds_betting_market(
-        self, market_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        market_id: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BettingMarket, NflV3OddsBettingMarketErrorBody]:
         """Returns full line movement for a given BettingMarket. Due to the sheer size of the output and the level of
         detail, it is intended for historical data purposes and not for the most up-to-the-second lines.
@@ -3597,7 +3648,7 @@ class AsyncNflV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BettingMarket, NflV3OddsBettingMarketSportsbookGroupErrorBody]:
         """Returns full line movement for a given BettingMarket. Due to the sheer size of the output and the level of
         detail, it is intended for historical data purposes and not for the most up-to-the-second lines.<br><br>A
@@ -3632,7 +3683,7 @@ class AsyncNflV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[BettingMarket], NflV3OddsBettingMarketsByEventErrorBody]:
         """Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given
         BettingEventID.
@@ -3675,7 +3726,7 @@ class AsyncNflV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[BettingMarket], NflV3OddsBettingMarketsByEventSportsbookGroupErrorBody]:
         """Returns the markets and available outcomes for a given BettingEventID. A Sportsbook Group must be specified
         as a URL parameter.
@@ -3724,7 +3775,7 @@ class AsyncNflV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[BettingMarket], NflV3OddsBettingMarketsByGameErrorBody]:
         """Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given
         GameID.
@@ -3767,7 +3818,7 @@ class AsyncNflV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[BettingMarket], NflV3OddsBettingMarketsByGameSportsbookGroupErrorBody]:
         """Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given
         GameID. A Sportsbook Group must be specified as a URL parameter.
@@ -3816,7 +3867,7 @@ class AsyncNflV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[BettingMarket], NflV3OddsBettingMarketsByMarketTypeErrorBody]:
         """Returns Markets and available outcomes for a given event and market type requested. A lighter call than by
         BettingEventID as it only includes markets tagged with the specific MarketType, a full list of which is
@@ -3870,7 +3921,7 @@ class AsyncNflV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[BettingMarket], NflV3OddsBettingMarketsByMarketTypeSportsbookGroupErrorBody]:
         """Returns Markets and available outcomes for a given event and market type requested. A lighter call than by
         BettingEventID as it only includes markets tagged with the specific MarketType, a full list of which is
@@ -3920,7 +3971,7 @@ class AsyncNflV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         )
 
     async def nfl_v3_odds_betting_metadata(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[BettingEntityMetadataCollection, NflV3OddsBettingMetadataErrorBody]:
         """Returns the list of MarketTypes, BetTypes, PeriodTypes, OutcomeTypes, and ResultTypes to map the IDs to
         descriptive names. Also includes a list of the MarketType, BetType & PeriodType combinations which we will have
@@ -3949,7 +4000,7 @@ class AsyncNflV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[BettingMarket], NflV3OddsBettingPlayerPropsByGameErrorBody]:
         """This works in the same way as Betting Markets by Market Type but is prefiltered to the Player Props type
         only. Ideal if your application will only ever require Player Props, but if you also want Team Props etc. it is
@@ -3992,7 +4043,7 @@ class AsyncNflV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[BettingMarket], NflV3OddsBettingPlayerPropsByGameSportsbookGroupErrorBody]:
         """This works in the same way as Betting Markets by Market Type but is prefiltered to the Player Props type
         only. Ideal if your application will only ever require Player Props, but if you also want Team Props etc. it is
@@ -4036,7 +4087,11 @@ class AsyncNflV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         )
 
     async def nfl_v3_odds_betting_results_by_market(
-        self, market_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        market_id: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BettingMarketResult, NflV3OddsBettingResultsByMarketErrorBody]:
         """Provide a market ID that supports resulting (i.e. has a ResultType) and this endpoint will return a result:
         for markets with a ResultType, each line will be graded and it will be determined whether the bet would have won
@@ -4066,7 +4121,7 @@ class AsyncNflV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BettingMarketResult, NflV3OddsBettingResultsByMarketSportsbookGroupErrorBody]:
         """Provide a market ID that supports resulting (i.e. has a ResultType) and this endpoint will return a result:
         for markets with a ResultType, each line will be graded and it will be determined whether the bet would have won
@@ -4098,7 +4153,11 @@ class AsyncNflV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         )
 
     async def nfl_v3_odds_betting_splits_by_betting_market(
-        self, market_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        market_id: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[BettingMarketSplit, NflV3OddsBettingSplitsByBettingMarketErrorBody]:
         """List of Money and Bet Percentage splits for each outcome type available in this market. This specific
         endpoint will return the movement from this market as well as the most recent.
@@ -4123,7 +4182,11 @@ class AsyncNflV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         )
 
     async def nfl_v3_odds_betting_splits_by_game(
-        self, score_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        score_id: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[GameBettingSplit, NflV3OddsBettingSplitsByGameErrorBody]:
         """List of Money and Bet Percentage splits for each market and their respective outcome types available in this
         game. This specific endpoint will return current splits for each available market and no line movement.
@@ -4152,7 +4215,7 @@ class AsyncNflV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         opponent: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[MatchupTrends, NflV3OddsBettingTrendsByMatchupErrorBody]:
         """Returns trends data for a given pairing of teams. Will return data even if the teams are not set to play this
         season. Intended for use on a specific game, though it will work for other comparisons if applicable.
@@ -4170,7 +4233,9 @@ class AsyncNflV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             http_method="GET",
             url_template=self._server.default("/v3/nfl/odds/{format}/MatchupTrends/{team}/{opponent}"),
             path_params=[
-                param[FormatOrStr]("format", format_), param[str]("team", team), param[str]("opponent", opponent)
+                param[FormatOrStr]("format", format_),
+                param[str]("team", team),
+                param[str]("opponent", opponent),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
             decoder=async_json_decoder[MatchupTrends],
@@ -4179,7 +4244,7 @@ class AsyncNflV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         )
 
     async def nfl_v3_odds_betting_trends_by_team(
-        self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[TeamTrends, NflV3OddsBettingTrendsByTeamErrorBody]:
         """Describes recent team trends and performance against betting data in recent sets of games.
 
@@ -4207,7 +4272,7 @@ class AsyncNflV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         week: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[GameInfo], NflV3OddsInGameOddsByWeekErrorBody]:
         """Returns in-play game odds (spread, moneyline, total) for games in a given week and season. Only returns the
         most recently seen odds, not inclusive of line movement. As this is in-game, it will only return results while
@@ -4240,7 +4305,7 @@ class AsyncNflV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[GameInfo], NflV3OddsInGameOddsByWeekSportsbookGroupErrorBody]:
         """Returns in-play game odds (spread, moneyline, total) for games in a given week and season. Only returns the
         most recently seen odds, not inclusive of line movement. As this is in-game, it will only return results while
@@ -4275,7 +4340,11 @@ class AsyncNflV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         )
 
     async def nfl_v3_odds_in_game_odds_line_movement(
-        self, scoreid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        scoreid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[GameInfo], NflV3OddsInGameOddsLineMovementErrorBody]:
         """Returns in-play game odds (spread, moneyline, total) for games in a given week and season. Returns the full
         line movement for the given game. This endpoint has a longer cache as it is meant for historical data/line
@@ -4306,7 +4375,7 @@ class AsyncNflV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[GameInfo], NflV3OddsInGameOddsLineMovementSportsbookGroupErrorBody]:
         """Returns in-play game odds (spread, moneyline, total) for games in a given week and season. Returns the full
         line movement for the given game. This endpoint has a longer cache as it is meant for historical data/line
@@ -4342,7 +4411,7 @@ class AsyncNflV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[GameInfoResult], NflV3OddsInGameOddsLineMovementWithResultingSportsbookGroupErrorBody]:
         """Provides in-play odds line movement data for a given game. This means odds for games which are in-progress.
         Serves full line movement and is intended for showing the trend over a game rather than the most up-to-the
@@ -4380,7 +4449,7 @@ class AsyncNflV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         week: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[GameInfo], NflV3OddsPeriodGameOddsByWeekErrorBody]:
         """Returns the non-full-game odds (spread, moneyline, total) for games in a given week and season. Non-full-game
         means 1st-half or 1st-quarter, for example, rather than full game. Only returns the most recently seen odds, not
@@ -4407,7 +4476,11 @@ class AsyncNflV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         )
 
     async def nfl_v3_odds_period_game_odds_line_movement(
-        self, scoreid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        scoreid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[GameInfo], NflV3OddsPeriodGameOddsLineMovementErrorBody]:
         """Returns the non-full-game odds (spread, moneyline, total) for games in a given week and season. Non-full-game
         means 1st-half or 1st-quarter, for example, rather than full game. Only returns the most recently seen odds, not
@@ -4439,7 +4512,7 @@ class AsyncNflV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[GameInfo], NflV3OddsPreGameAndPeriodGameOddsByWeekSportsbookGroupErrorBody]:
         """Returns the full-game and non-full-game odds (spread, moneyline, total) for games in a given week and season.
         Only returns the most recently seen odds, not inclusive of line movement. A Sportsbook Group must be specified
@@ -4479,7 +4552,7 @@ class AsyncNflV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[GameInfo], NflV3OddsPreGameAndPeriodGameOddsLineMovementSportsbookGroupErrorBody]:
         """Returns the game odds (for games in a given week and season. In this endpoint both full-game and partial-game
         odds are included. Returns the full line movement for the given game. This endpoint has a longer cache as it is
@@ -4518,7 +4591,7 @@ class AsyncNflV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         list[GameInfoResult], NflV3OddsPreGameAndPeriodGameOddsLineMovementWithResultingSportsbookGroupErrorBody
     ]:
@@ -4560,7 +4633,7 @@ class AsyncNflV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         week: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[GameInfo], NflV3OddsPreGameOddsByWeekErrorBody]:
         """Returns the full-game core odds for games in a given week & season. This means moneyline, spread, and total.
         Only returns the most recently seen odds, not-including line movement.
@@ -4586,7 +4659,11 @@ class AsyncNflV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         )
 
     async def nfl_v3_odds_pre_game_odds_line_movement(
-        self, scoreid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        scoreid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[GameInfo], NflV3OddsPreGameOddsLineMovementErrorBody]:
         """Returns the full-game core odds for a given ScoreID. This means moneyline, spread, and total. Only returns
         the most recently seen odds, not-including line movement. This endpoint has a longer cache as it is meant for
@@ -4612,7 +4689,7 @@ class AsyncNflV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         )
 
     async def nfl_v3_odds_sportsbooks_active(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[list[Sportsbook], NflV3OddsSportsbooksActiveErrorBody]:
         """Returns a list for mapping SportsbookID to the Sportsbook name.
 

@@ -6,6 +6,7 @@ from ..core import (
     ApiResult,
     AsyncAnySchemes,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -173,23 +174,23 @@ from ..errors.wnba_v3_scores_team_season_stats_error import (
     WnbaV3ScoresTeamSeasonStatsErrorBody,
     wnba_v3_scores_team_season_stats_error_mapper,
 )
-from ..models.betting_entity_metadata_collection import BettingEntityMetadataCollection
-from ..models.betting_event1 import BettingEvent1
-from ..models.betting_market import BettingMarket
-from ..models.box_score5 import BoxScore5
+from ..models.betting_entity_metadata_collection_wnba_api import BettingEntityMetadataCollectionWnbaApi
+from ..models.betting_event_wnba_api import BettingEventWnbaApi
+from ..models.betting_market_wnba_api import BettingMarketWnbaApi
+from ..models.box_score_wnba_api import BoxScoreWnbaApi
 from ..models.enums.format import Format, FormatOrStr
-from ..models.game10 import Game10
-from ..models.game_info6 import GameInfo6
-from ..models.player6 import Player6
-from ..models.player_season7 import PlayerSeason7
+from ..models.game_info_wnba_api import GameInfoWnbaApi
+from ..models.game_wnba_api import GameWnbaApi
+from ..models.player_season_wnba_api import PlayerSeasonWnbaApi
+from ..models.player_wnba_api import PlayerWnbaApi
 from ..models.schedules_basic import SchedulesBasic
-from ..models.score_basic6 import ScoreBasic6
-from ..models.season4 import Season4
-from ..models.sportsbook import Sportsbook
-from ..models.stadium6 import Stadium6
-from ..models.team6 import Team6
-from ..models.team_game6 import TeamGame6
-from ..models.team_season6 import TeamSeason6
+from ..models.score_basic_wnba_api import ScoreBasicWnbaApi
+from ..models.season_wnba_api import SeasonWnbaApi
+from ..models.sportsbook_wnba_api import SportsbookWnbaApi
+from ..models.stadium_wnba_api import StadiumWnbaApi
+from ..models.team_game_wnba_api import TeamGameWnbaApi
+from ..models.team_season_wnba_api import TeamSeasonWnbaApi
+from ..models.team_wnba_api import TeamWnbaApi
 from ..server.server import Server
 
 
@@ -220,7 +221,7 @@ class WnbaV3Scores:
 
     def wnba_v3_scores_betting_events_by_date(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[BettingEvent1]:
+    ) -> list[BettingEventWnbaApi]:
         """The list of current BettingEvents for the given date. Events in this include market information but no
         outcomes will be included here. Intended to allow both visibility to Events in order to match up Events -> Games
         via the included GameID (where applicable) as well as provide a list of MarketIDs which are included in the
@@ -245,7 +246,7 @@ class WnbaV3Scores:
 
     def wnba_v3_scores_betting_events_by_season(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[BettingEvent1]:
+    ) -> list[BettingEventWnbaApi]:
         """Returns the full list of BetttingEvents for the given season. Intended for those who need to tie
         BettingEventIDs to GameIDs.
 
@@ -268,7 +269,7 @@ class WnbaV3Scores:
 
     def wnba_v3_scores_betting_futures_by_season(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[BettingEvent1]:
+    ) -> list[BettingEventWnbaApi]:
         """Returns available Futures outcomes for the given season. Does not include line movement.
 
         Args:
@@ -295,7 +296,7 @@ class WnbaV3Scores:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingEvent1]:
+    ) -> list[BettingEventWnbaApi]:
         """Returns available Futures markets for the given season. Does not include line movement. A Sportsbook Group
         must be specified as a URL parameter.
 
@@ -319,7 +320,7 @@ class WnbaV3Scores:
 
     def wnba_v3_scores_betting_market(
         self, market_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> BettingMarket:
+    ) -> BettingMarketWnbaApi:
         """Returns full line movement for a given BettingMarket. Due to the sheer size of the output and the level of
         detail, it is intended for historical data purposes and not for the most up-to-the-second lines.
 
@@ -348,7 +349,7 @@ class WnbaV3Scores:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> BettingMarket:
+    ) -> BettingMarketWnbaApi:
         """Returns full line movement for a given BettingMarket. Due to the sheer size of the output and the level of
         detail, it is intended for historical data purposes and not for the most up-to-the-second lines. A Sportsbook
         Group must be specified as a URL parameter.
@@ -374,7 +375,7 @@ class WnbaV3Scores:
 
     def wnba_v3_scores_betting_markets_by_event(
         self, event_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[BettingMarket]:
+    ) -> list[BettingMarketWnbaApi]:
         """Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given
         BettingEventID.
 
@@ -403,7 +404,7 @@ class WnbaV3Scores:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket]:
+    ) -> list[BettingMarketWnbaApi]:
         """Returns the markets and available outcomes for a given BettingEventID.
 
         Args:
@@ -427,7 +428,7 @@ class WnbaV3Scores:
 
     def wnba_v3_scores_betting_markets_by_game(
         self, game_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[BettingMarket]:
+    ) -> list[BettingMarketWnbaApi]:
         """Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given
         GameID.
 
@@ -456,7 +457,7 @@ class WnbaV3Scores:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket]:
+    ) -> list[BettingMarketWnbaApi]:
         """Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given
         GameID. A Sportsbook Group must be specified as a URL parameter.
 
@@ -486,7 +487,7 @@ class WnbaV3Scores:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket]:
+    ) -> list[BettingMarketWnbaApi]:
         """Returns Markets and available outcomes for a given event and market type requested. A lighter call than by
         BettingEventID as it only includes markets tagged with the specific MarketType, a full list of which is
         available for each sport in its Betting Metadata endpoint.
@@ -520,7 +521,7 @@ class WnbaV3Scores:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket]:
+    ) -> list[BettingMarketWnbaApi]:
         """Returns Markets and available outcomes for a given event and market type requested. A lighter call than by
         BettingEventID as it only includes markets tagged with the specific MarketType, a full list of which is
         available for each sport in its Betting Metadata endpoint. A Sportsbook Group must be specified as a URL
@@ -550,7 +551,7 @@ class WnbaV3Scores:
 
     def wnba_v3_scores_betting_metadata(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> BettingEntityMetadataCollection:
+    ) -> BettingEntityMetadataCollectionWnbaApi:
         """Returns the list of MarketTypes, BetTypes, PeriodTypes, OutcomeTypes, and ResultTypes to map the IDs to
         descriptive names.
 
@@ -570,7 +571,7 @@ class WnbaV3Scores:
 
     def wnba_v3_scores_betting_player_props_by_game(
         self, game_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[BettingMarket]:
+    ) -> list[BettingMarketWnbaApi]:
         """This works in the same way as Betting Markets by Market Type but is prefiltered to the Player Props type
         only. Ideal if your application will only ever require Player Props, but if you also want Team Props etc. it is
         recommended to use the by Market Type endpoint.
@@ -599,7 +600,7 @@ class WnbaV3Scores:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket]:
+    ) -> list[BettingMarketWnbaApi]:
         """This works in the same way as Betting Markets by Market Type but is prefiltered to the Player Props type
         only. Ideal if your application will only ever require Player Props, but if you also want Team Props etc. it is
         recommended to use the by Market Type endpoint. A Sportsbook Group must be specified as a URL parameter.
@@ -624,7 +625,7 @@ class WnbaV3Scores:
 
     def wnba_v3_scores_box_score_final(
         self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> BoxScore5:
+    ) -> BoxScoreWnbaApi:
         """Full statistical information for a specified game, down to the team and player stat level, delivered after
         the game is complete.
 
@@ -648,7 +649,7 @@ class WnbaV3Scores:
 
     def wnba_v3_scores_box_score_live_final(
         self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> BoxScore5:
+    ) -> BoxScoreWnbaApi:
         """Full statistical information for a specified game, down to the team and player stat level, delivered live
         during the game, called per individual game.
 
@@ -672,7 +673,7 @@ class WnbaV3Scores:
 
     def wnba_v3_scores_box_scores_by_date_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[BoxScore5]:
+    ) -> list[BoxScoreWnbaApi]:
         """Full statistical information for a specified date for each game that took place, down to the team and player
         stat level, delivered after the game is complete.
 
@@ -695,7 +696,7 @@ class WnbaV3Scores:
 
     def wnba_v3_scores_box_scores_by_date_live_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[BoxScore5]:
+    ) -> list[BoxScoreWnbaApi]:
         """Full statistical information for a specified game, down to the team and player stat level, delivered live
         during the games, called for all games on a given date.
 
@@ -718,7 +719,7 @@ class WnbaV3Scores:
 
     def wnba_v3_scores_games_by_date_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Game10]:
+    ) -> list[GameWnbaApi]:
         """Full scores and gameday info, as well as all of the quarter scores and full-time score, delivered as the game
         ends.
 
@@ -741,7 +742,7 @@ class WnbaV3Scores:
 
     def wnba_v3_scores_games_by_date_live_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Game10]:
+    ) -> list[GameWnbaApi]:
         """Full scores and gameday info delivered live and post-game. Live data includes half and score info. Gameday
         info includes TV channel etc
 
@@ -764,7 +765,7 @@ class WnbaV3Scores:
 
     def wnba_v3_scores_games_basic_by_date_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[ScoreBasic6]:
+    ) -> list[ScoreBasicWnbaApi]:
         """A slimmed-down score endpoint, giving just the quarter scores and final score, for simple applications.
 
         Args:
@@ -786,7 +787,7 @@ class WnbaV3Scores:
 
     def wnba_v3_scores_games_basic_by_date_live_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[ScoreBasic6]:
+    ) -> list[ScoreBasicWnbaApi]:
         """A slimmed-down score endpoint, giving just the quarter scores and full gane score, for simple applications,
         updated live.
 
@@ -809,7 +810,7 @@ class WnbaV3Scores:
 
     def wnba_v3_scores_player_details_by_active(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Player6]:
+    ) -> list[PlayerWnbaApi]:
         """Full player bio and details, including injury notes, for all active players.
 
         Args:
@@ -830,7 +831,7 @@ class WnbaV3Scores:
 
     def wnba_v3_scores_player_details_by_team(
         self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Player6]:
+    ) -> list[PlayerWnbaApi]:
         """Full player bio and details, including injury notes, for all available players by team.
 
         Args:
@@ -852,7 +853,7 @@ class WnbaV3Scores:
 
     def wnba_v3_scores_player_season_stats(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerSeason7]:
+    ) -> list[PlayerSeasonWnbaApi]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for all players for a
         given season.
 
@@ -880,7 +881,7 @@ class WnbaV3Scores:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[PlayerSeason7]:
+    ) -> list[PlayerSeasonWnbaApi]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for all players for a
         given season on a given team.
 
@@ -904,7 +905,7 @@ class WnbaV3Scores:
 
     def wnba_v3_scores_pre_game_odds_by_date(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[GameInfo6]:
+    ) -> list[GameInfoWnbaApi]:
         """Returns full game odds (spread, moneyline, total) for games on a given date. Only returns the most recently
         seen odds, not inclusive of line movement.
 
@@ -927,7 +928,7 @@ class WnbaV3Scores:
 
     def wnba_v3_scores_pre_game_odds_line_movement(
         self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[GameInfo6]:
+    ) -> list[GameInfoWnbaApi]:
         """Returns the full-game odds (spread, moneyline, total) for games on a given date. Returns the full line
         movement for the given game. This endpoint has a longer cache as it is meant for historical data/line movement
         rather than the most up to the second line.
@@ -951,7 +952,7 @@ class WnbaV3Scores:
 
     def wnba_v3_scores_schedules(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Game10]:
+    ) -> list[GameWnbaApi]:
         """Home and away teams, date and time, season type and week etc. are included. Also includes gameday
         information. This includes full stadium information (capacity, lat/long, surface etc.), top-line betting
         information (spread, moneyline, total), and broadcast information.
@@ -999,7 +1000,7 @@ class WnbaV3Scores:
 
     def wnba_v3_scores_season_current(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> Season4:
+    ) -> SeasonWnbaApi:
         """Year of the current season. This value changes at the start of the new league year. For leagues that run over
         two years, this is the year the season starts, not ends.
 
@@ -1019,7 +1020,7 @@ class WnbaV3Scores:
 
     def wnba_v3_scores_sportsbooks_by_active(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Sportsbook]:
+    ) -> list[SportsbookWnbaApi]:
         """A list of all available sportsbooks with their associated unique IDs.
 
         Args:
@@ -1040,7 +1041,7 @@ class WnbaV3Scores:
 
     def wnba_v3_scores_stadiums(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Stadium6]:
+    ) -> list[StadiumWnbaApi]:
         """Returns all stadiums in the league with capacity, surface, latitude/longitude, city and state (and where
         applicable country.)
 
@@ -1078,7 +1079,7 @@ class WnbaV3Scores:
 
     def wnba_v3_scores_team_game_stats_by_date_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[TeamGame6]:
+    ) -> list[TeamGameWnbaApi]:
         """Returns the box score statistical record team-wide (aggregated from all players) for a games on a given date,
         delivered as each game concludes.
 
@@ -1101,7 +1102,7 @@ class WnbaV3Scores:
 
     def wnba_v3_scores_team_game_stats_by_date_live_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[TeamGame6]:
+    ) -> list[TeamGameWnbaApi]:
         """Returns the box score statistical record team-wide (aggregated from all players) for all games on a given
         date, both live and post-game.
 
@@ -1124,7 +1125,7 @@ class WnbaV3Scores:
 
     def wnba_v3_scores_team_profiles_all(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Team6]:
+    ) -> list[TeamWnbaApi]:
         """Full team information: team name and city, conference and division, and colors. Also contains basic fantasy
         info such as IDs as well as full stadium data. This endpoint returns all teams regardless of current active
         status.
@@ -1145,7 +1146,7 @@ class WnbaV3Scores:
 
     def wnba_v3_scores_team_season_stats(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[TeamSeason6]:
+    ) -> list[TeamSeasonWnbaApi]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for all teams
         (aggregated from all players) for a given season.
 
@@ -1176,7 +1177,7 @@ class AsyncWnbaV3Scores:
         self._with_raw_response = AsyncWnbaV3ScoresWithRawResponse(client, server, auth)
 
     async def wnba_v3_scores_are_games_in_progress(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> bool:
         """Are Games In Progress
 
@@ -1197,8 +1198,8 @@ class AsyncWnbaV3Scores:
         )
 
     async def wnba_v3_scores_betting_events_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[BettingEvent1]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[BettingEventWnbaApi]:
         """The list of current BettingEvents for the given date. Events in this include market information but no
         outcomes will be included here. Intended to allow both visibility to Events in order to match up Events -> Games
         via the included GameID (where applicable) as well as provide a list of MarketIDs which are included in the
@@ -1222,8 +1223,12 @@ class AsyncWnbaV3Scores:
         )
 
     async def wnba_v3_scores_betting_events_by_season(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[BettingEvent1]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[BettingEventWnbaApi]:
         """Returns the full list of BetttingEvents for the given season. Intended for those who need to tie
         BettingEventIDs to GameIDs.
 
@@ -1245,8 +1250,12 @@ class AsyncWnbaV3Scores:
         )
 
     async def wnba_v3_scores_betting_futures_by_season(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[BettingEvent1]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[BettingEventWnbaApi]:
         """Returns available Futures outcomes for the given season. Does not include line movement.
 
         Args:
@@ -1272,8 +1281,8 @@ class AsyncWnbaV3Scores:
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingEvent1]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[BettingEventWnbaApi]:
         """Returns available Futures markets for the given season. Does not include line movement. A Sportsbook Group
         must be specified as a URL parameter.
 
@@ -1296,8 +1305,12 @@ class AsyncWnbaV3Scores:
         )
 
     async def wnba_v3_scores_betting_market(
-        self, market_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> BettingMarket:
+        self,
+        market_id: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> BettingMarketWnbaApi:
         """Returns full line movement for a given BettingMarket. Due to the sheer size of the output and the level of
         detail, it is intended for historical data purposes and not for the most up-to-the-second lines.
 
@@ -1325,8 +1338,8 @@ class AsyncWnbaV3Scores:
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> BettingMarket:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> BettingMarketWnbaApi:
         """Returns full line movement for a given BettingMarket. Due to the sheer size of the output and the level of
         detail, it is intended for historical data purposes and not for the most up-to-the-second lines. A Sportsbook
         Group must be specified as a URL parameter.
@@ -1351,8 +1364,12 @@ class AsyncWnbaV3Scores:
         )
 
     async def wnba_v3_scores_betting_markets_by_event(
-        self, event_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[BettingMarket]:
+        self,
+        event_id: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[BettingMarketWnbaApi]:
         """Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given
         BettingEventID.
 
@@ -1380,8 +1397,8 @@ class AsyncWnbaV3Scores:
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[BettingMarketWnbaApi]:
         """Returns the markets and available outcomes for a given BettingEventID.
 
         Args:
@@ -1404,8 +1421,12 @@ class AsyncWnbaV3Scores:
         )
 
     async def wnba_v3_scores_betting_markets_by_game(
-        self, game_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[BettingMarket]:
+        self,
+        game_id: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[BettingMarketWnbaApi]:
         """Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given
         GameID.
 
@@ -1433,8 +1454,8 @@ class AsyncWnbaV3Scores:
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[BettingMarketWnbaApi]:
         """Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given
         GameID. A Sportsbook Group must be specified as a URL parameter.
 
@@ -1463,8 +1484,8 @@ class AsyncWnbaV3Scores:
         market_type_id: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[BettingMarketWnbaApi]:
         """Returns Markets and available outcomes for a given event and market type requested. A lighter call than by
         BettingEventID as it only includes markets tagged with the specific MarketType, a full list of which is
         available for each sport in its Betting Metadata endpoint.
@@ -1497,8 +1518,8 @@ class AsyncWnbaV3Scores:
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[BettingMarketWnbaApi]:
         """Returns Markets and available outcomes for a given event and market type requested. A lighter call than by
         BettingEventID as it only includes markets tagged with the specific MarketType, a full list of which is
         available for each sport in its Betting Metadata endpoint. A Sportsbook Group must be specified as a URL
@@ -1527,8 +1548,8 @@ class AsyncWnbaV3Scores:
         )
 
     async def wnba_v3_scores_betting_metadata(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> BettingEntityMetadataCollection:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> BettingEntityMetadataCollectionWnbaApi:
         """Returns the list of MarketTypes, BetTypes, PeriodTypes, OutcomeTypes, and ResultTypes to map the IDs to
         descriptive names.
 
@@ -1549,8 +1570,12 @@ class AsyncWnbaV3Scores:
         )
 
     async def wnba_v3_scores_betting_player_props_by_game(
-        self, game_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[BettingMarket]:
+        self,
+        game_id: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[BettingMarketWnbaApi]:
         """This works in the same way as Betting Markets by Market Type but is prefiltered to the Player Props type
         only. Ideal if your application will only ever require Player Props, but if you also want Team Props etc. it is
         recommended to use the by Market Type endpoint.
@@ -1578,8 +1603,8 @@ class AsyncWnbaV3Scores:
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[BettingMarketWnbaApi]:
         """This works in the same way as Betting Markets by Market Type but is prefiltered to the Player Props type
         only. Ideal if your application will only ever require Player Props, but if you also want Team Props etc. it is
         recommended to use the by Market Type endpoint. A Sportsbook Group must be specified as a URL parameter.
@@ -1603,8 +1628,12 @@ class AsyncWnbaV3Scores:
         )
 
     async def wnba_v3_scores_box_score_final(
-        self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> BoxScore5:
+        self,
+        gameid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> BoxScoreWnbaApi:
         """Full statistical information for a specified game, down to the team and player stat level, delivered after
         the game is complete.
 
@@ -1627,8 +1656,12 @@ class AsyncWnbaV3Scores:
         )
 
     async def wnba_v3_scores_box_score_live_final(
-        self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> BoxScore5:
+        self,
+        gameid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> BoxScoreWnbaApi:
         """Full statistical information for a specified game, down to the team and player stat level, delivered live
         during the game, called per individual game.
 
@@ -1651,8 +1684,8 @@ class AsyncWnbaV3Scores:
         )
 
     async def wnba_v3_scores_box_scores_by_date_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[BoxScore5]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[BoxScoreWnbaApi]:
         """Full statistical information for a specified date for each game that took place, down to the team and player
         stat level, delivered after the game is complete.
 
@@ -1674,8 +1707,8 @@ class AsyncWnbaV3Scores:
         )
 
     async def wnba_v3_scores_box_scores_by_date_live_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[BoxScore5]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[BoxScoreWnbaApi]:
         """Full statistical information for a specified game, down to the team and player stat level, delivered live
         during the games, called for all games on a given date.
 
@@ -1697,8 +1730,8 @@ class AsyncWnbaV3Scores:
         )
 
     async def wnba_v3_scores_games_by_date_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Game10]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[GameWnbaApi]:
         """Full scores and gameday info, as well as all of the quarter scores and full-time score, delivered as the game
         ends.
 
@@ -1720,8 +1753,8 @@ class AsyncWnbaV3Scores:
         )
 
     async def wnba_v3_scores_games_by_date_live_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Game10]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[GameWnbaApi]:
         """Full scores and gameday info delivered live and post-game. Live data includes half and score info. Gameday
         info includes TV channel etc
 
@@ -1743,8 +1776,8 @@ class AsyncWnbaV3Scores:
         )
 
     async def wnba_v3_scores_games_basic_by_date_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[ScoreBasic6]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[ScoreBasicWnbaApi]:
         """A slimmed-down score endpoint, giving just the quarter scores and final score, for simple applications.
 
         Args:
@@ -1765,8 +1798,8 @@ class AsyncWnbaV3Scores:
         )
 
     async def wnba_v3_scores_games_basic_by_date_live_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[ScoreBasic6]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[ScoreBasicWnbaApi]:
         """A slimmed-down score endpoint, giving just the quarter scores and full gane score, for simple applications,
         updated live.
 
@@ -1788,8 +1821,8 @@ class AsyncWnbaV3Scores:
         )
 
     async def wnba_v3_scores_player_details_by_active(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Player6]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[PlayerWnbaApi]:
         """Full player bio and details, including injury notes, for all active players.
 
         Args:
@@ -1809,8 +1842,8 @@ class AsyncWnbaV3Scores:
         )
 
     async def wnba_v3_scores_player_details_by_team(
-        self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Player6]:
+        self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[PlayerWnbaApi]:
         """Full player bio and details, including injury notes, for all available players by team.
 
         Args:
@@ -1831,8 +1864,12 @@ class AsyncWnbaV3Scores:
         )
 
     async def wnba_v3_scores_player_season_stats(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerSeason7]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[PlayerSeasonWnbaApi]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for all players for a
         given season.
 
@@ -1859,8 +1896,8 @@ class AsyncWnbaV3Scores:
         team: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[PlayerSeason7]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[PlayerSeasonWnbaApi]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for all players for a
         given season on a given team.
 
@@ -1883,8 +1920,8 @@ class AsyncWnbaV3Scores:
         )
 
     async def wnba_v3_scores_pre_game_odds_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[GameInfo6]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[GameInfoWnbaApi]:
         """Returns full game odds (spread, moneyline, total) for games on a given date. Only returns the most recently
         seen odds, not inclusive of line movement.
 
@@ -1906,8 +1943,12 @@ class AsyncWnbaV3Scores:
         )
 
     async def wnba_v3_scores_pre_game_odds_line_movement(
-        self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[GameInfo6]:
+        self,
+        gameid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[GameInfoWnbaApi]:
         """Returns the full-game odds (spread, moneyline, total) for games on a given date. Returns the full line
         movement for the given game. This endpoint has a longer cache as it is meant for historical data/line movement
         rather than the most up to the second line.
@@ -1930,8 +1971,12 @@ class AsyncWnbaV3Scores:
         )
 
     async def wnba_v3_scores_schedules(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Game10]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[GameWnbaApi]:
         """Home and away teams, date and time, season type and week etc. are included. Also includes gameday
         information. This includes full stadium information (capacity, lat/long, surface etc.), top-line betting
         information (spread, moneyline, total), and broadcast information.
@@ -1955,7 +2000,11 @@ class AsyncWnbaV3Scores:
         )
 
     async def wnba_v3_scores_schedules_basic(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[SchedulesBasic]:
         """A lightweight schedule endpoint without gameday information. Home and away teams, the date and time of the
         game, and season type, week etc. are included. Ideal for the most basic information required to build a
@@ -1980,8 +2029,8 @@ class AsyncWnbaV3Scores:
         )
 
     async def wnba_v3_scores_season_current(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> Season4:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> SeasonWnbaApi:
         """Year of the current season. This value changes at the start of the new league year. For leagues that run over
         two years, this is the year the season starts, not ends.
 
@@ -2002,8 +2051,8 @@ class AsyncWnbaV3Scores:
         )
 
     async def wnba_v3_scores_sportsbooks_by_active(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Sportsbook]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[SportsbookWnbaApi]:
         """A list of all available sportsbooks with their associated unique IDs.
 
         Args:
@@ -2023,8 +2072,8 @@ class AsyncWnbaV3Scores:
         )
 
     async def wnba_v3_scores_stadiums(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Stadium6]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[StadiumWnbaApi]:
         """Returns all stadiums in the league with capacity, surface, latitude/longitude, city and state (and where
         applicable country.)
 
@@ -2043,7 +2092,11 @@ class AsyncWnbaV3Scores:
         )
 
     async def wnba_v3_scores_standings(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> None:
         """Includes regular season standings in division and conference, from which postseason seeding can be derived.
 
@@ -2065,8 +2118,8 @@ class AsyncWnbaV3Scores:
         )
 
     async def wnba_v3_scores_team_game_stats_by_date_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[TeamGame6]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[TeamGameWnbaApi]:
         """Returns the box score statistical record team-wide (aggregated from all players) for a games on a given date,
         delivered as each game concludes.
 
@@ -2088,8 +2141,8 @@ class AsyncWnbaV3Scores:
         )
 
     async def wnba_v3_scores_team_game_stats_by_date_live_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[TeamGame6]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[TeamGameWnbaApi]:
         """Returns the box score statistical record team-wide (aggregated from all players) for all games on a given
         date, both live and post-game.
 
@@ -2111,8 +2164,8 @@ class AsyncWnbaV3Scores:
         )
 
     async def wnba_v3_scores_team_profiles_all(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Team6]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[TeamWnbaApi]:
         """Full team information: team name and city, conference and division, and colors. Also contains basic fantasy
         info such as IDs as well as full stadium data. This endpoint returns all teams regardless of current active
         status.
@@ -2134,8 +2187,12 @@ class AsyncWnbaV3Scores:
         )
 
     async def wnba_v3_scores_team_season_stats(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[TeamSeason6]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[TeamSeasonWnbaApi]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for all teams
         (aggregated from all players) for a given season.
 
@@ -2186,7 +2243,7 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
 
     def wnba_v3_scores_betting_events_by_date(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[BettingEvent1], WnbaV3ScoresBettingEventsByDateErrorBody]:
+    ) -> ApiResult[list[BettingEventWnbaApi], WnbaV3ScoresBettingEventsByDateErrorBody]:
         """The list of current BettingEvents for the given date. Events in this include market information but no
         outcomes will be included here. Intended to allow both visibility to Events in order to match up Events -> Games
         via the included GameID (where applicable) as well as provide a list of MarketIDs which are included in the
@@ -2205,14 +2262,14 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             url_template=self._server.default("/v3/wnba/scores/{format}/BettingEventsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BettingEvent1]],
+            decoder=json_decoder[list[BettingEventWnbaApi]],
             error_mapper=wnba_v3_scores_betting_events_by_date_error_mapper,
             request_options=request_options,
         )
 
     def wnba_v3_scores_betting_events_by_season(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[BettingEvent1], WnbaV3ScoresBettingEventsBySeasonErrorBody]:
+    ) -> ApiResult[list[BettingEventWnbaApi], WnbaV3ScoresBettingEventsBySeasonErrorBody]:
         """Returns the full list of BetttingEvents for the given season. Intended for those who need to tie
         BettingEventIDs to GameIDs.
 
@@ -2229,14 +2286,14 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             url_template=self._server.default("/v3/wnba/scores/{format}/BettingEvents/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BettingEvent1]],
+            decoder=json_decoder[list[BettingEventWnbaApi]],
             error_mapper=wnba_v3_scores_betting_events_by_season_error_mapper,
             request_options=request_options,
         )
 
     def wnba_v3_scores_betting_futures_by_season(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[BettingEvent1], WnbaV3ScoresBettingFuturesBySeasonErrorBody]:
+    ) -> ApiResult[list[BettingEventWnbaApi], WnbaV3ScoresBettingFuturesBySeasonErrorBody]:
         """Returns available Futures outcomes for the given season. Does not include line movement.
 
         Args:
@@ -2252,7 +2309,7 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             url_template=self._server.default("/v3/wnba/scores/{format}/BettingFuturesBySeason/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BettingEvent1]],
+            decoder=json_decoder[list[BettingEventWnbaApi]],
             error_mapper=wnba_v3_scores_betting_futures_by_season_error_mapper,
             request_options=request_options,
         )
@@ -2264,7 +2321,7 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingEvent1], WnbaV3ScoresBettingFuturesBySeasonSportsbookGroupErrorBody]:
+    ) -> ApiResult[list[BettingEventWnbaApi], WnbaV3ScoresBettingFuturesBySeasonSportsbookGroupErrorBody]:
         """Returns available Futures markets for the given season. Does not include line movement. A Sportsbook Group
         must be specified as a URL parameter.
 
@@ -2288,14 +2345,14 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
                 param[str]("sportsbookgroup", sportsbookgroup),
             ],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BettingEvent1]],
+            decoder=json_decoder[list[BettingEventWnbaApi]],
             error_mapper=wnba_v3_scores_betting_futures_by_season_sportsbook_group_error_mapper,
             request_options=request_options,
         )
 
     def wnba_v3_scores_betting_market(
         self, market_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[BettingMarket, WnbaV3ScoresBettingMarketErrorBody]:
+    ) -> ApiResult[BettingMarketWnbaApi, WnbaV3ScoresBettingMarketErrorBody]:
         """Returns full line movement for a given BettingMarket. Due to the sheer size of the output and the level of
         detail, it is intended for historical data purposes and not for the most up-to-the-second lines.
 
@@ -2313,7 +2370,7 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             url_template=self._server.default("/v3/wnba/scores/{format}/BettingMarket/{marketId}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("marketId", market_id)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[BettingMarket],
+            decoder=json_decoder[BettingMarketWnbaApi],
             error_mapper=wnba_v3_scores_betting_market_error_mapper,
             request_options=request_options,
         )
@@ -2325,7 +2382,7 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[BettingMarket, WnbaV3ScoresBettingMarketSportsbookGroupErrorBody]:
+    ) -> ApiResult[BettingMarketWnbaApi, WnbaV3ScoresBettingMarketSportsbookGroupErrorBody]:
         """Returns full line movement for a given BettingMarket. Due to the sheer size of the output and the level of
         detail, it is intended for historical data purposes and not for the most up-to-the-second lines. A Sportsbook
         Group must be specified as a URL parameter.
@@ -2349,14 +2406,14 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
                 param[str]("sportsbookgroup", sportsbookgroup),
             ],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[BettingMarket],
+            decoder=json_decoder[BettingMarketWnbaApi],
             error_mapper=wnba_v3_scores_betting_market_sportsbook_group_error_mapper,
             request_options=request_options,
         )
 
     def wnba_v3_scores_betting_markets_by_event(
         self, event_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[BettingMarket], WnbaV3ScoresBettingMarketsByEventErrorBody]:
+    ) -> ApiResult[list[BettingMarketWnbaApi], WnbaV3ScoresBettingMarketsByEventErrorBody]:
         """Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given
         BettingEventID.
 
@@ -2374,7 +2431,7 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             url_template=self._server.default("/v3/wnba/scores/{format}/BettingMarkets/{eventId}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("eventId", event_id)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BettingMarket]],
+            decoder=json_decoder[list[BettingMarketWnbaApi]],
             error_mapper=wnba_v3_scores_betting_markets_by_event_error_mapper,
             request_options=request_options,
         )
@@ -2386,7 +2443,7 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket], WnbaV3ScoresBettingMarketsByEventSportsbookGroupErrorBody]:
+    ) -> ApiResult[list[BettingMarketWnbaApi], WnbaV3ScoresBettingMarketsByEventSportsbookGroupErrorBody]:
         """Returns the markets and available outcomes for a given BettingEventID.
 
         Args:
@@ -2410,14 +2467,14 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
                 param[str]("sportsbookgroup", sportsbookgroup),
             ],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BettingMarket]],
+            decoder=json_decoder[list[BettingMarketWnbaApi]],
             error_mapper=wnba_v3_scores_betting_markets_by_event_sportsbook_group_error_mapper,
             request_options=request_options,
         )
 
     def wnba_v3_scores_betting_markets_by_game(
         self, game_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[BettingMarket], WnbaV3ScoresBettingMarketsByGameErrorBody]:
+    ) -> ApiResult[list[BettingMarketWnbaApi], WnbaV3ScoresBettingMarketsByGameErrorBody]:
         """Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given
         GameID.
 
@@ -2435,7 +2492,7 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             url_template=self._server.default("/v3/wnba/scores/{format}/BettingMarketsByGameID/{gameID}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("gameID", game_id)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BettingMarket]],
+            decoder=json_decoder[list[BettingMarketWnbaApi]],
             error_mapper=wnba_v3_scores_betting_markets_by_game_error_mapper,
             request_options=request_options,
         )
@@ -2447,7 +2504,7 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket], WnbaV3ScoresBettingMarketsByGameSportsbookGroupErrorBody]:
+    ) -> ApiResult[list[BettingMarketWnbaApi], WnbaV3ScoresBettingMarketsByGameSportsbookGroupErrorBody]:
         """Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given
         GameID. A Sportsbook Group must be specified as a URL parameter.
 
@@ -2472,7 +2529,7 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
                 param[str]("sportsbookgroup", sportsbookgroup),
             ],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BettingMarket]],
+            decoder=json_decoder[list[BettingMarketWnbaApi]],
             error_mapper=wnba_v3_scores_betting_markets_by_game_sportsbook_group_error_mapper,
             request_options=request_options,
         )
@@ -2484,7 +2541,7 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket], WnbaV3ScoresBettingMarketsByMarketTypeErrorBody]:
+    ) -> ApiResult[list[BettingMarketWnbaApi], WnbaV3ScoresBettingMarketsByMarketTypeErrorBody]:
         """Returns Markets and available outcomes for a given event and market type requested. A lighter call than by
         BettingEventID as it only includes markets tagged with the specific MarketType, a full list of which is
         available for each sport in its Betting Metadata endpoint.
@@ -2512,7 +2569,7 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
                 param[str]("marketTypeID", market_type_id),
             ],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BettingMarket]],
+            decoder=json_decoder[list[BettingMarketWnbaApi]],
             error_mapper=wnba_v3_scores_betting_markets_by_market_type_error_mapper,
             request_options=request_options,
         )
@@ -2525,7 +2582,7 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket], WnbaV3ScoresBettingMarketsByMarketTypeSportsbookGroupErrorBody]:
+    ) -> ApiResult[list[BettingMarketWnbaApi], WnbaV3ScoresBettingMarketsByMarketTypeSportsbookGroupErrorBody]:
         """Returns Markets and available outcomes for a given event and market type requested. A lighter call than by
         BettingEventID as it only includes markets tagged with the specific MarketType, a full list of which is
         available for each sport in its Betting Metadata endpoint. A Sportsbook Group must be specified as a URL
@@ -2556,14 +2613,14 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
                 param[str]("sportsbookgroup", sportsbookgroup),
             ],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BettingMarket]],
+            decoder=json_decoder[list[BettingMarketWnbaApi]],
             error_mapper=wnba_v3_scores_betting_markets_by_market_type_sportsbook_group_error_mapper,
             request_options=request_options,
         )
 
     def wnba_v3_scores_betting_metadata(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[BettingEntityMetadataCollection, WnbaV3ScoresBettingMetadataErrorBody]:
+    ) -> ApiResult[BettingEntityMetadataCollectionWnbaApi, WnbaV3ScoresBettingMetadataErrorBody]:
         """Returns the list of MarketTypes, BetTypes, PeriodTypes, OutcomeTypes, and ResultTypes to map the IDs to
         descriptive names.
 
@@ -2579,14 +2636,14 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             url_template=self._server.default("/v3/wnba/scores/{format}/BettingMetadata"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[BettingEntityMetadataCollection],
+            decoder=json_decoder[BettingEntityMetadataCollectionWnbaApi],
             error_mapper=wnba_v3_scores_betting_metadata_error_mapper,
             request_options=request_options,
         )
 
     def wnba_v3_scores_betting_player_props_by_game(
         self, game_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[BettingMarket], WnbaV3ScoresBettingPlayerPropsByGameErrorBody]:
+    ) -> ApiResult[list[BettingMarketWnbaApi], WnbaV3ScoresBettingPlayerPropsByGameErrorBody]:
         """This works in the same way as Betting Markets by Market Type but is prefiltered to the Player Props type
         only. Ideal if your application will only ever require Player Props, but if you also want Team Props etc. it is
         recommended to use the by Market Type endpoint.
@@ -2604,7 +2661,7 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             url_template=self._server.default("/v3/wnba/scores/{format}/BettingPlayerPropsByGameID/{gameId}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("gameId", game_id)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BettingMarket]],
+            decoder=json_decoder[list[BettingMarketWnbaApi]],
             error_mapper=wnba_v3_scores_betting_player_props_by_game_error_mapper,
             request_options=request_options,
         )
@@ -2616,7 +2673,7 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket], WnbaV3ScoresBettingPlayerPropsByGameSportsbookGroupErrorBody]:
+    ) -> ApiResult[list[BettingMarketWnbaApi], WnbaV3ScoresBettingPlayerPropsByGameSportsbookGroupErrorBody]:
         """This works in the same way as Betting Markets by Market Type but is prefiltered to the Player Props type
         only. Ideal if your application will only ever require Player Props, but if you also want Team Props etc. it is
         recommended to use the by Market Type endpoint. A Sportsbook Group must be specified as a URL parameter.
@@ -2641,14 +2698,14 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
                 param[str]("sportsbookgroup", sportsbookgroup),
             ],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BettingMarket]],
+            decoder=json_decoder[list[BettingMarketWnbaApi]],
             error_mapper=wnba_v3_scores_betting_player_props_by_game_sportsbook_group_error_mapper,
             request_options=request_options,
         )
 
     def wnba_v3_scores_box_score_final(
         self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[BoxScore5, WnbaV3ScoresBoxScoreFinalErrorBody]:
+    ) -> ApiResult[BoxScoreWnbaApi, WnbaV3ScoresBoxScoreFinalErrorBody]:
         """Full statistical information for a specified game, down to the team and player stat level, delivered after
         the game is complete.
 
@@ -2666,14 +2723,14 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             url_template=self._server.default("/v3/wnba/scores/{format}/BoxScoreFinal/{gameid}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("gameid", gameid)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[BoxScore5],
+            decoder=json_decoder[BoxScoreWnbaApi],
             error_mapper=wnba_v3_scores_box_score_final_error_mapper,
             request_options=request_options,
         )
 
     def wnba_v3_scores_box_score_live_final(
         self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[BoxScore5, WnbaV3ScoresBoxScoreLiveFinalErrorBody]:
+    ) -> ApiResult[BoxScoreWnbaApi, WnbaV3ScoresBoxScoreLiveFinalErrorBody]:
         """Full statistical information for a specified game, down to the team and player stat level, delivered live
         during the game, called per individual game.
 
@@ -2691,14 +2748,14 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             url_template=self._server.default("/v3/wnba/scores/{format}/BoxScore/{gameid}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("gameid", gameid)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[BoxScore5],
+            decoder=json_decoder[BoxScoreWnbaApi],
             error_mapper=wnba_v3_scores_box_score_live_final_error_mapper,
             request_options=request_options,
         )
 
     def wnba_v3_scores_box_scores_by_date_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[BoxScore5], WnbaV3ScoresBoxScoresByDateFinalErrorBody]:
+    ) -> ApiResult[list[BoxScoreWnbaApi], WnbaV3ScoresBoxScoresByDateFinalErrorBody]:
         """Full statistical information for a specified date for each game that took place, down to the team and player
         stat level, delivered after the game is complete.
 
@@ -2715,14 +2772,14 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             url_template=self._server.default("/v3/wnba/scores/{format}/BoxScoresFinal/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BoxScore5]],
+            decoder=json_decoder[list[BoxScoreWnbaApi]],
             error_mapper=wnba_v3_scores_box_scores_by_date_final_error_mapper,
             request_options=request_options,
         )
 
     def wnba_v3_scores_box_scores_by_date_live_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[BoxScore5], WnbaV3ScoresBoxScoresByDateLiveFinalErrorBody]:
+    ) -> ApiResult[list[BoxScoreWnbaApi], WnbaV3ScoresBoxScoresByDateLiveFinalErrorBody]:
         """Full statistical information for a specified game, down to the team and player stat level, delivered live
         during the games, called for all games on a given date.
 
@@ -2739,14 +2796,14 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             url_template=self._server.default("/v3/wnba/scores/{format}/BoxScores/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BoxScore5]],
+            decoder=json_decoder[list[BoxScoreWnbaApi]],
             error_mapper=wnba_v3_scores_box_scores_by_date_live_final_error_mapper,
             request_options=request_options,
         )
 
     def wnba_v3_scores_games_by_date_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Game10], WnbaV3ScoresGamesByDateFinalErrorBody]:
+    ) -> ApiResult[list[GameWnbaApi], WnbaV3ScoresGamesByDateFinalErrorBody]:
         """Full scores and gameday info, as well as all of the quarter scores and full-time score, delivered as the game
         ends.
 
@@ -2763,14 +2820,14 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             url_template=self._server.default("/v3/wnba/scores/{format}/GamesByDateFinal/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Game10]],
+            decoder=json_decoder[list[GameWnbaApi]],
             error_mapper=wnba_v3_scores_games_by_date_final_error_mapper,
             request_options=request_options,
         )
 
     def wnba_v3_scores_games_by_date_live_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Game10], WnbaV3ScoresGamesByDateLiveFinalErrorBody]:
+    ) -> ApiResult[list[GameWnbaApi], WnbaV3ScoresGamesByDateLiveFinalErrorBody]:
         """Full scores and gameday info delivered live and post-game. Live data includes half and score info. Gameday
         info includes TV channel etc
 
@@ -2787,14 +2844,14 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             url_template=self._server.default("/v3/wnba/scores/{format}/GamesByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Game10]],
+            decoder=json_decoder[list[GameWnbaApi]],
             error_mapper=wnba_v3_scores_games_by_date_live_final_error_mapper,
             request_options=request_options,
         )
 
     def wnba_v3_scores_games_basic_by_date_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[ScoreBasic6], WnbaV3ScoresGamesBasicByDateFinalErrorBody]:
+    ) -> ApiResult[list[ScoreBasicWnbaApi], WnbaV3ScoresGamesBasicByDateFinalErrorBody]:
         """A slimmed-down score endpoint, giving just the quarter scores and final score, for simple applications.
 
         Args:
@@ -2810,14 +2867,14 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             url_template=self._server.default("/v3/wnba/scores/{format}/ScoresBasicFinal/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[ScoreBasic6]],
+            decoder=json_decoder[list[ScoreBasicWnbaApi]],
             error_mapper=wnba_v3_scores_games_basic_by_date_final_error_mapper,
             request_options=request_options,
         )
 
     def wnba_v3_scores_games_basic_by_date_live_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[ScoreBasic6], WnbaV3ScoresGamesBasicByDateLiveFinalErrorBody]:
+    ) -> ApiResult[list[ScoreBasicWnbaApi], WnbaV3ScoresGamesBasicByDateLiveFinalErrorBody]:
         """A slimmed-down score endpoint, giving just the quarter scores and full gane score, for simple applications,
         updated live.
 
@@ -2834,14 +2891,14 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             url_template=self._server.default("/v3/wnba/scores/{format}/ScoresBasic/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[ScoreBasic6]],
+            decoder=json_decoder[list[ScoreBasicWnbaApi]],
             error_mapper=wnba_v3_scores_games_basic_by_date_live_final_error_mapper,
             request_options=request_options,
         )
 
     def wnba_v3_scores_player_details_by_active(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Player6], WnbaV3ScoresPlayerDetailsByActiveErrorBody]:
+    ) -> ApiResult[list[PlayerWnbaApi], WnbaV3ScoresPlayerDetailsByActiveErrorBody]:
         """Full player bio and details, including injury notes, for all active players.
 
         Args:
@@ -2856,14 +2913,14 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             url_template=self._server.default("/v3/wnba/scores/{format}/Players"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Player6]],
+            decoder=json_decoder[list[PlayerWnbaApi]],
             error_mapper=wnba_v3_scores_player_details_by_active_error_mapper,
             request_options=request_options,
         )
 
     def wnba_v3_scores_player_details_by_team(
         self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Player6], WnbaV3ScoresPlayerDetailsByTeamErrorBody]:
+    ) -> ApiResult[list[PlayerWnbaApi], WnbaV3ScoresPlayerDetailsByTeamErrorBody]:
         """Full player bio and details, including injury notes, for all available players by team.
 
         Args:
@@ -2879,14 +2936,14 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             url_template=self._server.default("/v3/wnba/scores/{format}/Players/{team}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("team", team)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Player6]],
+            decoder=json_decoder[list[PlayerWnbaApi]],
             error_mapper=wnba_v3_scores_player_details_by_team_error_mapper,
             request_options=request_options,
         )
 
     def wnba_v3_scores_player_season_stats(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerSeason7], WnbaV3ScoresPlayerSeasonStatsErrorBody]:
+    ) -> ApiResult[list[PlayerSeasonWnbaApi], WnbaV3ScoresPlayerSeasonStatsErrorBody]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for all players for a
         given season.
 
@@ -2903,7 +2960,7 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             url_template=self._server.default("/v3/wnba/scores/{format}/PlayerSeasonStats/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[PlayerSeason7]],
+            decoder=json_decoder[list[PlayerSeasonWnbaApi]],
             error_mapper=wnba_v3_scores_player_season_stats_error_mapper,
             request_options=request_options,
         )
@@ -2915,7 +2972,7 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[PlayerSeason7], WnbaV3ScoresPlayerSeasonStatsByTeamErrorBody]:
+    ) -> ApiResult[list[PlayerSeasonWnbaApi], WnbaV3ScoresPlayerSeasonStatsByTeamErrorBody]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for all players for a
         given season on a given team.
 
@@ -2933,14 +2990,14 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             url_template=self._server.default("/v3/wnba/scores/{format}/PlayerSeasonStatsByTeam/{season}/{team}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season), param[str]("team", team)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[PlayerSeason7]],
+            decoder=json_decoder[list[PlayerSeasonWnbaApi]],
             error_mapper=wnba_v3_scores_player_season_stats_by_team_error_mapper,
             request_options=request_options,
         )
 
     def wnba_v3_scores_pre_game_odds_by_date(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[GameInfo6], WnbaV3ScoresPreGameOddsByDateErrorBody]:
+    ) -> ApiResult[list[GameInfoWnbaApi], WnbaV3ScoresPreGameOddsByDateErrorBody]:
         """Returns full game odds (spread, moneyline, total) for games on a given date. Only returns the most recently
         seen odds, not inclusive of line movement.
 
@@ -2957,14 +3014,14 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             url_template=self._server.default("/v3/wnba/scores/{format}/GameOddsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[GameInfo6]],
+            decoder=json_decoder[list[GameInfoWnbaApi]],
             error_mapper=wnba_v3_scores_pre_game_odds_by_date_error_mapper,
             request_options=request_options,
         )
 
     def wnba_v3_scores_pre_game_odds_line_movement(
         self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[GameInfo6], WnbaV3ScoresPreGameOddsLineMovementErrorBody]:
+    ) -> ApiResult[list[GameInfoWnbaApi], WnbaV3ScoresPreGameOddsLineMovementErrorBody]:
         """Returns the full-game odds (spread, moneyline, total) for games on a given date. Returns the full line
         movement for the given game. This endpoint has a longer cache as it is meant for historical data/line movement
         rather than the most up to the second line.
@@ -2982,14 +3039,14 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             url_template=self._server.default("/v3/wnba/scores/{format}/GameOddsLineMovement/{gameid}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("gameid", gameid)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[GameInfo6]],
+            decoder=json_decoder[list[GameInfoWnbaApi]],
             error_mapper=wnba_v3_scores_pre_game_odds_line_movement_error_mapper,
             request_options=request_options,
         )
 
     def wnba_v3_scores_schedules(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Game10], WnbaV3ScoresSchedulesErrorBody]:
+    ) -> ApiResult[list[GameWnbaApi], WnbaV3ScoresSchedulesErrorBody]:
         """Home and away teams, date and time, season type and week etc. are included. Also includes gameday
         information. This includes full stadium information (capacity, lat/long, surface etc.), top-line betting
         information (spread, moneyline, total), and broadcast information.
@@ -3008,7 +3065,7 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             url_template=self._server.default("/v3/wnba/scores/{format}/Games/{Season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("Season", season)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Game10]],
+            decoder=json_decoder[list[GameWnbaApi]],
             error_mapper=wnba_v3_scores_schedules_error_mapper,
             request_options=request_options,
         )
@@ -3041,7 +3098,7 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
 
     def wnba_v3_scores_season_current(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Season4, WnbaV3ScoresSeasonCurrentErrorBody]:
+    ) -> ApiResult[SeasonWnbaApi, WnbaV3ScoresSeasonCurrentErrorBody]:
         """Year of the current season. This value changes at the start of the new league year. For leagues that run over
         two years, this is the year the season starts, not ends.
 
@@ -3057,14 +3114,14 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             url_template=self._server.default("/v3/wnba/scores/{format}/CurrentSeason"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[Season4],
+            decoder=json_decoder[SeasonWnbaApi],
             error_mapper=wnba_v3_scores_season_current_error_mapper,
             request_options=request_options,
         )
 
     def wnba_v3_scores_sportsbooks_by_active(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Sportsbook], WnbaV3ScoresSportsbooksByActiveErrorBody]:
+    ) -> ApiResult[list[SportsbookWnbaApi], WnbaV3ScoresSportsbooksByActiveErrorBody]:
         """A list of all available sportsbooks with their associated unique IDs.
 
         Args:
@@ -3079,14 +3136,14 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             url_template=self._server.default("/v3/wnba/scores/{format}/ActiveSportsbooks"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Sportsbook]],
+            decoder=json_decoder[list[SportsbookWnbaApi]],
             error_mapper=wnba_v3_scores_sportsbooks_by_active_error_mapper,
             request_options=request_options,
         )
 
     def wnba_v3_scores_stadiums(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Stadium6], WnbaV3ScoresStadiumsErrorBody]:
+    ) -> ApiResult[list[StadiumWnbaApi], WnbaV3ScoresStadiumsErrorBody]:
         """Returns all stadiums in the league with capacity, surface, latitude/longitude, city and state (and where
         applicable country.)
 
@@ -3102,7 +3159,7 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             url_template=self._server.default("/v3/wnba/scores/{format}/Stadiums"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Stadium6]],
+            decoder=json_decoder[list[StadiumWnbaApi]],
             error_mapper=wnba_v3_scores_stadiums_error_mapper,
             request_options=request_options,
         )
@@ -3132,7 +3189,7 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
 
     def wnba_v3_scores_team_game_stats_by_date_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[TeamGame6], WnbaV3ScoresTeamGameStatsByDateFinalErrorBody]:
+    ) -> ApiResult[list[TeamGameWnbaApi], WnbaV3ScoresTeamGameStatsByDateFinalErrorBody]:
         """Returns the box score statistical record team-wide (aggregated from all players) for a games on a given date,
         delivered as each game concludes.
 
@@ -3149,14 +3206,14 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             url_template=self._server.default("/v3/wnba/scores/{format}/TeamGameStatsByDateFinal/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[TeamGame6]],
+            decoder=json_decoder[list[TeamGameWnbaApi]],
             error_mapper=wnba_v3_scores_team_game_stats_by_date_final_error_mapper,
             request_options=request_options,
         )
 
     def wnba_v3_scores_team_game_stats_by_date_live_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[TeamGame6], WnbaV3ScoresTeamGameStatsByDateLiveFinalErrorBody]:
+    ) -> ApiResult[list[TeamGameWnbaApi], WnbaV3ScoresTeamGameStatsByDateLiveFinalErrorBody]:
         """Returns the box score statistical record team-wide (aggregated from all players) for all games on a given
         date, both live and post-game.
 
@@ -3173,14 +3230,14 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             url_template=self._server.default("/v3/wnba/scores/{format}/TeamGameStatsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[TeamGame6]],
+            decoder=json_decoder[list[TeamGameWnbaApi]],
             error_mapper=wnba_v3_scores_team_game_stats_by_date_live_final_error_mapper,
             request_options=request_options,
         )
 
     def wnba_v3_scores_team_profiles_all(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Team6], WnbaV3ScoresTeamProfilesAllErrorBody]:
+    ) -> ApiResult[list[TeamWnbaApi], WnbaV3ScoresTeamProfilesAllErrorBody]:
         """Full team information: team name and city, conference and division, and colors. Also contains basic fantasy
         info such as IDs as well as full stadium data. This endpoint returns all teams regardless of current active
         status.
@@ -3197,14 +3254,14 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             url_template=self._server.default("/v3/wnba/scores/{format}/Teams"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Team6]],
+            decoder=json_decoder[list[TeamWnbaApi]],
             error_mapper=wnba_v3_scores_team_profiles_all_error_mapper,
             request_options=request_options,
         )
 
     def wnba_v3_scores_team_season_stats(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[TeamSeason6], WnbaV3ScoresTeamSeasonStatsErrorBody]:
+    ) -> ApiResult[list[TeamSeasonWnbaApi], WnbaV3ScoresTeamSeasonStatsErrorBody]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for all teams
         (aggregated from all players) for a given season.
 
@@ -3221,7 +3278,7 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             url_template=self._server.default("/v3/wnba/scores/{format}/TeamSeasonStats/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[TeamSeason6]],
+            decoder=json_decoder[list[TeamSeasonWnbaApi]],
             error_mapper=wnba_v3_scores_team_season_stats_error_mapper,
             request_options=request_options,
         )
@@ -3229,7 +3286,7 @@ class WnbaV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
 
 class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def wnba_v3_scores_are_games_in_progress(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[bool, WnbaV3ScoresAreGamesInProgressErrorBody]:
         """Are Games In Progress
 
@@ -3251,8 +3308,8 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
         )
 
     async def wnba_v3_scores_betting_events_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[BettingEvent1], WnbaV3ScoresBettingEventsByDateErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[BettingEventWnbaApi], WnbaV3ScoresBettingEventsByDateErrorBody]:
         """The list of current BettingEvents for the given date. Events in this include market information but no
         outcomes will be included here. Intended to allow both visibility to Events in order to match up Events -> Games
         via the included GameID (where applicable) as well as provide a list of MarketIDs which are included in the
@@ -3271,14 +3328,18 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             url_template=self._server.default("/v3/wnba/scores/{format}/BettingEventsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BettingEvent1]],
+            decoder=async_json_decoder[list[BettingEventWnbaApi]],
             error_mapper=wnba_v3_scores_betting_events_by_date_error_mapper,
             request_options=request_options,
         )
 
     async def wnba_v3_scores_betting_events_by_season(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[BettingEvent1], WnbaV3ScoresBettingEventsBySeasonErrorBody]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[BettingEventWnbaApi], WnbaV3ScoresBettingEventsBySeasonErrorBody]:
         """Returns the full list of BetttingEvents for the given season. Intended for those who need to tie
         BettingEventIDs to GameIDs.
 
@@ -3295,14 +3356,18 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             url_template=self._server.default("/v3/wnba/scores/{format}/BettingEvents/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BettingEvent1]],
+            decoder=async_json_decoder[list[BettingEventWnbaApi]],
             error_mapper=wnba_v3_scores_betting_events_by_season_error_mapper,
             request_options=request_options,
         )
 
     async def wnba_v3_scores_betting_futures_by_season(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[BettingEvent1], WnbaV3ScoresBettingFuturesBySeasonErrorBody]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[BettingEventWnbaApi], WnbaV3ScoresBettingFuturesBySeasonErrorBody]:
         """Returns available Futures outcomes for the given season. Does not include line movement.
 
         Args:
@@ -3318,7 +3383,7 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             url_template=self._server.default("/v3/wnba/scores/{format}/BettingFuturesBySeason/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BettingEvent1]],
+            decoder=async_json_decoder[list[BettingEventWnbaApi]],
             error_mapper=wnba_v3_scores_betting_futures_by_season_error_mapper,
             request_options=request_options,
         )
@@ -3329,8 +3394,8 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingEvent1], WnbaV3ScoresBettingFuturesBySeasonSportsbookGroupErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[BettingEventWnbaApi], WnbaV3ScoresBettingFuturesBySeasonSportsbookGroupErrorBody]:
         """Returns available Futures markets for the given season. Does not include line movement. A Sportsbook Group
         must be specified as a URL parameter.
 
@@ -3354,14 +3419,18 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
                 param[str]("sportsbookgroup", sportsbookgroup),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BettingEvent1]],
+            decoder=async_json_decoder[list[BettingEventWnbaApi]],
             error_mapper=wnba_v3_scores_betting_futures_by_season_sportsbook_group_error_mapper,
             request_options=request_options,
         )
 
     async def wnba_v3_scores_betting_market(
-        self, market_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[BettingMarket, WnbaV3ScoresBettingMarketErrorBody]:
+        self,
+        market_id: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[BettingMarketWnbaApi, WnbaV3ScoresBettingMarketErrorBody]:
         """Returns full line movement for a given BettingMarket. Due to the sheer size of the output and the level of
         detail, it is intended for historical data purposes and not for the most up-to-the-second lines.
 
@@ -3379,7 +3448,7 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             url_template=self._server.default("/v3/wnba/scores/{format}/BettingMarket/{marketId}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("marketId", market_id)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[BettingMarket],
+            decoder=async_json_decoder[BettingMarketWnbaApi],
             error_mapper=wnba_v3_scores_betting_market_error_mapper,
             request_options=request_options,
         )
@@ -3390,8 +3459,8 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[BettingMarket, WnbaV3ScoresBettingMarketSportsbookGroupErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[BettingMarketWnbaApi, WnbaV3ScoresBettingMarketSportsbookGroupErrorBody]:
         """Returns full line movement for a given BettingMarket. Due to the sheer size of the output and the level of
         detail, it is intended for historical data purposes and not for the most up-to-the-second lines. A Sportsbook
         Group must be specified as a URL parameter.
@@ -3415,14 +3484,18 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
                 param[str]("sportsbookgroup", sportsbookgroup),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[BettingMarket],
+            decoder=async_json_decoder[BettingMarketWnbaApi],
             error_mapper=wnba_v3_scores_betting_market_sportsbook_group_error_mapper,
             request_options=request_options,
         )
 
     async def wnba_v3_scores_betting_markets_by_event(
-        self, event_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[BettingMarket], WnbaV3ScoresBettingMarketsByEventErrorBody]:
+        self,
+        event_id: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[BettingMarketWnbaApi], WnbaV3ScoresBettingMarketsByEventErrorBody]:
         """Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given
         BettingEventID.
 
@@ -3440,7 +3513,7 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             url_template=self._server.default("/v3/wnba/scores/{format}/BettingMarkets/{eventId}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("eventId", event_id)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BettingMarket]],
+            decoder=async_json_decoder[list[BettingMarketWnbaApi]],
             error_mapper=wnba_v3_scores_betting_markets_by_event_error_mapper,
             request_options=request_options,
         )
@@ -3451,8 +3524,8 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket], WnbaV3ScoresBettingMarketsByEventSportsbookGroupErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[BettingMarketWnbaApi], WnbaV3ScoresBettingMarketsByEventSportsbookGroupErrorBody]:
         """Returns the markets and available outcomes for a given BettingEventID.
 
         Args:
@@ -3476,14 +3549,18 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
                 param[str]("sportsbookgroup", sportsbookgroup),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BettingMarket]],
+            decoder=async_json_decoder[list[BettingMarketWnbaApi]],
             error_mapper=wnba_v3_scores_betting_markets_by_event_sportsbook_group_error_mapper,
             request_options=request_options,
         )
 
     async def wnba_v3_scores_betting_markets_by_game(
-        self, game_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[BettingMarket], WnbaV3ScoresBettingMarketsByGameErrorBody]:
+        self,
+        game_id: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[BettingMarketWnbaApi], WnbaV3ScoresBettingMarketsByGameErrorBody]:
         """Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given
         GameID.
 
@@ -3501,7 +3578,7 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             url_template=self._server.default("/v3/wnba/scores/{format}/BettingMarketsByGameID/{gameID}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("gameID", game_id)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BettingMarket]],
+            decoder=async_json_decoder[list[BettingMarketWnbaApi]],
             error_mapper=wnba_v3_scores_betting_markets_by_game_error_mapper,
             request_options=request_options,
         )
@@ -3512,8 +3589,8 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket], WnbaV3ScoresBettingMarketsByGameSportsbookGroupErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[BettingMarketWnbaApi], WnbaV3ScoresBettingMarketsByGameSportsbookGroupErrorBody]:
         """Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given
         GameID. A Sportsbook Group must be specified as a URL parameter.
 
@@ -3538,7 +3615,7 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
                 param[str]("sportsbookgroup", sportsbookgroup),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BettingMarket]],
+            decoder=async_json_decoder[list[BettingMarketWnbaApi]],
             error_mapper=wnba_v3_scores_betting_markets_by_game_sportsbook_group_error_mapper,
             request_options=request_options,
         )
@@ -3549,8 +3626,8 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
         market_type_id: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket], WnbaV3ScoresBettingMarketsByMarketTypeErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[BettingMarketWnbaApi], WnbaV3ScoresBettingMarketsByMarketTypeErrorBody]:
         """Returns Markets and available outcomes for a given event and market type requested. A lighter call than by
         BettingEventID as it only includes markets tagged with the specific MarketType, a full list of which is
         available for each sport in its Betting Metadata endpoint.
@@ -3578,7 +3655,7 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
                 param[str]("marketTypeID", market_type_id),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BettingMarket]],
+            decoder=async_json_decoder[list[BettingMarketWnbaApi]],
             error_mapper=wnba_v3_scores_betting_markets_by_market_type_error_mapper,
             request_options=request_options,
         )
@@ -3590,8 +3667,8 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket], WnbaV3ScoresBettingMarketsByMarketTypeSportsbookGroupErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[BettingMarketWnbaApi], WnbaV3ScoresBettingMarketsByMarketTypeSportsbookGroupErrorBody]:
         """Returns Markets and available outcomes for a given event and market type requested. A lighter call than by
         BettingEventID as it only includes markets tagged with the specific MarketType, a full list of which is
         available for each sport in its Betting Metadata endpoint. A Sportsbook Group must be specified as a URL
@@ -3622,14 +3699,14 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
                 param[str]("sportsbookgroup", sportsbookgroup),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BettingMarket]],
+            decoder=async_json_decoder[list[BettingMarketWnbaApi]],
             error_mapper=wnba_v3_scores_betting_markets_by_market_type_sportsbook_group_error_mapper,
             request_options=request_options,
         )
 
     async def wnba_v3_scores_betting_metadata(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[BettingEntityMetadataCollection, WnbaV3ScoresBettingMetadataErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[BettingEntityMetadataCollectionWnbaApi, WnbaV3ScoresBettingMetadataErrorBody]:
         """Returns the list of MarketTypes, BetTypes, PeriodTypes, OutcomeTypes, and ResultTypes to map the IDs to
         descriptive names.
 
@@ -3645,14 +3722,18 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             url_template=self._server.default("/v3/wnba/scores/{format}/BettingMetadata"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[BettingEntityMetadataCollection],
+            decoder=async_json_decoder[BettingEntityMetadataCollectionWnbaApi],
             error_mapper=wnba_v3_scores_betting_metadata_error_mapper,
             request_options=request_options,
         )
 
     async def wnba_v3_scores_betting_player_props_by_game(
-        self, game_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[BettingMarket], WnbaV3ScoresBettingPlayerPropsByGameErrorBody]:
+        self,
+        game_id: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[BettingMarketWnbaApi], WnbaV3ScoresBettingPlayerPropsByGameErrorBody]:
         """This works in the same way as Betting Markets by Market Type but is prefiltered to the Player Props type
         only. Ideal if your application will only ever require Player Props, but if you also want Team Props etc. it is
         recommended to use the by Market Type endpoint.
@@ -3670,7 +3751,7 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             url_template=self._server.default("/v3/wnba/scores/{format}/BettingPlayerPropsByGameID/{gameId}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("gameId", game_id)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BettingMarket]],
+            decoder=async_json_decoder[list[BettingMarketWnbaApi]],
             error_mapper=wnba_v3_scores_betting_player_props_by_game_error_mapper,
             request_options=request_options,
         )
@@ -3681,8 +3762,8 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
         sportsbookgroup: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket], WnbaV3ScoresBettingPlayerPropsByGameSportsbookGroupErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[BettingMarketWnbaApi], WnbaV3ScoresBettingPlayerPropsByGameSportsbookGroupErrorBody]:
         """This works in the same way as Betting Markets by Market Type but is prefiltered to the Player Props type
         only. Ideal if your application will only ever require Player Props, but if you also want Team Props etc. it is
         recommended to use the by Market Type endpoint. A Sportsbook Group must be specified as a URL parameter.
@@ -3707,14 +3788,18 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
                 param[str]("sportsbookgroup", sportsbookgroup),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BettingMarket]],
+            decoder=async_json_decoder[list[BettingMarketWnbaApi]],
             error_mapper=wnba_v3_scores_betting_player_props_by_game_sportsbook_group_error_mapper,
             request_options=request_options,
         )
 
     async def wnba_v3_scores_box_score_final(
-        self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[BoxScore5, WnbaV3ScoresBoxScoreFinalErrorBody]:
+        self,
+        gameid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[BoxScoreWnbaApi, WnbaV3ScoresBoxScoreFinalErrorBody]:
         """Full statistical information for a specified game, down to the team and player stat level, delivered after
         the game is complete.
 
@@ -3732,14 +3817,18 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             url_template=self._server.default("/v3/wnba/scores/{format}/BoxScoreFinal/{gameid}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("gameid", gameid)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[BoxScore5],
+            decoder=async_json_decoder[BoxScoreWnbaApi],
             error_mapper=wnba_v3_scores_box_score_final_error_mapper,
             request_options=request_options,
         )
 
     async def wnba_v3_scores_box_score_live_final(
-        self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[BoxScore5, WnbaV3ScoresBoxScoreLiveFinalErrorBody]:
+        self,
+        gameid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[BoxScoreWnbaApi, WnbaV3ScoresBoxScoreLiveFinalErrorBody]:
         """Full statistical information for a specified game, down to the team and player stat level, delivered live
         during the game, called per individual game.
 
@@ -3757,14 +3846,14 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             url_template=self._server.default("/v3/wnba/scores/{format}/BoxScore/{gameid}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("gameid", gameid)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[BoxScore5],
+            decoder=async_json_decoder[BoxScoreWnbaApi],
             error_mapper=wnba_v3_scores_box_score_live_final_error_mapper,
             request_options=request_options,
         )
 
     async def wnba_v3_scores_box_scores_by_date_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[BoxScore5], WnbaV3ScoresBoxScoresByDateFinalErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[BoxScoreWnbaApi], WnbaV3ScoresBoxScoresByDateFinalErrorBody]:
         """Full statistical information for a specified date for each game that took place, down to the team and player
         stat level, delivered after the game is complete.
 
@@ -3781,14 +3870,14 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             url_template=self._server.default("/v3/wnba/scores/{format}/BoxScoresFinal/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BoxScore5]],
+            decoder=async_json_decoder[list[BoxScoreWnbaApi]],
             error_mapper=wnba_v3_scores_box_scores_by_date_final_error_mapper,
             request_options=request_options,
         )
 
     async def wnba_v3_scores_box_scores_by_date_live_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[BoxScore5], WnbaV3ScoresBoxScoresByDateLiveFinalErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[BoxScoreWnbaApi], WnbaV3ScoresBoxScoresByDateLiveFinalErrorBody]:
         """Full statistical information for a specified game, down to the team and player stat level, delivered live
         during the games, called for all games on a given date.
 
@@ -3805,14 +3894,14 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             url_template=self._server.default("/v3/wnba/scores/{format}/BoxScores/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BoxScore5]],
+            decoder=async_json_decoder[list[BoxScoreWnbaApi]],
             error_mapper=wnba_v3_scores_box_scores_by_date_live_final_error_mapper,
             request_options=request_options,
         )
 
     async def wnba_v3_scores_games_by_date_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Game10], WnbaV3ScoresGamesByDateFinalErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[GameWnbaApi], WnbaV3ScoresGamesByDateFinalErrorBody]:
         """Full scores and gameday info, as well as all of the quarter scores and full-time score, delivered as the game
         ends.
 
@@ -3829,14 +3918,14 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             url_template=self._server.default("/v3/wnba/scores/{format}/GamesByDateFinal/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Game10]],
+            decoder=async_json_decoder[list[GameWnbaApi]],
             error_mapper=wnba_v3_scores_games_by_date_final_error_mapper,
             request_options=request_options,
         )
 
     async def wnba_v3_scores_games_by_date_live_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Game10], WnbaV3ScoresGamesByDateLiveFinalErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[GameWnbaApi], WnbaV3ScoresGamesByDateLiveFinalErrorBody]:
         """Full scores and gameday info delivered live and post-game. Live data includes half and score info. Gameday
         info includes TV channel etc
 
@@ -3853,14 +3942,14 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             url_template=self._server.default("/v3/wnba/scores/{format}/GamesByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Game10]],
+            decoder=async_json_decoder[list[GameWnbaApi]],
             error_mapper=wnba_v3_scores_games_by_date_live_final_error_mapper,
             request_options=request_options,
         )
 
     async def wnba_v3_scores_games_basic_by_date_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[ScoreBasic6], WnbaV3ScoresGamesBasicByDateFinalErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[ScoreBasicWnbaApi], WnbaV3ScoresGamesBasicByDateFinalErrorBody]:
         """A slimmed-down score endpoint, giving just the quarter scores and final score, for simple applications.
 
         Args:
@@ -3876,14 +3965,14 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             url_template=self._server.default("/v3/wnba/scores/{format}/ScoresBasicFinal/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[ScoreBasic6]],
+            decoder=async_json_decoder[list[ScoreBasicWnbaApi]],
             error_mapper=wnba_v3_scores_games_basic_by_date_final_error_mapper,
             request_options=request_options,
         )
 
     async def wnba_v3_scores_games_basic_by_date_live_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[ScoreBasic6], WnbaV3ScoresGamesBasicByDateLiveFinalErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[ScoreBasicWnbaApi], WnbaV3ScoresGamesBasicByDateLiveFinalErrorBody]:
         """A slimmed-down score endpoint, giving just the quarter scores and full gane score, for simple applications,
         updated live.
 
@@ -3900,14 +3989,14 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             url_template=self._server.default("/v3/wnba/scores/{format}/ScoresBasic/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[ScoreBasic6]],
+            decoder=async_json_decoder[list[ScoreBasicWnbaApi]],
             error_mapper=wnba_v3_scores_games_basic_by_date_live_final_error_mapper,
             request_options=request_options,
         )
 
     async def wnba_v3_scores_player_details_by_active(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Player6], WnbaV3ScoresPlayerDetailsByActiveErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[PlayerWnbaApi], WnbaV3ScoresPlayerDetailsByActiveErrorBody]:
         """Full player bio and details, including injury notes, for all active players.
 
         Args:
@@ -3922,14 +4011,14 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             url_template=self._server.default("/v3/wnba/scores/{format}/Players"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Player6]],
+            decoder=async_json_decoder[list[PlayerWnbaApi]],
             error_mapper=wnba_v3_scores_player_details_by_active_error_mapper,
             request_options=request_options,
         )
 
     async def wnba_v3_scores_player_details_by_team(
-        self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Player6], WnbaV3ScoresPlayerDetailsByTeamErrorBody]:
+        self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[PlayerWnbaApi], WnbaV3ScoresPlayerDetailsByTeamErrorBody]:
         """Full player bio and details, including injury notes, for all available players by team.
 
         Args:
@@ -3945,14 +4034,18 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             url_template=self._server.default("/v3/wnba/scores/{format}/Players/{team}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("team", team)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Player6]],
+            decoder=async_json_decoder[list[PlayerWnbaApi]],
             error_mapper=wnba_v3_scores_player_details_by_team_error_mapper,
             request_options=request_options,
         )
 
     async def wnba_v3_scores_player_season_stats(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerSeason7], WnbaV3ScoresPlayerSeasonStatsErrorBody]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[PlayerSeasonWnbaApi], WnbaV3ScoresPlayerSeasonStatsErrorBody]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for all players for a
         given season.
 
@@ -3969,7 +4062,7 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             url_template=self._server.default("/v3/wnba/scores/{format}/PlayerSeasonStats/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[PlayerSeason7]],
+            decoder=async_json_decoder[list[PlayerSeasonWnbaApi]],
             error_mapper=wnba_v3_scores_player_season_stats_error_mapper,
             request_options=request_options,
         )
@@ -3980,8 +4073,8 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
         team: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[PlayerSeason7], WnbaV3ScoresPlayerSeasonStatsByTeamErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[PlayerSeasonWnbaApi], WnbaV3ScoresPlayerSeasonStatsByTeamErrorBody]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for all players for a
         given season on a given team.
 
@@ -3999,14 +4092,14 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             url_template=self._server.default("/v3/wnba/scores/{format}/PlayerSeasonStatsByTeam/{season}/{team}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season), param[str]("team", team)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[PlayerSeason7]],
+            decoder=async_json_decoder[list[PlayerSeasonWnbaApi]],
             error_mapper=wnba_v3_scores_player_season_stats_by_team_error_mapper,
             request_options=request_options,
         )
 
     async def wnba_v3_scores_pre_game_odds_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[GameInfo6], WnbaV3ScoresPreGameOddsByDateErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[GameInfoWnbaApi], WnbaV3ScoresPreGameOddsByDateErrorBody]:
         """Returns full game odds (spread, moneyline, total) for games on a given date. Only returns the most recently
         seen odds, not inclusive of line movement.
 
@@ -4023,14 +4116,18 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             url_template=self._server.default("/v3/wnba/scores/{format}/GameOddsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[GameInfo6]],
+            decoder=async_json_decoder[list[GameInfoWnbaApi]],
             error_mapper=wnba_v3_scores_pre_game_odds_by_date_error_mapper,
             request_options=request_options,
         )
 
     async def wnba_v3_scores_pre_game_odds_line_movement(
-        self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[GameInfo6], WnbaV3ScoresPreGameOddsLineMovementErrorBody]:
+        self,
+        gameid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[GameInfoWnbaApi], WnbaV3ScoresPreGameOddsLineMovementErrorBody]:
         """Returns the full-game odds (spread, moneyline, total) for games on a given date. Returns the full line
         movement for the given game. This endpoint has a longer cache as it is meant for historical data/line movement
         rather than the most up to the second line.
@@ -4048,14 +4145,18 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             url_template=self._server.default("/v3/wnba/scores/{format}/GameOddsLineMovement/{gameid}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("gameid", gameid)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[GameInfo6]],
+            decoder=async_json_decoder[list[GameInfoWnbaApi]],
             error_mapper=wnba_v3_scores_pre_game_odds_line_movement_error_mapper,
             request_options=request_options,
         )
 
     async def wnba_v3_scores_schedules(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Game10], WnbaV3ScoresSchedulesErrorBody]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[GameWnbaApi], WnbaV3ScoresSchedulesErrorBody]:
         """Home and away teams, date and time, season type and week etc. are included. Also includes gameday
         information. This includes full stadium information (capacity, lat/long, surface etc.), top-line betting
         information (spread, moneyline, total), and broadcast information.
@@ -4074,13 +4175,17 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             url_template=self._server.default("/v3/wnba/scores/{format}/Games/{Season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("Season", season)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Game10]],
+            decoder=async_json_decoder[list[GameWnbaApi]],
             error_mapper=wnba_v3_scores_schedules_error_mapper,
             request_options=request_options,
         )
 
     async def wnba_v3_scores_schedules_basic(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[SchedulesBasic], WnbaV3ScoresSchedulesBasicErrorBody]:
         """A lightweight schedule endpoint without gameday information. Home and away teams, the date and time of the
         game, and season type, week etc. are included. Ideal for the most basic information required to build a
@@ -4106,8 +4211,8 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
         )
 
     async def wnba_v3_scores_season_current(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Season4, WnbaV3ScoresSeasonCurrentErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[SeasonWnbaApi, WnbaV3ScoresSeasonCurrentErrorBody]:
         """Year of the current season. This value changes at the start of the new league year. For leagues that run over
         two years, this is the year the season starts, not ends.
 
@@ -4123,14 +4228,14 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             url_template=self._server.default("/v3/wnba/scores/{format}/CurrentSeason"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[Season4],
+            decoder=async_json_decoder[SeasonWnbaApi],
             error_mapper=wnba_v3_scores_season_current_error_mapper,
             request_options=request_options,
         )
 
     async def wnba_v3_scores_sportsbooks_by_active(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Sportsbook], WnbaV3ScoresSportsbooksByActiveErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[SportsbookWnbaApi], WnbaV3ScoresSportsbooksByActiveErrorBody]:
         """A list of all available sportsbooks with their associated unique IDs.
 
         Args:
@@ -4145,14 +4250,14 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             url_template=self._server.default("/v3/wnba/scores/{format}/ActiveSportsbooks"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Sportsbook]],
+            decoder=async_json_decoder[list[SportsbookWnbaApi]],
             error_mapper=wnba_v3_scores_sportsbooks_by_active_error_mapper,
             request_options=request_options,
         )
 
     async def wnba_v3_scores_stadiums(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Stadium6], WnbaV3ScoresStadiumsErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[StadiumWnbaApi], WnbaV3ScoresStadiumsErrorBody]:
         """Returns all stadiums in the league with capacity, surface, latitude/longitude, city and state (and where
         applicable country.)
 
@@ -4168,13 +4273,17 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             url_template=self._server.default("/v3/wnba/scores/{format}/Stadiums"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Stadium6]],
+            decoder=async_json_decoder[list[StadiumWnbaApi]],
             error_mapper=wnba_v3_scores_stadiums_error_mapper,
             request_options=request_options,
         )
 
     async def wnba_v3_scores_standings(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[None, WnbaV3ScoresStandingsErrorBody]:
         """Includes regular season standings in division and conference, from which postseason seeding can be derived.
 
@@ -4197,8 +4306,8 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
         )
 
     async def wnba_v3_scores_team_game_stats_by_date_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[TeamGame6], WnbaV3ScoresTeamGameStatsByDateFinalErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[TeamGameWnbaApi], WnbaV3ScoresTeamGameStatsByDateFinalErrorBody]:
         """Returns the box score statistical record team-wide (aggregated from all players) for a games on a given date,
         delivered as each game concludes.
 
@@ -4215,14 +4324,14 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             url_template=self._server.default("/v3/wnba/scores/{format}/TeamGameStatsByDateFinal/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[TeamGame6]],
+            decoder=async_json_decoder[list[TeamGameWnbaApi]],
             error_mapper=wnba_v3_scores_team_game_stats_by_date_final_error_mapper,
             request_options=request_options,
         )
 
     async def wnba_v3_scores_team_game_stats_by_date_live_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[TeamGame6], WnbaV3ScoresTeamGameStatsByDateLiveFinalErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[TeamGameWnbaApi], WnbaV3ScoresTeamGameStatsByDateLiveFinalErrorBody]:
         """Returns the box score statistical record team-wide (aggregated from all players) for all games on a given
         date, both live and post-game.
 
@@ -4239,14 +4348,14 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             url_template=self._server.default("/v3/wnba/scores/{format}/TeamGameStatsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[TeamGame6]],
+            decoder=async_json_decoder[list[TeamGameWnbaApi]],
             error_mapper=wnba_v3_scores_team_game_stats_by_date_live_final_error_mapper,
             request_options=request_options,
         )
 
     async def wnba_v3_scores_team_profiles_all(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Team6], WnbaV3ScoresTeamProfilesAllErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[TeamWnbaApi], WnbaV3ScoresTeamProfilesAllErrorBody]:
         """Full team information: team name and city, conference and division, and colors. Also contains basic fantasy
         info such as IDs as well as full stadium data. This endpoint returns all teams regardless of current active
         status.
@@ -4263,14 +4372,18 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             url_template=self._server.default("/v3/wnba/scores/{format}/Teams"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Team6]],
+            decoder=async_json_decoder[list[TeamWnbaApi]],
             error_mapper=wnba_v3_scores_team_profiles_all_error_mapper,
             request_options=request_options,
         )
 
     async def wnba_v3_scores_team_season_stats(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[TeamSeason6], WnbaV3ScoresTeamSeasonStatsErrorBody]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[TeamSeasonWnbaApi], WnbaV3ScoresTeamSeasonStatsErrorBody]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for all teams
         (aggregated from all players) for a given season.
 
@@ -4287,7 +4400,7 @@ class AsyncWnbaV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             url_template=self._server.default("/v3/wnba/scores/{format}/TeamSeasonStats/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[TeamSeason6]],
+            decoder=async_json_decoder[list[TeamSeasonWnbaApi]],
             error_mapper=wnba_v3_scores_team_season_stats_error_mapper,
             request_options=request_options,
         )

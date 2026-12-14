@@ -6,6 +6,7 @@ from ..core import (
     ApiResult,
     AsyncAnySchemes,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -51,13 +52,13 @@ from ..errors.nascar_v3_odds_sportsbooks_by_active_error import (
     NascarV3OddsSportsbooksByActiveErrorBody,
     nascar_v3_odds_sportsbooks_by_active_error_mapper,
 )
-from ..models.betting_entity_metadata_collection3 import BettingEntityMetadataCollection3
-from ..models.betting_event5 import BettingEvent5
-from ..models.betting_market3 import BettingMarket3
+from ..models.betting_entity_metadata_collection_nascar_api import BettingEntityMetadataCollectionNascarApi
+from ..models.betting_event_nascar_api import BettingEventNascarApi
+from ..models.betting_market_nascar_api import BettingMarketNascarApi
 from ..models.enums.format import Format, FormatOrStr
 from ..models.enums.include import Include, IncludeOrStr
 from ..models.race_odds import RaceOdds
-from ..models.sportsbook import Sportsbook
+from ..models.sportsbook_cfb_api import SportsbookCfbApi
 from ..server.server import Server
 
 
@@ -67,7 +68,7 @@ class NascarV3Odds:
 
     def nascar_v3_odds_betting_events_by_date(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[BettingEvent5]:
+    ) -> list[BettingEventNascarApi]:
         """The list of current BettingEvents for the given date, from which Betting Market data can be gathered via the
         Betting Markets by Event endpoint, for all available Betting Market types (e.g. Player Props, Team Props.)
 
@@ -90,7 +91,7 @@ class NascarV3Odds:
 
     def nascar_v3_odds_betting_events_by_season(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[BettingEvent5]:
+    ) -> list[BettingEventNascarApi]:
         """The list of current BettingEvents for the given season, from which Betting Market data can be gathered via
         the Betting Markets by Event endpoint, for all available Betting Market types (e.g. Player Props, Team Props.)
 
@@ -113,7 +114,7 @@ class NascarV3Odds:
 
     def nascar_v3_odds_betting_market(
         self, market_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> BettingMarket3:
+    ) -> BettingMarketNascarApi:
         """Returns full line movement for a given BettingMarket. Due to the sheer size of the output and the level of
         detail, it is intended for historical data purposes and not for the most up-to-the-second lines.
 
@@ -141,7 +142,7 @@ class NascarV3Odds:
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket3]:
+    ) -> list[BettingMarketNascarApi]:
         """Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given
         BettingEventID.
 
@@ -182,7 +183,7 @@ class NascarV3Odds:
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket3]:
+    ) -> list[BettingMarketNascarApi]:
         """Returns Markets and available outcomes for a given event and market type requested. A lighter call than by
         BettingEventID as it only includes markets tagged with the specific MarketType, a full list of which is
         available for each sport in its Betting Metadata endpoint.
@@ -225,7 +226,7 @@ class NascarV3Odds:
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket3]:
+    ) -> list[BettingMarketNascarApi]:
         """Returns the markets and available outcomes for a given RaceID. Works the same as by BettingEventID but
         requires less ID mapping.
 
@@ -259,7 +260,7 @@ class NascarV3Odds:
 
     def nascar_v3_odds_betting_metadata(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> BettingEntityMetadataCollection3:
+    ) -> BettingEntityMetadataCollectionNascarApi:
         """Returns the list of MarketTypes, BetTypes, PeriodTypes, OutcomeTypes, and ResultTypes to map the IDs to
         descriptive names. Also includes a list of the MarketType, BetType & PeriodType combinations which we will have
         resulting for.
@@ -324,7 +325,7 @@ class NascarV3Odds:
 
     def nascar_v3_odds_sportsbooks_by_active(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Sportsbook]:
+    ) -> list[SportsbookCfbApi]:
         """A list of all available sportsbooks with their associated unique IDs.
 
         Args:
@@ -353,8 +354,8 @@ class AsyncNascarV3Odds:
         self._with_raw_response = AsyncNascarV3OddsWithRawResponse(client, server, auth)
 
     async def nascar_v3_odds_betting_events_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[BettingEvent5]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[BettingEventNascarApi]:
         """The list of current BettingEvents for the given date, from which Betting Market data can be gathered via the
         Betting Markets by Event endpoint, for all available Betting Market types (e.g. Player Props, Team Props.)
 
@@ -376,8 +377,12 @@ class AsyncNascarV3Odds:
         )
 
     async def nascar_v3_odds_betting_events_by_season(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[BettingEvent5]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[BettingEventNascarApi]:
         """The list of current BettingEvents for the given season, from which Betting Market data can be gathered via
         the Betting Markets by Event endpoint, for all available Betting Market types (e.g. Player Props, Team Props.)
 
@@ -399,8 +404,12 @@ class AsyncNascarV3Odds:
         )
 
     async def nascar_v3_odds_betting_market(
-        self, market_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> BettingMarket3:
+        self,
+        market_id: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> BettingMarketNascarApi:
         """Returns full line movement for a given BettingMarket. Due to the sheer size of the output and the level of
         detail, it is intended for historical data purposes and not for the most up-to-the-second lines.
 
@@ -427,8 +436,8 @@ class AsyncNascarV3Odds:
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket3]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[BettingMarketNascarApi]:
         """Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given
         BettingEventID.
 
@@ -468,8 +477,8 @@ class AsyncNascarV3Odds:
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket3]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[BettingMarketNascarApi]:
         """Returns Markets and available outcomes for a given event and market type requested. A lighter call than by
         BettingEventID as it only includes markets tagged with the specific MarketType, a full list of which is
         available for each sport in its Betting Metadata endpoint.
@@ -511,8 +520,8 @@ class AsyncNascarV3Odds:
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket3]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[BettingMarketNascarApi]:
         """Returns the markets and available outcomes for a given RaceID. Works the same as by BettingEventID but
         requires less ID mapping.
 
@@ -545,8 +554,8 @@ class AsyncNascarV3Odds:
         )
 
     async def nascar_v3_odds_betting_metadata(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> BettingEntityMetadataCollection3:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> BettingEntityMetadataCollectionNascarApi:
         """Returns the list of MarketTypes, BetTypes, PeriodTypes, OutcomeTypes, and ResultTypes to map the IDs to
         descriptive names. Also includes a list of the MarketType, BetType & PeriodType combinations which we will have
         resulting for.
@@ -568,7 +577,11 @@ class AsyncNascarV3Odds:
         )
 
     async def nascar_v3_odds_race_odds(
-        self, raceid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        raceid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> RaceOdds:
         """Returns pre-race for a given race. Only returns the most recently seen odds, not inclusive of line movement.
 
@@ -590,7 +603,11 @@ class AsyncNascarV3Odds:
         )
 
     async def nascar_v3_odds_race_odds_line_movement(
-        self, raceid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        raceid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> RaceOdds:
         """Returns pre-race for a given race. Only returns the most recently seen odds. This is inclusive of line
         movement; as it is best suited for viewing historical odds, its cache time is slower than the Race Odds
@@ -614,8 +631,8 @@ class AsyncNascarV3Odds:
         )
 
     async def nascar_v3_odds_sportsbooks_by_active(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Sportsbook]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[SportsbookCfbApi]:
         """A list of all available sportsbooks with their associated unique IDs.
 
         Args:
@@ -642,7 +659,7 @@ class AsyncNascarV3Odds:
 class NascarV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def nascar_v3_odds_betting_events_by_date(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[BettingEvent5], NascarV3OddsBettingEventsByDateErrorBody]:
+    ) -> ApiResult[list[BettingEventNascarApi], NascarV3OddsBettingEventsByDateErrorBody]:
         """The list of current BettingEvents for the given date, from which Betting Market data can be gathered via the
         Betting Markets by Event endpoint, for all available Betting Market types (e.g. Player Props, Team Props.)
 
@@ -659,14 +676,14 @@ class NascarV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             url_template=self._server.default("/v3/nascar/odds/{format}/BettingEventsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BettingEvent5]],
+            decoder=json_decoder[list[BettingEventNascarApi]],
             error_mapper=nascar_v3_odds_betting_events_by_date_error_mapper,
             request_options=request_options,
         )
 
     def nascar_v3_odds_betting_events_by_season(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[BettingEvent5], NascarV3OddsBettingEventsBySeasonErrorBody]:
+    ) -> ApiResult[list[BettingEventNascarApi], NascarV3OddsBettingEventsBySeasonErrorBody]:
         """The list of current BettingEvents for the given season, from which Betting Market data can be gathered via
         the Betting Markets by Event endpoint, for all available Betting Market types (e.g. Player Props, Team Props.)
 
@@ -683,14 +700,14 @@ class NascarV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             url_template=self._server.default("/v3/nascar/odds/{format}/BettingEvents/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BettingEvent5]],
+            decoder=json_decoder[list[BettingEventNascarApi]],
             error_mapper=nascar_v3_odds_betting_events_by_season_error_mapper,
             request_options=request_options,
         )
 
     def nascar_v3_odds_betting_market(
         self, market_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[BettingMarket3, NascarV3OddsBettingMarketErrorBody]:
+    ) -> ApiResult[BettingMarketNascarApi, NascarV3OddsBettingMarketErrorBody]:
         """Returns full line movement for a given BettingMarket. Due to the sheer size of the output and the level of
         detail, it is intended for historical data purposes and not for the most up-to-the-second lines.
 
@@ -707,7 +724,7 @@ class NascarV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             url_template=self._server.default("/v3/nascar/odds/{format}/BettingMarket/{marketId}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("marketId", market_id)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[BettingMarket3],
+            decoder=json_decoder[BettingMarketNascarApi],
             error_mapper=nascar_v3_odds_betting_market_error_mapper,
             request_options=request_options,
         )
@@ -719,7 +736,7 @@ class NascarV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket3], NascarV3OddsBettingMarketsByEventErrorBody]:
+    ) -> ApiResult[list[BettingMarketNascarApi], NascarV3OddsBettingMarketsByEventErrorBody]:
         """Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given
         BettingEventID.
 
@@ -749,7 +766,7 @@ class NascarV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             path_params=[param[FormatOrStr]("format", format_), param[str]("eventId", event_id)],
             query_params=[param[IncludeOrStr | None]("include", include)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BettingMarket3]],
+            decoder=json_decoder[list[BettingMarketNascarApi]],
             error_mapper=nascar_v3_odds_betting_markets_by_event_error_mapper,
             request_options=request_options,
         )
@@ -762,7 +779,7 @@ class NascarV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket3], NascarV3OddsBettingMarketsByMarketTypeErrorBody]:
+    ) -> ApiResult[list[BettingMarketNascarApi], NascarV3OddsBettingMarketsByMarketTypeErrorBody]:
         """Returns Markets and available outcomes for a given event and market type requested. A lighter call than by
         BettingEventID as it only includes markets tagged with the specific MarketType, a full list of which is
         available for each sport in its Betting Metadata endpoint.
@@ -801,7 +818,7 @@ class NascarV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             ],
             query_params=[param[IncludeOrStr | None]("include", include)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BettingMarket3]],
+            decoder=json_decoder[list[BettingMarketNascarApi]],
             error_mapper=nascar_v3_odds_betting_markets_by_market_type_error_mapper,
             request_options=request_options,
         )
@@ -813,7 +830,7 @@ class NascarV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket3], NascarV3OddsBettingMarketsByRaceErrorBody]:
+    ) -> ApiResult[list[BettingMarketNascarApi], NascarV3OddsBettingMarketsByRaceErrorBody]:
         """Returns the markets and available outcomes for a given RaceID. Works the same as by BettingEventID but
         requires less ID mapping.
 
@@ -842,14 +859,14 @@ class NascarV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             path_params=[param[FormatOrStr]("format", format_), param[str]("raceID", race_id)],
             query_params=[param[IncludeOrStr | None]("include", include)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BettingMarket3]],
+            decoder=json_decoder[list[BettingMarketNascarApi]],
             error_mapper=nascar_v3_odds_betting_markets_by_race_error_mapper,
             request_options=request_options,
         )
 
     def nascar_v3_odds_betting_metadata(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[BettingEntityMetadataCollection3, NascarV3OddsBettingMetadataErrorBody]:
+    ) -> ApiResult[BettingEntityMetadataCollectionNascarApi, NascarV3OddsBettingMetadataErrorBody]:
         """Returns the list of MarketTypes, BetTypes, PeriodTypes, OutcomeTypes, and ResultTypes to map the IDs to
         descriptive names. Also includes a list of the MarketType, BetType & PeriodType combinations which we will have
         resulting for.
@@ -866,7 +883,7 @@ class NascarV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             url_template=self._server.default("/v3/nascar/odds/{format}/BettingMetaData"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[BettingEntityMetadataCollection3],
+            decoder=json_decoder[BettingEntityMetadataCollectionNascarApi],
             error_mapper=nascar_v3_odds_betting_metadata_error_mapper,
             request_options=request_options,
         )
@@ -921,7 +938,7 @@ class NascarV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
 
     def nascar_v3_odds_sportsbooks_by_active(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Sportsbook], NascarV3OddsSportsbooksByActiveErrorBody]:
+    ) -> ApiResult[list[SportsbookCfbApi], NascarV3OddsSportsbooksByActiveErrorBody]:
         """A list of all available sportsbooks with their associated unique IDs.
 
         Args:
@@ -936,7 +953,7 @@ class NascarV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
             url_template=self._server.default("/v3/nascar/odds/{format}/ActiveSportsbooks"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Sportsbook]],
+            decoder=json_decoder[list[SportsbookCfbApi]],
             error_mapper=nascar_v3_odds_sportsbooks_by_active_error_mapper,
             request_options=request_options,
         )
@@ -944,8 +961,8 @@ class NascarV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSche
 
 class AsyncNascarV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def nascar_v3_odds_betting_events_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[BettingEvent5], NascarV3OddsBettingEventsByDateErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[BettingEventNascarApi], NascarV3OddsBettingEventsByDateErrorBody]:
         """The list of current BettingEvents for the given date, from which Betting Market data can be gathered via the
         Betting Markets by Event endpoint, for all available Betting Market types (e.g. Player Props, Team Props.)
 
@@ -962,14 +979,18 @@ class AsyncNascarV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             url_template=self._server.default("/v3/nascar/odds/{format}/BettingEventsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BettingEvent5]],
+            decoder=async_json_decoder[list[BettingEventNascarApi]],
             error_mapper=nascar_v3_odds_betting_events_by_date_error_mapper,
             request_options=request_options,
         )
 
     async def nascar_v3_odds_betting_events_by_season(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[BettingEvent5], NascarV3OddsBettingEventsBySeasonErrorBody]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[BettingEventNascarApi], NascarV3OddsBettingEventsBySeasonErrorBody]:
         """The list of current BettingEvents for the given season, from which Betting Market data can be gathered via
         the Betting Markets by Event endpoint, for all available Betting Market types (e.g. Player Props, Team Props.)
 
@@ -986,14 +1007,18 @@ class AsyncNascarV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             url_template=self._server.default("/v3/nascar/odds/{format}/BettingEvents/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BettingEvent5]],
+            decoder=async_json_decoder[list[BettingEventNascarApi]],
             error_mapper=nascar_v3_odds_betting_events_by_season_error_mapper,
             request_options=request_options,
         )
 
     async def nascar_v3_odds_betting_market(
-        self, market_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[BettingMarket3, NascarV3OddsBettingMarketErrorBody]:
+        self,
+        market_id: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[BettingMarketNascarApi, NascarV3OddsBettingMarketErrorBody]:
         """Returns full line movement for a given BettingMarket. Due to the sheer size of the output and the level of
         detail, it is intended for historical data purposes and not for the most up-to-the-second lines.
 
@@ -1010,7 +1035,7 @@ class AsyncNascarV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             url_template=self._server.default("/v3/nascar/odds/{format}/BettingMarket/{marketId}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("marketId", market_id)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[BettingMarket3],
+            decoder=async_json_decoder[BettingMarketNascarApi],
             error_mapper=nascar_v3_odds_betting_market_error_mapper,
             request_options=request_options,
         )
@@ -1021,8 +1046,8 @@ class AsyncNascarV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket3], NascarV3OddsBettingMarketsByEventErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[BettingMarketNascarApi], NascarV3OddsBettingMarketsByEventErrorBody]:
         """Returns the markets of all available types (e.g. Player Props, Team Props) and available outcomes for a given
         BettingEventID.
 
@@ -1052,7 +1077,7 @@ class AsyncNascarV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             path_params=[param[FormatOrStr]("format", format_), param[str]("eventId", event_id)],
             query_params=[param[IncludeOrStr | None]("include", include)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BettingMarket3]],
+            decoder=async_json_decoder[list[BettingMarketNascarApi]],
             error_mapper=nascar_v3_odds_betting_markets_by_event_error_mapper,
             request_options=request_options,
         )
@@ -1064,8 +1089,8 @@ class AsyncNascarV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket3], NascarV3OddsBettingMarketsByMarketTypeErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[BettingMarketNascarApi], NascarV3OddsBettingMarketsByMarketTypeErrorBody]:
         """Returns Markets and available outcomes for a given event and market type requested. A lighter call than by
         BettingEventID as it only includes markets tagged with the specific MarketType, a full list of which is
         available for each sport in its Betting Metadata endpoint.
@@ -1104,7 +1129,7 @@ class AsyncNascarV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             ],
             query_params=[param[IncludeOrStr | None]("include", include)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BettingMarket3]],
+            decoder=async_json_decoder[list[BettingMarketNascarApi]],
             error_mapper=nascar_v3_odds_betting_markets_by_market_type_error_mapper,
             request_options=request_options,
         )
@@ -1115,8 +1140,8 @@ class AsyncNascarV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket3], NascarV3OddsBettingMarketsByRaceErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[BettingMarketNascarApi], NascarV3OddsBettingMarketsByRaceErrorBody]:
         """Returns the markets and available outcomes for a given RaceID. Works the same as by BettingEventID but
         requires less ID mapping.
 
@@ -1145,14 +1170,14 @@ class AsyncNascarV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             path_params=[param[FormatOrStr]("format", format_), param[str]("raceID", race_id)],
             query_params=[param[IncludeOrStr | None]("include", include)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BettingMarket3]],
+            decoder=async_json_decoder[list[BettingMarketNascarApi]],
             error_mapper=nascar_v3_odds_betting_markets_by_race_error_mapper,
             request_options=request_options,
         )
 
     async def nascar_v3_odds_betting_metadata(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[BettingEntityMetadataCollection3, NascarV3OddsBettingMetadataErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[BettingEntityMetadataCollectionNascarApi, NascarV3OddsBettingMetadataErrorBody]:
         """Returns the list of MarketTypes, BetTypes, PeriodTypes, OutcomeTypes, and ResultTypes to map the IDs to
         descriptive names. Also includes a list of the MarketType, BetType & PeriodType combinations which we will have
         resulting for.
@@ -1169,13 +1194,17 @@ class AsyncNascarV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             url_template=self._server.default("/v3/nascar/odds/{format}/BettingMetaData"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[BettingEntityMetadataCollection3],
+            decoder=async_json_decoder[BettingEntityMetadataCollectionNascarApi],
             error_mapper=nascar_v3_odds_betting_metadata_error_mapper,
             request_options=request_options,
         )
 
     async def nascar_v3_odds_race_odds(
-        self, raceid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        raceid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[RaceOdds, NascarV3OddsRaceOddsErrorBody]:
         """Returns pre-race for a given race. Only returns the most recently seen odds, not inclusive of line movement.
 
@@ -1198,7 +1227,11 @@ class AsyncNascarV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
         )
 
     async def nascar_v3_odds_race_odds_line_movement(
-        self, raceid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        raceid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[RaceOdds, NascarV3OddsRaceOddsLineMovementErrorBody]:
         """Returns pre-race for a given race. Only returns the most recently seen odds. This is inclusive of line
         movement; as it is best suited for viewing historical odds, its cache time is slower than the Race Odds
@@ -1223,8 +1256,8 @@ class AsyncNascarV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
         )
 
     async def nascar_v3_odds_sportsbooks_by_active(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Sportsbook], NascarV3OddsSportsbooksByActiveErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[SportsbookCfbApi], NascarV3OddsSportsbooksByActiveErrorBody]:
         """A list of all available sportsbooks with their associated unique IDs.
 
         Args:
@@ -1239,7 +1272,7 @@ class AsyncNascarV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server
             url_template=self._server.default("/v3/nascar/odds/{format}/ActiveSportsbooks"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Sportsbook]],
+            decoder=async_json_decoder[list[SportsbookCfbApi]],
             error_mapper=nascar_v3_odds_sportsbooks_by_active_error_mapper,
             request_options=request_options,
         )

@@ -4,8 +4,8 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
-from .quarter1 import Quarter1, Quarter1Dict
-from .series2 import Series2, Series2Dict
+from .quarter_nba_api import QuarterNbaApi, QuarterNbaApiDict
+from .series_variant_krsnqy import SeriesVariantKrsnqy, SeriesVariantKrsnqyDict
 
 
 class Game(SdkBaseModel):
@@ -108,7 +108,7 @@ class Game(SdkBaseModel):
     """Indicates whether the game is over and the final score has been verified and closed out. Note: it is recommend
     for bet resulting to use IsClosed = True rather than simply Final game status"""
 
-    quarters: Optional[list[Quarter1]] = Field(default=UNSET, alias="Quarters")
+    quarters: Optional[list[QuarterNbaApi]] = Field(default=UNSET, alias="Quarters")
     """The details of the quarters (including overtime periods) for this game."""
 
     game_end_date_time: OptionalNullable[str] = Field(default=UNSET, alias="GameEndDateTime")
@@ -144,7 +144,7 @@ class Game(SdkBaseModel):
     date_time_utc: OptionalNullable[str] = Field(default=UNSET, alias="DateTimeUTC")
     """The date and time of the game in UTC"""
 
-    series_info: Optional[Series2] = Field(default=UNSET, alias="SeriesInfo")
+    series_info: Optional[SeriesVariantKrsnqy] = Field(default=UNSET, alias="SeriesInfo")
     """Contains relevant series data for playoff series only - HomeTeamWins, AwayTeamWins, GameNumber, and MaxLength"""
 
     inseason_tournament: OptionalNullable[bool] = Field(default=UNSET, alias="InseasonTournament")
@@ -191,7 +191,7 @@ class GameDict(TypedDict):
     point_spread_home_team_money_line: NotRequired[int | None]
     last_play: NotRequired[str | None]
     is_closed: NotRequired[bool]
-    quarters: NotRequired[list[Quarter1Dict]]
+    quarters: NotRequired[list[QuarterNbaApiDict]]
     game_end_date_time: NotRequired[str | None]
     home_rotation_number: NotRequired[int | None]
     away_rotation_number: NotRequired[int | None]
@@ -203,7 +203,7 @@ class GameDict(TypedDict):
     referee_id: NotRequired[int | None]
     alternate_id: NotRequired[int | None]
     date_time_utc: NotRequired[str | None]
-    series_info: NotRequired[Series2Dict]
+    series_info: NotRequired[SeriesVariantKrsnqyDict]
     inseason_tournament: NotRequired[bool | None]
     rescheduled_from_game_id: NotRequired[int | None]
     rescheduled_game_id: NotRequired[int | None]

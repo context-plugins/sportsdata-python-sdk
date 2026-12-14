@@ -5,7 +5,7 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
 from .penalty import Penalty, PenaltyDict
-from .scoring_play2 import ScoringPlay2, ScoringPlay2Dict
+from .scoring_play_nhl_api import ScoringPlayNhlApi, ScoringPlayNhlApiDict
 
 
 class Period(SdkBaseModel):
@@ -24,7 +24,7 @@ class Period(SdkBaseModel):
     home_score: OptionalNullable[int] = Field(default=UNSET, alias="HomeScore")
     """Total goals scored by the home team in the period"""
 
-    scoring_plays: Optional[list[ScoringPlay2]] = Field(default=UNSET, alias="ScoringPlays")
+    scoring_plays: Optional[list[ScoringPlayNhlApi]] = Field(default=UNSET, alias="ScoringPlays")
     """The details of the scoring plays that occurred during this period"""
 
     penalties: Optional[list[Penalty]] = Field(default=UNSET, alias="Penalties")
@@ -37,5 +37,5 @@ class PeriodDict(TypedDict):
     name: NotRequired[str | None]
     away_score: NotRequired[int | None]
     home_score: NotRequired[int | None]
-    scoring_plays: NotRequired[list[ScoringPlay2Dict]]
+    scoring_plays: NotRequired[list[ScoringPlayNhlApiDict]]
     penalties: NotRequired[list[PenaltyDict]]

@@ -4,7 +4,7 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
-from .tournament2 import Tournament2, Tournament2Dict
+from .tournament_dfs_slate_tournament import TournamentDfsSlateTournament, TournamentDfsSlateTournamentDict
 
 
 class DfsSlateTournament(SdkBaseModel):
@@ -18,7 +18,7 @@ class DfsSlateTournament(SdkBaseModel):
     """The unique ID that this SlateTournament refers to. Note: This points to data in the respective sports'
     schedule/game/box score feeds."""
 
-    tournament: Optional[Tournament2] = Field(default=UNSET, alias="Tournament")
+    tournament: Optional[TournamentDfsSlateTournament] = Field(default=UNSET, alias="Tournament")
     """The details of the Tournament that this SlateTournament refers to."""
 
     operator_tournament_id: OptionalNullable[int] = Field(default=UNSET, alias="OperatorTournamentID")
@@ -32,6 +32,6 @@ class DfsSlateTournamentDict(TypedDict):
     slate_tournament_id: NotRequired[int]
     slate_id: NotRequired[int]
     tournament_id: NotRequired[int | None]
-    tournament: NotRequired[Tournament2Dict]
+    tournament: NotRequired[TournamentDfsSlateTournamentDict]
     operator_tournament_id: NotRequired[int | None]
     removed_by_operator: NotRequired[bool | None]

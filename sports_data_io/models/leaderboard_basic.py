@@ -5,11 +5,11 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
 from .player_tournament_basic import PlayerTournamentBasic, PlayerTournamentBasicDict
-from .tournament_basic2 import TournamentBasic2, TournamentBasic2Dict
+from .tournament_basic_leaderboard_basic import TournamentBasicLeaderboardBasic, TournamentBasicLeaderboardBasicDict
 
 
 class LeaderboardBasic(SdkBaseModel):
-    tournament: Optional[TournamentBasic2] = Field(default=UNSET, alias="Tournament")
+    tournament: Optional[TournamentBasicLeaderboardBasic] = Field(default=UNSET, alias="Tournament")
     """The details of the tournament for this event"""
 
     players: Optional[list[PlayerTournamentBasic]] = Field(default=UNSET, alias="Players")
@@ -17,5 +17,5 @@ class LeaderboardBasic(SdkBaseModel):
 
 
 class LeaderboardBasicDict(TypedDict):
-    tournament: NotRequired[TournamentBasic2Dict]
+    tournament: NotRequired[TournamentBasicLeaderboardBasicDict]
     players: NotRequired[list[PlayerTournamentBasicDict]]

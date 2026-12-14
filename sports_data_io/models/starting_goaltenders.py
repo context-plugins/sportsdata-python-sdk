@@ -4,8 +4,11 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
-from .goaltender1 import Goaltender1, Goaltender1Dict
-from .goaltender3 import Goaltender3, Goaltender3Dict
+from .goaltender_starting_goaltenders import GoaltenderStartingGoaltenders, GoaltenderStartingGoaltendersDict
+from .goaltender_starting_goaltenders_variant_hljusx import (
+    GoaltenderStartingGoaltendersVariantHljusx,
+    GoaltenderStartingGoaltendersVariantHljusxDict,
+)
 
 
 class StartingGoaltenders(SdkBaseModel):
@@ -41,10 +44,10 @@ class StartingGoaltenders(SdkBaseModel):
     away_team: OptionalNullable[str] = Field(default=UNSET, alias="AwayTeam")
     """The abbreviation [Key] of the away team"""
 
-    home_goaltender: Optional[Goaltender3] = Field(default=UNSET, alias="HomeGoaltender")
+    home_goaltender: Optional[GoaltenderStartingGoaltendersVariantHljusx] = Field(default=UNSET, alias="HomeGoaltender")
     """The information of the home goaltender (PlayerID, TeamID, Team, First & Last Name, Jersey Number, Confirmed)"""
 
-    away_goaltender: Optional[Goaltender1] = Field(default=UNSET, alias="AwayGoaltender")
+    away_goaltender: Optional[GoaltenderStartingGoaltenders] = Field(default=UNSET, alias="AwayGoaltender")
     """The information of the away goaltender (PlayerID, TeamID, Team, First & Last Name, Jersey Number, Confirmed)"""
 
 
@@ -59,5 +62,5 @@ class StartingGoaltendersDict(TypedDict):
     home_team: NotRequired[str | None]
     away_team_id: NotRequired[int | None]
     away_team: NotRequired[str | None]
-    home_goaltender: NotRequired[Goaltender3Dict]
-    away_goaltender: NotRequired[Goaltender1Dict]
+    home_goaltender: NotRequired[GoaltenderStartingGoaltendersVariantHljusxDict]
+    away_goaltender: NotRequired[GoaltenderStartingGoaltendersDict]

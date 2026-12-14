@@ -6,6 +6,7 @@ from ..core import (
     ApiResult,
     AsyncAnySchemes,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -99,19 +100,19 @@ from ..errors.cbb_v3_scores_tournament_hierarchy_error import (
     CbbV3ScoresTournamentHierarchyErrorBody,
     cbb_v3_scores_tournament_hierarchy_error_mapper,
 )
-from ..models.conference1 import Conference1
+from ..models.conference_cbb_api import ConferenceCbbApi
 from ..models.enums.format import Format, FormatOrStr
-from ..models.game9 import Game9
-from ..models.player5 import Player5
-from ..models.player_basic5 import PlayerBasic5
-from ..models.schedule_basic5 import ScheduleBasic5
-from ..models.score_basic5 import ScoreBasic5
-from ..models.season3 import Season3
-from ..models.stadium1 import Stadium1
-from ..models.team5 import Team5
-from ..models.team_basic2 import TeamBasic2
-from ..models.team_game5 import TeamGame5
-from ..models.team_season5 import TeamSeason5
+from ..models.game_cbb_api import GameCbbApi
+from ..models.player_basic_cbb_api import PlayerBasicCbbApi
+from ..models.player_cbb_api import PlayerCbbApi
+from ..models.schedule_basic_cbb_api import ScheduleBasicCbbApi
+from ..models.score_basic_cbb_api import ScoreBasicCbbApi
+from ..models.season_cbb_api import SeasonCbbApi
+from ..models.stadium_cbb_api import StadiumCbbApi
+from ..models.team_basic_cbb_api import TeamBasicCbbApi
+from ..models.team_cbb_api import TeamCbbApi
+from ..models.team_game_cbb_api import TeamGameCbbApi
+from ..models.team_season_cbb_api import TeamSeasonCbbApi
 from ..models.tournament import Tournament
 from ..server.server import Server
 
@@ -144,7 +145,7 @@ class CbbV3Scores:
 
     def cbb_v3_scores_games_by_date_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Game9]:
+    ) -> list[GameCbbApi]:
         """Full scores and gameday info, including half scores, delivered after the game ends.
 
         Args:
@@ -166,7 +167,7 @@ class CbbV3Scores:
 
     def cbb_v3_scores_games_by_date_live_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Game9]:
+    ) -> list[GameCbbApi]:
         """Full scores and gameday info delivered live and post-game. Live data includes half and score info. Gameday
         info includes weather, TV channel etc
 
@@ -189,7 +190,7 @@ class CbbV3Scores:
 
     def cbb_v3_scores_games_by_season(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Game9]:
+    ) -> list[GameCbbApi]:
         """A full schedule of games for a given season.
 
         Args:
@@ -212,7 +213,7 @@ class CbbV3Scores:
 
     def cbb_v3_scores_games_by_season_final(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Game9]:
+    ) -> list[GameCbbApi]:
         """Full scores and gameday info, including half scores, for all games of a given season, delivered after each
         game ends
 
@@ -236,7 +237,7 @@ class CbbV3Scores:
 
     def cbb_v3_scores_games_basic_by_date(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[ScoreBasic5]:
+    ) -> list[ScoreBasicCbbApi]:
         """A slimmed-down score endpoint, giving just the quarter scores and final score, for simple applications.
 
         Args:
@@ -258,7 +259,7 @@ class CbbV3Scores:
 
     def cbb_v3_scores_league_hierarchy(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Conference1]:
+    ) -> list[ConferenceCbbApi]:
         """Returns the list of conferences, their teams, and standings.
 
         Args:
@@ -277,7 +278,7 @@ class CbbV3Scores:
 
     def cbb_v3_scores_player_details_by_active(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Player5]:
+    ) -> list[PlayerCbbApi]:
         """Full player bio and details, including injury notes, for all active players.
 
         Args:
@@ -298,7 +299,7 @@ class CbbV3Scores:
 
     def cbb_v3_scores_player_details_by_active2(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerBasic5]:
+    ) -> list[PlayerBasicCbbApi]:
         """Full player bio and details, including injury notes, for all active players.
 
         Args:
@@ -319,7 +320,7 @@ class CbbV3Scores:
 
     def cbb_v3_scores_player_details_by_injured(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Player5]:
+    ) -> list[PlayerCbbApi]:
         """This endpoint provides all currently injured college basketball players, along with injury details.
 
         Args:
@@ -340,7 +341,7 @@ class CbbV3Scores:
 
     def cbb_v3_scores_player_details_by_team(
         self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Player5]:
+    ) -> list[PlayerCbbApi]:
         """Full player bio and details, including injury notes, for all available players by team.
 
         Args:
@@ -362,7 +363,7 @@ class CbbV3Scores:
 
     def cbb_v3_scores_player_profiles_by_team(
         self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerBasic5]:
+    ) -> list[PlayerBasicCbbApi]:
         """Roster information for a given team. Player profiles include basic biographical information, position, etc.
         Specify a team code parameter to receive all players currently on that team.
 
@@ -390,7 +391,7 @@ class CbbV3Scores:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[Game9]:
+    ) -> list[GameCbbApi]:
         """A list of all a team's games for a given season.
 
         Args:
@@ -414,7 +415,7 @@ class CbbV3Scores:
 
     def cbb_v3_scores_schedules_basic(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[ScheduleBasic5]:
+    ) -> list[ScheduleBasicCbbApi]:
         """A lightweight schedule endpoint without gameday information. Home and away teams, the date and time of the
         game, and season type etc. are included. Ideal for the most basic information required to build a schedule.
 
@@ -438,7 +439,7 @@ class CbbV3Scores:
 
     def cbb_v3_scores_season_current(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> Season3:
+    ) -> SeasonCbbApi:
         """Year of the current season. This value changes at the start of the new league year. For leagues that run over
         two years, this is the year the season starts, not ends.
 
@@ -458,7 +459,7 @@ class CbbV3Scores:
 
     def cbb_v3_scores_stadiums(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Stadium1]:
+    ) -> list[StadiumCbbApi]:
         """Returns all stadiums in CBB with school, capacity, latitude/longitude, city and state (and where applicable
         country.)
 
@@ -482,7 +483,7 @@ class CbbV3Scores:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[TeamGame5]:
+    ) -> list[TeamGameCbbApi]:
         """Game by game log of total team statistics.
 
         Args:
@@ -506,7 +507,7 @@ class CbbV3Scores:
 
     def cbb_v3_scores_team_game_stats_by_date_live_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[TeamGame5]:
+    ) -> list[TeamGameCbbApi]:
         """Returns the box score statistical record team-wide (aggregated from all players) for teams playing on a given
         date, both live and post-game.
 
@@ -529,7 +530,7 @@ class CbbV3Scores:
 
     def cbb_v3_scores_team_profiles_all(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Team5]:
+    ) -> list[TeamCbbApi]:
         """Full team information: team name and city, school, conference, and colors. Also contains full stadium data.
         This endpoint returns all teams regardless of current active status.
 
@@ -549,7 +550,7 @@ class CbbV3Scores:
 
     def cbb_v3_scores_team_season_stats(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[TeamSeason5]:
+    ) -> list[TeamSeasonCbbApi]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for all teams
         (aggregated from all players) for a given season.
 
@@ -573,7 +574,7 @@ class CbbV3Scores:
 
     def cbb_v3_scores_teams_basic_all(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[TeamBasic2]:
+    ) -> list[TeamBasicCbbApi]:
         """The most basic top-line team information, such as team name, school and city, conference and division,
         stadium ID, and team colors. Returns all teams regardless of current active status.
 
@@ -623,7 +624,7 @@ class AsyncCbbV3Scores:
         self._with_raw_response = AsyncCbbV3ScoresWithRawResponse(client, server, auth)
 
     async def cbb_v3_scores_are_games_in_progress(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> bool:
         """Returns <code>true</code> if there is at least one game being played at the time of the request or
         <code>false</code> if there are none.
@@ -645,8 +646,8 @@ class AsyncCbbV3Scores:
         )
 
     async def cbb_v3_scores_games_by_date_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Game9]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[GameCbbApi]:
         """Full scores and gameday info, including half scores, delivered after the game ends.
 
         Args:
@@ -667,8 +668,8 @@ class AsyncCbbV3Scores:
         )
 
     async def cbb_v3_scores_games_by_date_live_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Game9]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[GameCbbApi]:
         """Full scores and gameday info delivered live and post-game. Live data includes half and score info. Gameday
         info includes weather, TV channel etc
 
@@ -690,8 +691,12 @@ class AsyncCbbV3Scores:
         )
 
     async def cbb_v3_scores_games_by_season(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Game9]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[GameCbbApi]:
         """A full schedule of games for a given season.
 
         Args:
@@ -713,8 +718,12 @@ class AsyncCbbV3Scores:
         )
 
     async def cbb_v3_scores_games_by_season_final(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Game9]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[GameCbbApi]:
         """Full scores and gameday info, including half scores, for all games of a given season, delivered after each
         game ends
 
@@ -737,8 +746,8 @@ class AsyncCbbV3Scores:
         )
 
     async def cbb_v3_scores_games_basic_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[ScoreBasic5]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[ScoreBasicCbbApi]:
         """A slimmed-down score endpoint, giving just the quarter scores and final score, for simple applications.
 
         Args:
@@ -759,8 +768,8 @@ class AsyncCbbV3Scores:
         )
 
     async def cbb_v3_scores_league_hierarchy(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Conference1]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[ConferenceCbbApi]:
         """Returns the list of conferences, their teams, and standings.
 
         Args:
@@ -780,8 +789,8 @@ class AsyncCbbV3Scores:
         )
 
     async def cbb_v3_scores_player_details_by_active(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Player5]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[PlayerCbbApi]:
         """Full player bio and details, including injury notes, for all active players.
 
         Args:
@@ -801,8 +810,8 @@ class AsyncCbbV3Scores:
         )
 
     async def cbb_v3_scores_player_details_by_active2(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerBasic5]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[PlayerBasicCbbApi]:
         """Full player bio and details, including injury notes, for all active players.
 
         Args:
@@ -822,8 +831,8 @@ class AsyncCbbV3Scores:
         )
 
     async def cbb_v3_scores_player_details_by_injured(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Player5]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[PlayerCbbApi]:
         """This endpoint provides all currently injured college basketball players, along with injury details.
 
         Args:
@@ -843,8 +852,8 @@ class AsyncCbbV3Scores:
         )
 
     async def cbb_v3_scores_player_details_by_team(
-        self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Player5]:
+        self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[PlayerCbbApi]:
         """Full player bio and details, including injury notes, for all available players by team.
 
         Args:
@@ -865,8 +874,8 @@ class AsyncCbbV3Scores:
         )
 
     async def cbb_v3_scores_player_profiles_by_team(
-        self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerBasic5]:
+        self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[PlayerBasicCbbApi]:
         """Roster information for a given team. Player profiles include basic biographical information, position, etc.
         Specify a team code parameter to receive all players currently on that team.
 
@@ -893,8 +902,8 @@ class AsyncCbbV3Scores:
         team: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[Game9]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[GameCbbApi]:
         """A list of all a team's games for a given season.
 
         Args:
@@ -917,8 +926,12 @@ class AsyncCbbV3Scores:
         )
 
     async def cbb_v3_scores_schedules_basic(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[ScheduleBasic5]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[ScheduleBasicCbbApi]:
         """A lightweight schedule endpoint without gameday information. Home and away teams, the date and time of the
         game, and season type etc. are included. Ideal for the most basic information required to build a schedule.
 
@@ -941,8 +954,8 @@ class AsyncCbbV3Scores:
         )
 
     async def cbb_v3_scores_season_current(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> Season3:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> SeasonCbbApi:
         """Year of the current season. This value changes at the start of the new league year. For leagues that run over
         two years, this is the year the season starts, not ends.
 
@@ -961,8 +974,8 @@ class AsyncCbbV3Scores:
         )
 
     async def cbb_v3_scores_stadiums(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Stadium1]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[StadiumCbbApi]:
         """Returns all stadiums in CBB with school, capacity, latitude/longitude, city and state (and where applicable
         country.)
 
@@ -987,8 +1000,8 @@ class AsyncCbbV3Scores:
         numberofgames: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[TeamGame5]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[TeamGameCbbApi]:
         """Game by game log of total team statistics.
 
         Args:
@@ -1011,8 +1024,8 @@ class AsyncCbbV3Scores:
         )
 
     async def cbb_v3_scores_team_game_stats_by_date_live_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[TeamGame5]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[TeamGameCbbApi]:
         """Returns the box score statistical record team-wide (aggregated from all players) for teams playing on a given
         date, both live and post-game.
 
@@ -1034,8 +1047,8 @@ class AsyncCbbV3Scores:
         )
 
     async def cbb_v3_scores_team_profiles_all(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Team5]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[TeamCbbApi]:
         """Full team information: team name and city, school, conference, and colors. Also contains full stadium data.
         This endpoint returns all teams regardless of current active status.
 
@@ -1056,8 +1069,12 @@ class AsyncCbbV3Scores:
         )
 
     async def cbb_v3_scores_team_season_stats(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[TeamSeason5]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[TeamSeasonCbbApi]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for all teams
         (aggregated from all players) for a given season.
 
@@ -1080,8 +1097,8 @@ class AsyncCbbV3Scores:
         )
 
     async def cbb_v3_scores_teams_basic_all(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[TeamBasic2]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[TeamBasicCbbApi]:
         """The most basic top-line team information, such as team name, school and city, conference and division,
         stadium ID, and team colors. Returns all teams regardless of current active status.
 
@@ -1102,7 +1119,11 @@ class AsyncCbbV3Scores:
         )
 
     async def cbb_v3_scores_tournament_hierarchy(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> Tournament:
         """Returns tournament info and games associated with the NCAA Tournament for the given season.
 
@@ -1154,7 +1175,7 @@ class CbbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
 
     def cbb_v3_scores_games_by_date_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Game9], CbbV3ScoresGamesByDateFinalErrorBody]:
+    ) -> ApiResult[list[GameCbbApi], CbbV3ScoresGamesByDateFinalErrorBody]:
         """Full scores and gameday info, including half scores, delivered after the game ends.
 
         Args:
@@ -1170,14 +1191,14 @@ class CbbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/cbb/scores/{format}/GamesByDateFinal/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Game9]],
+            decoder=json_decoder[list[GameCbbApi]],
             error_mapper=cbb_v3_scores_games_by_date_final_error_mapper,
             request_options=request_options,
         )
 
     def cbb_v3_scores_games_by_date_live_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Game9], CbbV3ScoresGamesByDateLiveFinalErrorBody]:
+    ) -> ApiResult[list[GameCbbApi], CbbV3ScoresGamesByDateLiveFinalErrorBody]:
         """Full scores and gameday info delivered live and post-game. Live data includes half and score info. Gameday
         info includes weather, TV channel etc
 
@@ -1194,14 +1215,14 @@ class CbbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/cbb/scores/{format}/GamesByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Game9]],
+            decoder=json_decoder[list[GameCbbApi]],
             error_mapper=cbb_v3_scores_games_by_date_live_final_error_mapper,
             request_options=request_options,
         )
 
     def cbb_v3_scores_games_by_season(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Game9], CbbV3ScoresGamesBySeasonErrorBody]:
+    ) -> ApiResult[list[GameCbbApi], CbbV3ScoresGamesBySeasonErrorBody]:
         """A full schedule of games for a given season.
 
         Args:
@@ -1218,14 +1239,14 @@ class CbbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/cbb/scores/{format}/Games/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Game9]],
+            decoder=json_decoder[list[GameCbbApi]],
             error_mapper=cbb_v3_scores_games_by_season_error_mapper,
             request_options=request_options,
         )
 
     def cbb_v3_scores_games_by_season_final(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Game9], CbbV3ScoresGamesBySeasonFinalErrorBody]:
+    ) -> ApiResult[list[GameCbbApi], CbbV3ScoresGamesBySeasonFinalErrorBody]:
         """Full scores and gameday info, including half scores, for all games of a given season, delivered after each
         game ends
 
@@ -1243,14 +1264,14 @@ class CbbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/cbb/scores/{format}/GamesFinal/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Game9]],
+            decoder=json_decoder[list[GameCbbApi]],
             error_mapper=cbb_v3_scores_games_by_season_final_error_mapper,
             request_options=request_options,
         )
 
     def cbb_v3_scores_games_basic_by_date(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[ScoreBasic5], CbbV3ScoresGamesBasicByDateErrorBody]:
+    ) -> ApiResult[list[ScoreBasicCbbApi], CbbV3ScoresGamesBasicByDateErrorBody]:
         """A slimmed-down score endpoint, giving just the quarter scores and final score, for simple applications.
 
         Args:
@@ -1266,14 +1287,14 @@ class CbbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/cbb/scores/{format}/ScoresBasic/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[ScoreBasic5]],
+            decoder=json_decoder[list[ScoreBasicCbbApi]],
             error_mapper=cbb_v3_scores_games_basic_by_date_error_mapper,
             request_options=request_options,
         )
 
     def cbb_v3_scores_league_hierarchy(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Conference1], CbbV3ScoresLeagueHierarchyErrorBody]:
+    ) -> ApiResult[list[ConferenceCbbApi], CbbV3ScoresLeagueHierarchyErrorBody]:
         """Returns the list of conferences, their teams, and standings.
 
         Args:
@@ -1288,14 +1309,14 @@ class CbbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/cbb/scores/{format}/LeagueHierarchy"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Conference1]],
+            decoder=json_decoder[list[ConferenceCbbApi]],
             error_mapper=cbb_v3_scores_league_hierarchy_error_mapper,
             request_options=request_options,
         )
 
     def cbb_v3_scores_player_details_by_active(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Player5], CbbV3ScoresPlayerDetailsByActiveErrorBody]:
+    ) -> ApiResult[list[PlayerCbbApi], CbbV3ScoresPlayerDetailsByActiveErrorBody]:
         """Full player bio and details, including injury notes, for all active players.
 
         Args:
@@ -1310,14 +1331,14 @@ class CbbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/cbb/scores/{format}/Players"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Player5]],
+            decoder=json_decoder[list[PlayerCbbApi]],
             error_mapper=cbb_v3_scores_player_details_by_active_error_mapper,
             request_options=request_options,
         )
 
     def cbb_v3_scores_player_details_by_active2(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerBasic5], CbbV3ScoresPlayerDetailsByActive2ErrorBody]:
+    ) -> ApiResult[list[PlayerBasicCbbApi], CbbV3ScoresPlayerDetailsByActive2ErrorBody]:
         """Full player bio and details, including injury notes, for all active players.
 
         Args:
@@ -1332,14 +1353,14 @@ class CbbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/cbb/scores/{format}/PlayersByActive"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[PlayerBasic5]],
+            decoder=json_decoder[list[PlayerBasicCbbApi]],
             error_mapper=cbb_v3_scores_player_details_by_active2_error_mapper,
             request_options=request_options,
         )
 
     def cbb_v3_scores_player_details_by_injured(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Player5], CbbV3ScoresPlayerDetailsByInjuredErrorBody]:
+    ) -> ApiResult[list[PlayerCbbApi], CbbV3ScoresPlayerDetailsByInjuredErrorBody]:
         """This endpoint provides all currently injured college basketball players, along with injury details.
 
         Args:
@@ -1354,14 +1375,14 @@ class CbbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/cbb/scores/{format}/InjuredPlayers"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Player5]],
+            decoder=json_decoder[list[PlayerCbbApi]],
             error_mapper=cbb_v3_scores_player_details_by_injured_error_mapper,
             request_options=request_options,
         )
 
     def cbb_v3_scores_player_details_by_team(
         self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Player5], CbbV3ScoresPlayerDetailsByTeamErrorBody]:
+    ) -> ApiResult[list[PlayerCbbApi], CbbV3ScoresPlayerDetailsByTeamErrorBody]:
         """Full player bio and details, including injury notes, for all available players by team.
 
         Args:
@@ -1377,14 +1398,14 @@ class CbbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/cbb/scores/{format}/Players/{team}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("team", team)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Player5]],
+            decoder=json_decoder[list[PlayerCbbApi]],
             error_mapper=cbb_v3_scores_player_details_by_team_error_mapper,
             request_options=request_options,
         )
 
     def cbb_v3_scores_player_profiles_by_team(
         self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerBasic5], CbbV3ScoresPlayerProfilesByTeamErrorBody]:
+    ) -> ApiResult[list[PlayerBasicCbbApi], CbbV3ScoresPlayerProfilesByTeamErrorBody]:
         """Roster information for a given team. Player profiles include basic biographical information, position, etc.
         Specify a team code parameter to receive all players currently on that team.
 
@@ -1401,7 +1422,7 @@ class CbbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/cbb/scores/{format}/PlayersBasic/{team}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("team", team)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[PlayerBasic5]],
+            decoder=json_decoder[list[PlayerBasicCbbApi]],
             error_mapper=cbb_v3_scores_player_profiles_by_team_error_mapper,
             request_options=request_options,
         )
@@ -1413,7 +1434,7 @@ class CbbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[Game9], CbbV3ScoresSchedulesByTeamErrorBody]:
+    ) -> ApiResult[list[GameCbbApi], CbbV3ScoresSchedulesByTeamErrorBody]:
         """A list of all a team's games for a given season.
 
         Args:
@@ -1431,14 +1452,14 @@ class CbbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/cbb/scores/{format}/TeamSchedule/{season}/{team}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season), param[str]("team", team)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Game9]],
+            decoder=json_decoder[list[GameCbbApi]],
             error_mapper=cbb_v3_scores_schedules_by_team_error_mapper,
             request_options=request_options,
         )
 
     def cbb_v3_scores_schedules_basic(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[ScheduleBasic5], CbbV3ScoresSchedulesBasicErrorBody]:
+    ) -> ApiResult[list[ScheduleBasicCbbApi], CbbV3ScoresSchedulesBasicErrorBody]:
         """A lightweight schedule endpoint without gameday information. Home and away teams, the date and time of the
         game, and season type etc. are included. Ideal for the most basic information required to build a schedule.
 
@@ -1456,14 +1477,14 @@ class CbbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/cbb/scores/{format}/SchedulesBasic/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[ScheduleBasic5]],
+            decoder=json_decoder[list[ScheduleBasicCbbApi]],
             error_mapper=cbb_v3_scores_schedules_basic_error_mapper,
             request_options=request_options,
         )
 
     def cbb_v3_scores_season_current(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Season3, CbbV3ScoresSeasonCurrentErrorBody]:
+    ) -> ApiResult[SeasonCbbApi, CbbV3ScoresSeasonCurrentErrorBody]:
         """Year of the current season. This value changes at the start of the new league year. For leagues that run over
         two years, this is the year the season starts, not ends.
 
@@ -1479,14 +1500,14 @@ class CbbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/cbb/scores/{format}/CurrentSeason"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[Season3],
+            decoder=json_decoder[SeasonCbbApi],
             error_mapper=cbb_v3_scores_season_current_error_mapper,
             request_options=request_options,
         )
 
     def cbb_v3_scores_stadiums(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Stadium1], CbbV3ScoresStadiumsErrorBody]:
+    ) -> ApiResult[list[StadiumCbbApi], CbbV3ScoresStadiumsErrorBody]:
         """Returns all stadiums in CBB with school, capacity, latitude/longitude, city and state (and where applicable
         country.)
 
@@ -1502,7 +1523,7 @@ class CbbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/cbb/scores/{format}/Stadiums"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Stadium1]],
+            decoder=json_decoder[list[StadiumCbbApi]],
             error_mapper=cbb_v3_scores_stadiums_error_mapper,
             request_options=request_options,
         )
@@ -1515,7 +1536,7 @@ class CbbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[TeamGame5], CbbV3ScoresTeamGameLogsBySeasonErrorBody]:
+    ) -> ApiResult[list[TeamGameCbbApi], CbbV3ScoresTeamGameLogsBySeasonErrorBody]:
         """Game by game log of total team statistics.
 
         Args:
@@ -1540,14 +1561,14 @@ class CbbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
                 param[str]("numberofgames", numberofgames),
             ],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[TeamGame5]],
+            decoder=json_decoder[list[TeamGameCbbApi]],
             error_mapper=cbb_v3_scores_team_game_logs_by_season_error_mapper,
             request_options=request_options,
         )
 
     def cbb_v3_scores_team_game_stats_by_date_live_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[TeamGame5], CbbV3ScoresTeamGameStatsByDateLiveFinalErrorBody]:
+    ) -> ApiResult[list[TeamGameCbbApi], CbbV3ScoresTeamGameStatsByDateLiveFinalErrorBody]:
         """Returns the box score statistical record team-wide (aggregated from all players) for teams playing on a given
         date, both live and post-game.
 
@@ -1564,14 +1585,14 @@ class CbbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/cbb/scores/{format}/TeamGameStatsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[TeamGame5]],
+            decoder=json_decoder[list[TeamGameCbbApi]],
             error_mapper=cbb_v3_scores_team_game_stats_by_date_live_final_error_mapper,
             request_options=request_options,
         )
 
     def cbb_v3_scores_team_profiles_all(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Team5], CbbV3ScoresTeamProfilesAllErrorBody]:
+    ) -> ApiResult[list[TeamCbbApi], CbbV3ScoresTeamProfilesAllErrorBody]:
         """Full team information: team name and city, school, conference, and colors. Also contains full stadium data.
         This endpoint returns all teams regardless of current active status.
 
@@ -1587,14 +1608,14 @@ class CbbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/cbb/scores/{format}/teams"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Team5]],
+            decoder=json_decoder[list[TeamCbbApi]],
             error_mapper=cbb_v3_scores_team_profiles_all_error_mapper,
             request_options=request_options,
         )
 
     def cbb_v3_scores_team_season_stats(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[TeamSeason5], CbbV3ScoresTeamSeasonStatsErrorBody]:
+    ) -> ApiResult[list[TeamSeasonCbbApi], CbbV3ScoresTeamSeasonStatsErrorBody]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for all teams
         (aggregated from all players) for a given season.
 
@@ -1612,14 +1633,14 @@ class CbbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/cbb/scores/{format}/TeamSeasonStats/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[TeamSeason5]],
+            decoder=json_decoder[list[TeamSeasonCbbApi]],
             error_mapper=cbb_v3_scores_team_season_stats_error_mapper,
             request_options=request_options,
         )
 
     def cbb_v3_scores_teams_basic_all(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[TeamBasic2], CbbV3ScoresTeamsBasicAllErrorBody]:
+    ) -> ApiResult[list[TeamBasicCbbApi], CbbV3ScoresTeamsBasicAllErrorBody]:
         """The most basic top-line team information, such as team name, school and city, conference and division,
         stadium ID, and team colors. Returns all teams regardless of current active status.
 
@@ -1635,7 +1656,7 @@ class CbbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/cbb/scores/{format}/TeamsBasic"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[TeamBasic2]],
+            decoder=json_decoder[list[TeamBasicCbbApi]],
             error_mapper=cbb_v3_scores_teams_basic_all_error_mapper,
             request_options=request_options,
         )
@@ -1666,7 +1687,7 @@ class CbbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
 
 class AsyncCbbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def cbb_v3_scores_are_games_in_progress(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[bool, CbbV3ScoresAreGamesInProgressErrorBody]:
         """Returns <code>true</code> if there is at least one game being played at the time of the request or
         <code>false</code> if there are none.
@@ -1689,8 +1710,8 @@ class AsyncCbbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         )
 
     async def cbb_v3_scores_games_by_date_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Game9], CbbV3ScoresGamesByDateFinalErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[GameCbbApi], CbbV3ScoresGamesByDateFinalErrorBody]:
         """Full scores and gameday info, including half scores, delivered after the game ends.
 
         Args:
@@ -1706,14 +1727,14 @@ class AsyncCbbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/cbb/scores/{format}/GamesByDateFinal/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Game9]],
+            decoder=async_json_decoder[list[GameCbbApi]],
             error_mapper=cbb_v3_scores_games_by_date_final_error_mapper,
             request_options=request_options,
         )
 
     async def cbb_v3_scores_games_by_date_live_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Game9], CbbV3ScoresGamesByDateLiveFinalErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[GameCbbApi], CbbV3ScoresGamesByDateLiveFinalErrorBody]:
         """Full scores and gameday info delivered live and post-game. Live data includes half and score info. Gameday
         info includes weather, TV channel etc
 
@@ -1730,14 +1751,18 @@ class AsyncCbbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/cbb/scores/{format}/GamesByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Game9]],
+            decoder=async_json_decoder[list[GameCbbApi]],
             error_mapper=cbb_v3_scores_games_by_date_live_final_error_mapper,
             request_options=request_options,
         )
 
     async def cbb_v3_scores_games_by_season(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Game9], CbbV3ScoresGamesBySeasonErrorBody]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[GameCbbApi], CbbV3ScoresGamesBySeasonErrorBody]:
         """A full schedule of games for a given season.
 
         Args:
@@ -1754,14 +1779,18 @@ class AsyncCbbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/cbb/scores/{format}/Games/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Game9]],
+            decoder=async_json_decoder[list[GameCbbApi]],
             error_mapper=cbb_v3_scores_games_by_season_error_mapper,
             request_options=request_options,
         )
 
     async def cbb_v3_scores_games_by_season_final(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Game9], CbbV3ScoresGamesBySeasonFinalErrorBody]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[GameCbbApi], CbbV3ScoresGamesBySeasonFinalErrorBody]:
         """Full scores and gameday info, including half scores, for all games of a given season, delivered after each
         game ends
 
@@ -1779,14 +1808,14 @@ class AsyncCbbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/cbb/scores/{format}/GamesFinal/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Game9]],
+            decoder=async_json_decoder[list[GameCbbApi]],
             error_mapper=cbb_v3_scores_games_by_season_final_error_mapper,
             request_options=request_options,
         )
 
     async def cbb_v3_scores_games_basic_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[ScoreBasic5], CbbV3ScoresGamesBasicByDateErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[ScoreBasicCbbApi], CbbV3ScoresGamesBasicByDateErrorBody]:
         """A slimmed-down score endpoint, giving just the quarter scores and final score, for simple applications.
 
         Args:
@@ -1802,14 +1831,14 @@ class AsyncCbbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/cbb/scores/{format}/ScoresBasic/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[ScoreBasic5]],
+            decoder=async_json_decoder[list[ScoreBasicCbbApi]],
             error_mapper=cbb_v3_scores_games_basic_by_date_error_mapper,
             request_options=request_options,
         )
 
     async def cbb_v3_scores_league_hierarchy(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Conference1], CbbV3ScoresLeagueHierarchyErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[ConferenceCbbApi], CbbV3ScoresLeagueHierarchyErrorBody]:
         """Returns the list of conferences, their teams, and standings.
 
         Args:
@@ -1824,14 +1853,14 @@ class AsyncCbbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/cbb/scores/{format}/LeagueHierarchy"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Conference1]],
+            decoder=async_json_decoder[list[ConferenceCbbApi]],
             error_mapper=cbb_v3_scores_league_hierarchy_error_mapper,
             request_options=request_options,
         )
 
     async def cbb_v3_scores_player_details_by_active(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Player5], CbbV3ScoresPlayerDetailsByActiveErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[PlayerCbbApi], CbbV3ScoresPlayerDetailsByActiveErrorBody]:
         """Full player bio and details, including injury notes, for all active players.
 
         Args:
@@ -1846,14 +1875,14 @@ class AsyncCbbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/cbb/scores/{format}/Players"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Player5]],
+            decoder=async_json_decoder[list[PlayerCbbApi]],
             error_mapper=cbb_v3_scores_player_details_by_active_error_mapper,
             request_options=request_options,
         )
 
     async def cbb_v3_scores_player_details_by_active2(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerBasic5], CbbV3ScoresPlayerDetailsByActive2ErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[PlayerBasicCbbApi], CbbV3ScoresPlayerDetailsByActive2ErrorBody]:
         """Full player bio and details, including injury notes, for all active players.
 
         Args:
@@ -1868,14 +1897,14 @@ class AsyncCbbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/cbb/scores/{format}/PlayersByActive"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[PlayerBasic5]],
+            decoder=async_json_decoder[list[PlayerBasicCbbApi]],
             error_mapper=cbb_v3_scores_player_details_by_active2_error_mapper,
             request_options=request_options,
         )
 
     async def cbb_v3_scores_player_details_by_injured(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Player5], CbbV3ScoresPlayerDetailsByInjuredErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[PlayerCbbApi], CbbV3ScoresPlayerDetailsByInjuredErrorBody]:
         """This endpoint provides all currently injured college basketball players, along with injury details.
 
         Args:
@@ -1890,14 +1919,14 @@ class AsyncCbbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/cbb/scores/{format}/InjuredPlayers"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Player5]],
+            decoder=async_json_decoder[list[PlayerCbbApi]],
             error_mapper=cbb_v3_scores_player_details_by_injured_error_mapper,
             request_options=request_options,
         )
 
     async def cbb_v3_scores_player_details_by_team(
-        self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Player5], CbbV3ScoresPlayerDetailsByTeamErrorBody]:
+        self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[PlayerCbbApi], CbbV3ScoresPlayerDetailsByTeamErrorBody]:
         """Full player bio and details, including injury notes, for all available players by team.
 
         Args:
@@ -1913,14 +1942,14 @@ class AsyncCbbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/cbb/scores/{format}/Players/{team}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("team", team)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Player5]],
+            decoder=async_json_decoder[list[PlayerCbbApi]],
             error_mapper=cbb_v3_scores_player_details_by_team_error_mapper,
             request_options=request_options,
         )
 
     async def cbb_v3_scores_player_profiles_by_team(
-        self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerBasic5], CbbV3ScoresPlayerProfilesByTeamErrorBody]:
+        self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[PlayerBasicCbbApi], CbbV3ScoresPlayerProfilesByTeamErrorBody]:
         """Roster information for a given team. Player profiles include basic biographical information, position, etc.
         Specify a team code parameter to receive all players currently on that team.
 
@@ -1937,7 +1966,7 @@ class AsyncCbbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/cbb/scores/{format}/PlayersBasic/{team}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("team", team)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[PlayerBasic5]],
+            decoder=async_json_decoder[list[PlayerBasicCbbApi]],
             error_mapper=cbb_v3_scores_player_profiles_by_team_error_mapper,
             request_options=request_options,
         )
@@ -1948,8 +1977,8 @@ class AsyncCbbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         team: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[Game9], CbbV3ScoresSchedulesByTeamErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[GameCbbApi], CbbV3ScoresSchedulesByTeamErrorBody]:
         """A list of all a team's games for a given season.
 
         Args:
@@ -1967,14 +1996,18 @@ class AsyncCbbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/cbb/scores/{format}/TeamSchedule/{season}/{team}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season), param[str]("team", team)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Game9]],
+            decoder=async_json_decoder[list[GameCbbApi]],
             error_mapper=cbb_v3_scores_schedules_by_team_error_mapper,
             request_options=request_options,
         )
 
     async def cbb_v3_scores_schedules_basic(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[ScheduleBasic5], CbbV3ScoresSchedulesBasicErrorBody]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[ScheduleBasicCbbApi], CbbV3ScoresSchedulesBasicErrorBody]:
         """A lightweight schedule endpoint without gameday information. Home and away teams, the date and time of the
         game, and season type etc. are included. Ideal for the most basic information required to build a schedule.
 
@@ -1992,14 +2025,14 @@ class AsyncCbbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/cbb/scores/{format}/SchedulesBasic/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[ScheduleBasic5]],
+            decoder=async_json_decoder[list[ScheduleBasicCbbApi]],
             error_mapper=cbb_v3_scores_schedules_basic_error_mapper,
             request_options=request_options,
         )
 
     async def cbb_v3_scores_season_current(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Season3, CbbV3ScoresSeasonCurrentErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[SeasonCbbApi, CbbV3ScoresSeasonCurrentErrorBody]:
         """Year of the current season. This value changes at the start of the new league year. For leagues that run over
         two years, this is the year the season starts, not ends.
 
@@ -2015,14 +2048,14 @@ class AsyncCbbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/cbb/scores/{format}/CurrentSeason"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[Season3],
+            decoder=async_json_decoder[SeasonCbbApi],
             error_mapper=cbb_v3_scores_season_current_error_mapper,
             request_options=request_options,
         )
 
     async def cbb_v3_scores_stadiums(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Stadium1], CbbV3ScoresStadiumsErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[StadiumCbbApi], CbbV3ScoresStadiumsErrorBody]:
         """Returns all stadiums in CBB with school, capacity, latitude/longitude, city and state (and where applicable
         country.)
 
@@ -2038,7 +2071,7 @@ class AsyncCbbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/cbb/scores/{format}/Stadiums"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Stadium1]],
+            decoder=async_json_decoder[list[StadiumCbbApi]],
             error_mapper=cbb_v3_scores_stadiums_error_mapper,
             request_options=request_options,
         )
@@ -2050,8 +2083,8 @@ class AsyncCbbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         numberofgames: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[TeamGame5], CbbV3ScoresTeamGameLogsBySeasonErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[TeamGameCbbApi], CbbV3ScoresTeamGameLogsBySeasonErrorBody]:
         """Game by game log of total team statistics.
 
         Args:
@@ -2076,14 +2109,14 @@ class AsyncCbbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
                 param[str]("numberofgames", numberofgames),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[TeamGame5]],
+            decoder=async_json_decoder[list[TeamGameCbbApi]],
             error_mapper=cbb_v3_scores_team_game_logs_by_season_error_mapper,
             request_options=request_options,
         )
 
     async def cbb_v3_scores_team_game_stats_by_date_live_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[TeamGame5], CbbV3ScoresTeamGameStatsByDateLiveFinalErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[TeamGameCbbApi], CbbV3ScoresTeamGameStatsByDateLiveFinalErrorBody]:
         """Returns the box score statistical record team-wide (aggregated from all players) for teams playing on a given
         date, both live and post-game.
 
@@ -2100,14 +2133,14 @@ class AsyncCbbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/cbb/scores/{format}/TeamGameStatsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[TeamGame5]],
+            decoder=async_json_decoder[list[TeamGameCbbApi]],
             error_mapper=cbb_v3_scores_team_game_stats_by_date_live_final_error_mapper,
             request_options=request_options,
         )
 
     async def cbb_v3_scores_team_profiles_all(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Team5], CbbV3ScoresTeamProfilesAllErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[TeamCbbApi], CbbV3ScoresTeamProfilesAllErrorBody]:
         """Full team information: team name and city, school, conference, and colors. Also contains full stadium data.
         This endpoint returns all teams regardless of current active status.
 
@@ -2123,14 +2156,18 @@ class AsyncCbbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/cbb/scores/{format}/teams"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Team5]],
+            decoder=async_json_decoder[list[TeamCbbApi]],
             error_mapper=cbb_v3_scores_team_profiles_all_error_mapper,
             request_options=request_options,
         )
 
     async def cbb_v3_scores_team_season_stats(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[TeamSeason5], CbbV3ScoresTeamSeasonStatsErrorBody]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[TeamSeasonCbbApi], CbbV3ScoresTeamSeasonStatsErrorBody]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for all teams
         (aggregated from all players) for a given season.
 
@@ -2148,14 +2185,14 @@ class AsyncCbbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/cbb/scores/{format}/TeamSeasonStats/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[TeamSeason5]],
+            decoder=async_json_decoder[list[TeamSeasonCbbApi]],
             error_mapper=cbb_v3_scores_team_season_stats_error_mapper,
             request_options=request_options,
         )
 
     async def cbb_v3_scores_teams_basic_all(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[TeamBasic2], CbbV3ScoresTeamsBasicAllErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[TeamBasicCbbApi], CbbV3ScoresTeamsBasicAllErrorBody]:
         """The most basic top-line team information, such as team name, school and city, conference and division,
         stadium ID, and team colors. Returns all teams regardless of current active status.
 
@@ -2171,13 +2208,17 @@ class AsyncCbbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/cbb/scores/{format}/TeamsBasic"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[TeamBasic2]],
+            decoder=async_json_decoder[list[TeamBasicCbbApi]],
             error_mapper=cbb_v3_scores_teams_basic_all_error_mapper,
             request_options=request_options,
         )
 
     async def cbb_v3_scores_tournament_hierarchy(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[Tournament, CbbV3ScoresTournamentHierarchyErrorBody]:
         """Returns tournament info and games associated with the NCAA Tournament for the given season.
 

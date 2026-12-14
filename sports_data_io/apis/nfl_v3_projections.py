@@ -6,6 +6,7 @@ from ..core import (
     ApiResult,
     AsyncAnySchemes,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -448,7 +449,11 @@ class AsyncNflV3Projections:
         self._with_raw_response = AsyncNflV3ProjectionsWithRawResponse(client, server, auth)
 
     async def nfl_v3_projections_dfs_slate_ownership_projections_by_slate(
-        self, slate_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        slate_id: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> DfsSlateWithOwnershipProjection:
         """Slate Ownership Projections for a specific slate. Projections are for Guaranteed Prize Pool (GPP) format
         ownership. Will return an empty list if the slate is not yet projected or not a slate we have projections for.
@@ -472,7 +477,7 @@ class AsyncNflV3Projections:
         )
 
     async def nfl_v3_projections_dfs_slate_ownership_projections_upcoming(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> list[DfsSlateWithOwnershipProjection]:
         """Returns DFS Slates which have not yet started for which we have DFS Ownership projections.
 
@@ -493,7 +498,7 @@ class AsyncNflV3Projections:
         )
 
     async def nfl_v3_projections_dfs_slates_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> list[DfsSlate]:
         """Returns DFS slates, including eligible games, positions, captain mode, players and salaries, for a given
         date.
@@ -521,7 +526,7 @@ class AsyncNflV3Projections:
         week: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[DfsSlate]:
         """Returns DFS slates, including eligible games, positions, captain mode, players and salaries, for a given
         week.
@@ -553,7 +558,7 @@ class AsyncNflV3Projections:
         team: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[PlayerGameProjection]:
         """Individual Defensive Player (IDP stats, including DFS salary information and injuries, for fantasy players,
         called by team.
@@ -585,7 +590,7 @@ class AsyncNflV3Projections:
         week: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[PlayerGameProjection]:
         """Individual Defensive Player (IDP stats, including DFS salary information and injuries, for fantasy players,
         called by week.
@@ -611,7 +616,7 @@ class AsyncNflV3Projections:
         )
 
     async def nfl_v3_projections_player_details_by_injured(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> list[Player]:
         """This endpoint provides all currently injured NFL players, along with injury details.
 
@@ -637,7 +642,7 @@ class AsyncNflV3Projections:
         week: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[FantasyDefenseGameProjection]:
         """SportsDataIO's proprietary projections, including DFS salary information, for all fantasy defense teams.
         Called by season and week. Does not contain Individual Defensive Players (IDP), which have their own endpoint.
@@ -663,7 +668,11 @@ class AsyncNflV3Projections:
         )
 
     async def nfl_v3_projections_projected_fantasy_defense_season_stats_with_adp(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[FantasyDefenseSeasonProjection]:
         """SportsDataIO's proprietary projections, including average draft position, for all fantasy defense teams for
         the season. Does not contain Individual Defensive Players (IDP), which have their own endpoint.
@@ -693,7 +702,7 @@ class AsyncNflV3Projections:
         team: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[PlayerGameProjection]:
         """SportsDataIO's proprietary projections, including DFS salary information and injuries, for fantasy players,
         for a given game, called by team.
@@ -725,7 +734,7 @@ class AsyncNflV3Projections:
         week: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[PlayerGameProjection]:
         """SportsDataIO's proprietary projections, including DFS salary information and injuries, for fantasy players,
         called by week.
@@ -751,7 +760,11 @@ class AsyncNflV3Projections:
         )
 
     async def nfl_v3_projections_projected_player_season_stats_with_adp(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[PlayerSeasonProjection]:
         """SportsDataIO's proprietary projections on a season-long basis, including Average Draft Position (ADP), for
         fantasy players, for a given season.
@@ -780,7 +793,7 @@ class AsyncNflV3Projections:
         team: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> list[PlayerSeasonProjection]:
         """SportsDataIO's proprietary projections on a season-long basis, including ADP, for fantasy players, for a
         given season and team.
@@ -1215,7 +1228,11 @@ class NflV3ProjectionsWithRawResponse(SecuredRawResponse[RawClient, Server, Auth
 
 class AsyncNflV3ProjectionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def nfl_v3_projections_dfs_slate_ownership_projections_by_slate(
-        self, slate_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        slate_id: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[DfsSlateWithOwnershipProjection, NflV3ProjectionsDfsSlateOwnershipProjectionsBySlateErrorBody]:
         """Slate Ownership Projections for a specific slate. Projections are for Guaranteed Prize Pool (GPP) format
         ownership. Will return an empty list if the slate is not yet projected or not a slate we have projections for.
@@ -1242,7 +1259,7 @@ class AsyncNflV3ProjectionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         )
 
     async def nfl_v3_projections_dfs_slate_ownership_projections_upcoming(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[
         list[DfsSlateWithOwnershipProjection], NflV3ProjectionsDfsSlateOwnershipProjectionsUpcomingErrorBody
     ]:
@@ -1266,7 +1283,7 @@ class AsyncNflV3ProjectionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         )
 
     async def nfl_v3_projections_dfs_slates_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[list[DfsSlate], NflV3ProjectionsDfsSlatesByDateErrorBody]:
         """Returns DFS slates, including eligible games, positions, captain mode, players and salaries, for a given
         date.
@@ -1295,7 +1312,7 @@ class AsyncNflV3ProjectionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         week: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[DfsSlate], NflV3ProjectionsDfsSlatesByWeekErrorBody]:
         """Returns DFS slates, including eligible games, positions, captain mode, players and salaries, for a given
         week.
@@ -1328,7 +1345,7 @@ class AsyncNflV3ProjectionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         team: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[PlayerGameProjection], NflV3ProjectionsIdpProjectedPlayerGameStatsByTeamErrorBody]:
         """Individual Defensive Player (IDP stats, including DFS salary information and injuries, for fantasy players,
         called by team.
@@ -1368,7 +1385,7 @@ class AsyncNflV3ProjectionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         week: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[PlayerGameProjection], NflV3ProjectionsIdpProjectedPlayerGameStatsByWeekErrorBody]:
         """Individual Defensive Player (IDP stats, including DFS salary information and injuries, for fantasy players,
         called by week.
@@ -1397,7 +1414,7 @@ class AsyncNflV3ProjectionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         )
 
     async def nfl_v3_projections_player_details_by_injured(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[list[Player], NflV3ProjectionsPlayerDetailsByInjuredErrorBody]:
         """This endpoint provides all currently injured NFL players, along with injury details.
 
@@ -1424,7 +1441,7 @@ class AsyncNflV3ProjectionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         week: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         list[FantasyDefenseGameProjection], NflV3ProjectionsProjectedFantasyDefenseGameStatsWithDfsSalariesErrorBody
     ]:
@@ -1455,7 +1472,11 @@ class AsyncNflV3ProjectionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         )
 
     async def nfl_v3_projections_projected_fantasy_defense_season_stats_with_adp(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[
         list[FantasyDefenseSeasonProjection], NflV3ProjectionsProjectedFantasyDefenseSeasonStatsWithAdpErrorBody
     ]:
@@ -1490,7 +1511,7 @@ class AsyncNflV3ProjectionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         team: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[PlayerGameProjection], NflV3ProjectionsProjectedPlayerGameStatsByTeamErrorBody]:
         """SportsDataIO's proprietary projections, including DFS salary information and injuries, for fantasy players,
         for a given game, called by team.
@@ -1530,7 +1551,7 @@ class AsyncNflV3ProjectionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         week: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[PlayerGameProjection], NflV3ProjectionsProjectedPlayerGameStatsByWeekErrorBody]:
         """SportsDataIO's proprietary projections, including DFS salary information and injuries, for fantasy players,
         called by week.
@@ -1559,7 +1580,11 @@ class AsyncNflV3ProjectionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         )
 
     async def nfl_v3_projections_projected_player_season_stats_with_adp(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[PlayerSeasonProjection], NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpErrorBody]:
         """SportsDataIO's proprietary projections on a season-long basis, including Average Draft Position (ADP), for
         fantasy players, for a given season.
@@ -1589,7 +1614,7 @@ class AsyncNflV3ProjectionsWithRawResponse(SecuredRawResponse[AsyncRawClient, Se
         team: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[list[PlayerSeasonProjection], NflV3ProjectionsProjectedPlayerSeasonStatsWithAdpByTeamErrorBody]:
         """SportsDataIO's proprietary projections on a season-long basis, including ADP, for fantasy players, for a
         given season and team.

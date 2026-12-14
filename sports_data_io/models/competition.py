@@ -4,7 +4,7 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
-from .season6 import Season6, Season6Dict
+from .season_soccer_api import SeasonSoccerApi, SeasonSoccerApiDict
 
 
 class Competition(SdkBaseModel):
@@ -29,7 +29,7 @@ class Competition(SdkBaseModel):
     format: OptionalNullable[str] = Field(default=UNSET, alias="Format")
     """The format of the competition/league. Possible values: Domestic League; International Cup"""
 
-    seasons: Optional[list[Season6]] = Field(default=UNSET, alias="Seasons")
+    seasons: Optional[list[SeasonSoccerApi]] = Field(default=UNSET, alias="Seasons")
     """The seasons associated with this competition/league"""
 
     key: OptionalNullable[str] = Field(default=UNSET, alias="Key")
@@ -44,5 +44,5 @@ class CompetitionDict(TypedDict):
     gender: NotRequired[str | None]
     type_: NotRequired[str | None]
     format: NotRequired[str | None]
-    seasons: NotRequired[list[Season6Dict]]
+    seasons: NotRequired[list[SeasonSoccerApiDict]]
     key: NotRequired[str | None]

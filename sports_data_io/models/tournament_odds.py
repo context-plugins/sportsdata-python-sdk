@@ -5,11 +5,11 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
 from .player_tournament_odd import PlayerTournamentOdd, PlayerTournamentOddDict
-from .tournament3 import Tournament3, Tournament3Dict
+from .tournament_tournament_odds import TournamentTournamentOdds, TournamentTournamentOddsDict
 
 
 class TournamentOdds(SdkBaseModel):
-    tournament: Optional[Tournament3] = Field(default=UNSET, alias="Tournament")
+    tournament: Optional[TournamentTournamentOdds] = Field(default=UNSET, alias="Tournament")
     """The details of the tournament"""
 
     player_tournament_odds: Optional[list[PlayerTournamentOdd]] = Field(default=UNSET, alias="PlayerTournamentOdds")
@@ -17,5 +17,5 @@ class TournamentOdds(SdkBaseModel):
 
 
 class TournamentOddsDict(TypedDict):
-    tournament: NotRequired[Tournament3Dict]
+    tournament: NotRequired[TournamentTournamentOddsDict]
     player_tournament_odds: NotRequired[list[PlayerTournamentOddDict]]

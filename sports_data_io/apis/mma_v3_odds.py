@@ -6,6 +6,7 @@ from ..core import (
     ApiResult,
     AsyncAnySchemes,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -54,13 +55,13 @@ from ..errors.mma_v3_odds_sportsbooks_by_active_error import (
     MmaV3OddsSportsbooksByActiveErrorBody,
     mma_v3_odds_sportsbooks_by_active_error_mapper,
 )
-from ..models.betting_entity_metadata_collection4 import BettingEntityMetadataCollection4
-from ..models.betting_event6 import BettingEvent6
-from ..models.betting_market4 import BettingMarket4
+from ..models.betting_entity_metadata_collection_mma_api import BettingEntityMetadataCollectionMmaApi
+from ..models.betting_event_mma_api import BettingEventMmaApi
+from ..models.betting_market_mma_api import BettingMarketMmaApi
 from ..models.enums.format import Format, FormatOrStr
 from ..models.enums.include import Include, IncludeOrStr
 from ..models.event_odds import EventOdds
-from ..models.sportsbook import Sportsbook
+from ..models.sportsbook_wnba_api import SportsbookWnbaApi
 from ..server.server import Server
 
 
@@ -70,7 +71,7 @@ class MmaV3Odds:
 
     def mma_v3_odds_betting_events_by_event(
         self, event_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[BettingEvent6]:
+    ) -> list[BettingEventMmaApi]:
         """The list of current BettingEvents for the given fight event (i.e. card of fights), from which Betting Market
         data can be gathered via the Betting Markets by Event endpoint, for all available Betting Market types (e.g.
         Player Props, Team Props.)
@@ -94,7 +95,7 @@ class MmaV3Odds:
 
     def mma_v3_odds_betting_events_upcoming(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[BettingEvent6]:
+    ) -> list[BettingEventMmaApi]:
         """A list of all BettingEvents that are currently scheduled and that have associated FightIds.
 
         Args:
@@ -120,7 +121,7 @@ class MmaV3Odds:
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket4]:
+    ) -> list[BettingMarketMmaApi]:
         """This works in the same way as Betting Markets by Market Type but is prefiltered to the Player (Fighter) Props
         type only. Ideal if your application will only ever require Player Props, but if you also want Fight Props etc.
         it is recommended to use the by Market Type endpoint.
@@ -155,7 +156,7 @@ class MmaV3Odds:
 
     def mma_v3_odds_betting_market(
         self, market_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> BettingMarket4:
+    ) -> BettingMarketMmaApi:
         """Returns full line movement for a given BettingMarket. Due to the sheer size of the output and the level of
         detail, it is intended for historical data purposes and not for the most up-to-the-second lines.
 
@@ -183,7 +184,7 @@ class MmaV3Odds:
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket4]:
+    ) -> list[BettingMarketMmaApi]:
         """Returns the markets of all available types (e.g. Player Props, Fight Props) and available outcomes for a
         given BettingEventID.
 
@@ -223,7 +224,7 @@ class MmaV3Odds:
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket4]:
+    ) -> list[BettingMarketMmaApi]:
         """Returns Markets and available outcomes for a given event and market type requested. A lighter call than by
         BettingEventID as it only includes markets tagged with the specific MarketType, a full list of which is
         available for each sport in its Betting Metadata endpoint.
@@ -260,7 +261,7 @@ class MmaV3Odds:
 
     def mma_v3_odds_betting_metadata(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> BettingEntityMetadataCollection4:
+    ) -> BettingEntityMetadataCollectionMmaApi:
         """Returns the list of MarketTypes, BetTypes, PeriodTypes, OutcomeTypes, and ResultTypes to map the IDs to
         descriptive names. Also includes a list of the MarketType, BetType & PeriodType combinations which we will have
         resulting for.
@@ -328,7 +329,7 @@ class MmaV3Odds:
 
     def mma_v3_odds_sportsbooks_by_active(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Sportsbook]:
+    ) -> list[SportsbookWnbaApi]:
         """A list of all available sportsbooks with their associated unique IDs.
 
         Args:
@@ -355,8 +356,12 @@ class AsyncMmaV3Odds:
         self._with_raw_response = AsyncMmaV3OddsWithRawResponse(client, server, auth)
 
     async def mma_v3_odds_betting_events_by_event(
-        self, event_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[BettingEvent6]:
+        self,
+        event_id: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[BettingEventMmaApi]:
         """The list of current BettingEvents for the given fight event (i.e. card of fights), from which Betting Market
         data can be gathered via the Betting Markets by Event endpoint, for all available Betting Market types (e.g.
         Player Props, Team Props.)
@@ -379,8 +384,8 @@ class AsyncMmaV3Odds:
         )
 
     async def mma_v3_odds_betting_events_upcoming(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[BettingEvent6]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[BettingEventMmaApi]:
         """A list of all BettingEvents that are currently scheduled and that have associated FightIds.
 
         Args:
@@ -405,8 +410,8 @@ class AsyncMmaV3Odds:
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket4]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[BettingMarketMmaApi]:
         """This works in the same way as Betting Markets by Market Type but is prefiltered to the Player (Fighter) Props
         type only. Ideal if your application will only ever require Player Props, but if you also want Fight Props etc.
         it is recommended to use the by Market Type endpoint.
@@ -440,8 +445,12 @@ class AsyncMmaV3Odds:
         )
 
     async def mma_v3_odds_betting_market(
-        self, market_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> BettingMarket4:
+        self,
+        market_id: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> BettingMarketMmaApi:
         """Returns full line movement for a given BettingMarket. Due to the sheer size of the output and the level of
         detail, it is intended for historical data purposes and not for the most up-to-the-second lines.
 
@@ -468,8 +477,8 @@ class AsyncMmaV3Odds:
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket4]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[BettingMarketMmaApi]:
         """Returns the markets of all available types (e.g. Player Props, Fight Props) and available outcomes for a
         given BettingEventID.
 
@@ -508,8 +517,8 @@ class AsyncMmaV3Odds:
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[BettingMarket4]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[BettingMarketMmaApi]:
         """Returns Markets and available outcomes for a given event and market type requested. A lighter call than by
         BettingEventID as it only includes markets tagged with the specific MarketType, a full list of which is
         available for each sport in its Betting Metadata endpoint.
@@ -545,8 +554,8 @@ class AsyncMmaV3Odds:
         )
 
     async def mma_v3_odds_betting_metadata(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> BettingEntityMetadataCollection4:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> BettingEntityMetadataCollectionMmaApi:
         """Returns the list of MarketTypes, BetTypes, PeriodTypes, OutcomeTypes, and ResultTypes to map the IDs to
         descriptive names. Also includes a list of the MarketType, BetType & PeriodType combinations which we will have
         resulting for.
@@ -566,7 +575,11 @@ class AsyncMmaV3Odds:
         )
 
     async def mma_v3_odds_event_fight_odds(
-        self, eventid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        eventid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> EventOdds:
         """Returns basic fight odds (e.g. moneyline) for all fights in a given event. Only returns the most recently
         seen odds, not inclusive of line movement.
@@ -589,7 +602,11 @@ class AsyncMmaV3Odds:
         )
 
     async def mma_v3_odds_event_fight_odds_line_movement(
-        self, eventid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        eventid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> EventOdds:
         """Returns basic fight odds (e.g. moneyline) for all fights in a given event. Returns the full line movement for
         the fights. This endpoint has a longer cache as it is meant for historical data/line movement rather than the
@@ -613,8 +630,8 @@ class AsyncMmaV3Odds:
         )
 
     async def mma_v3_odds_sportsbooks_by_active(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Sportsbook]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[SportsbookWnbaApi]:
         """A list of all available sportsbooks with their associated unique IDs.
 
         Args:
@@ -641,7 +658,7 @@ class AsyncMmaV3Odds:
 class MmaV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def mma_v3_odds_betting_events_by_event(
         self, event_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[BettingEvent6], MmaV3OddsBettingEventsByEventErrorBody]:
+    ) -> ApiResult[list[BettingEventMmaApi], MmaV3OddsBettingEventsByEventErrorBody]:
         """The list of current BettingEvents for the given fight event (i.e. card of fights), from which Betting Market
         data can be gathered via the Betting Markets by Event endpoint, for all available Betting Market types (e.g.
         Player Props, Team Props.)
@@ -659,14 +676,14 @@ class MmaV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             url_template=self._server.default("/v3/mma/odds/{format}/BettingEventsByEvent/{eventId}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("eventId", event_id)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BettingEvent6]],
+            decoder=json_decoder[list[BettingEventMmaApi]],
             error_mapper=mma_v3_odds_betting_events_by_event_error_mapper,
             request_options=request_options,
         )
 
     def mma_v3_odds_betting_events_upcoming(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[BettingEvent6], MmaV3OddsBettingEventsUpcomingErrorBody]:
+    ) -> ApiResult[list[BettingEventMmaApi], MmaV3OddsBettingEventsUpcomingErrorBody]:
         """A list of all BettingEvents that are currently scheduled and that have associated FightIds.
 
         Args:
@@ -681,7 +698,7 @@ class MmaV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             url_template=self._server.default("/v3/mma/odds/{format}/UpcomingBettingEvents"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BettingEvent6]],
+            decoder=json_decoder[list[BettingEventMmaApi]],
             error_mapper=mma_v3_odds_betting_events_upcoming_error_mapper,
             request_options=request_options,
         )
@@ -693,7 +710,7 @@ class MmaV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket4], MmaV3OddsBettingFighterPropsByEventErrorBody]:
+    ) -> ApiResult[list[BettingMarketMmaApi], MmaV3OddsBettingFighterPropsByEventErrorBody]:
         """This works in the same way as Betting Markets by Market Type but is prefiltered to the Player (Fighter) Props
         type only. Ideal if your application will only ever require Player Props, but if you also want Fight Props etc.
         it is recommended to use the by Market Type endpoint.
@@ -723,14 +740,14 @@ class MmaV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             path_params=[param[FormatOrStr]("format", format_), param[str]("eventId", event_id)],
             query_params=[param[IncludeOrStr | None]("include", include)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BettingMarket4]],
+            decoder=json_decoder[list[BettingMarketMmaApi]],
             error_mapper=mma_v3_odds_betting_fighter_props_by_event_error_mapper,
             request_options=request_options,
         )
 
     def mma_v3_odds_betting_market(
         self, market_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[BettingMarket4, MmaV3OddsBettingMarketErrorBody]:
+    ) -> ApiResult[BettingMarketMmaApi, MmaV3OddsBettingMarketErrorBody]:
         """Returns full line movement for a given BettingMarket. Due to the sheer size of the output and the level of
         detail, it is intended for historical data purposes and not for the most up-to-the-second lines.
 
@@ -747,7 +764,7 @@ class MmaV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             url_template=self._server.default("/v3/mma/odds/{format}/BettingMarket/{marketId}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("marketId", market_id)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[BettingMarket4],
+            decoder=json_decoder[BettingMarketMmaApi],
             error_mapper=mma_v3_odds_betting_market_error_mapper,
             request_options=request_options,
         )
@@ -759,7 +776,7 @@ class MmaV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket4], MmaV3OddsBettingMarketsByEventErrorBody]:
+    ) -> ApiResult[list[BettingMarketMmaApi], MmaV3OddsBettingMarketsByEventErrorBody]:
         """Returns the markets of all available types (e.g. Player Props, Fight Props) and available outcomes for a
         given BettingEventID.
 
@@ -788,7 +805,7 @@ class MmaV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             path_params=[param[FormatOrStr]("format", format_), param[str]("bettingEventId", betting_event_id)],
             query_params=[param[IncludeOrStr | None]("include", include)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BettingMarket4]],
+            decoder=json_decoder[list[BettingMarketMmaApi]],
             error_mapper=mma_v3_odds_betting_markets_by_event_error_mapper,
             request_options=request_options,
         )
@@ -801,7 +818,7 @@ class MmaV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket4], MmaV3OddsBettingMarketsByMarketTypeErrorBody]:
+    ) -> ApiResult[list[BettingMarketMmaApi], MmaV3OddsBettingMarketsByMarketTypeErrorBody]:
         """Returns Markets and available outcomes for a given event and market type requested. A lighter call than by
         BettingEventID as it only includes markets tagged with the specific MarketType, a full list of which is
         available for each sport in its Betting Metadata endpoint.
@@ -839,14 +856,14 @@ class MmaV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             ],
             query_params=[param[IncludeOrStr | None]("include", include)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[BettingMarket4]],
+            decoder=json_decoder[list[BettingMarketMmaApi]],
             error_mapper=mma_v3_odds_betting_markets_by_market_type_error_mapper,
             request_options=request_options,
         )
 
     def mma_v3_odds_betting_metadata(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[BettingEntityMetadataCollection4, MmaV3OddsBettingMetadataErrorBody]:
+    ) -> ApiResult[BettingEntityMetadataCollectionMmaApi, MmaV3OddsBettingMetadataErrorBody]:
         """Returns the list of MarketTypes, BetTypes, PeriodTypes, OutcomeTypes, and ResultTypes to map the IDs to
         descriptive names. Also includes a list of the MarketType, BetType & PeriodType combinations which we will have
         resulting for.
@@ -863,7 +880,7 @@ class MmaV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             url_template=self._server.default("/v3/mma/odds/{format}/BettingMetadata"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[BettingEntityMetadataCollection4],
+            decoder=json_decoder[BettingEntityMetadataCollectionMmaApi],
             error_mapper=mma_v3_odds_betting_metadata_error_mapper,
             request_options=request_options,
         )
@@ -919,7 +936,7 @@ class MmaV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
 
     def mma_v3_odds_sportsbooks_by_active(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Sportsbook], MmaV3OddsSportsbooksByActiveErrorBody]:
+    ) -> ApiResult[list[SportsbookWnbaApi], MmaV3OddsSportsbooksByActiveErrorBody]:
         """A list of all available sportsbooks with their associated unique IDs.
 
         Args:
@@ -934,7 +951,7 @@ class MmaV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
             url_template=self._server.default("/v3/mma/odds/{format}/ActiveSportsbooks"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Sportsbook]],
+            decoder=json_decoder[list[SportsbookWnbaApi]],
             error_mapper=mma_v3_odds_sportsbooks_by_active_error_mapper,
             request_options=request_options,
         )
@@ -942,8 +959,12 @@ class MmaV3OddsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes
 
 class AsyncMmaV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def mma_v3_odds_betting_events_by_event(
-        self, event_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[BettingEvent6], MmaV3OddsBettingEventsByEventErrorBody]:
+        self,
+        event_id: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[BettingEventMmaApi], MmaV3OddsBettingEventsByEventErrorBody]:
         """The list of current BettingEvents for the given fight event (i.e. card of fights), from which Betting Market
         data can be gathered via the Betting Markets by Event endpoint, for all available Betting Market types (e.g.
         Player Props, Team Props.)
@@ -961,14 +982,14 @@ class AsyncMmaV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             url_template=self._server.default("/v3/mma/odds/{format}/BettingEventsByEvent/{eventId}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("eventId", event_id)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BettingEvent6]],
+            decoder=async_json_decoder[list[BettingEventMmaApi]],
             error_mapper=mma_v3_odds_betting_events_by_event_error_mapper,
             request_options=request_options,
         )
 
     async def mma_v3_odds_betting_events_upcoming(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[BettingEvent6], MmaV3OddsBettingEventsUpcomingErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[BettingEventMmaApi], MmaV3OddsBettingEventsUpcomingErrorBody]:
         """A list of all BettingEvents that are currently scheduled and that have associated FightIds.
 
         Args:
@@ -983,7 +1004,7 @@ class AsyncMmaV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             url_template=self._server.default("/v3/mma/odds/{format}/UpcomingBettingEvents"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BettingEvent6]],
+            decoder=async_json_decoder[list[BettingEventMmaApi]],
             error_mapper=mma_v3_odds_betting_events_upcoming_error_mapper,
             request_options=request_options,
         )
@@ -994,8 +1015,8 @@ class AsyncMmaV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket4], MmaV3OddsBettingFighterPropsByEventErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[BettingMarketMmaApi], MmaV3OddsBettingFighterPropsByEventErrorBody]:
         """This works in the same way as Betting Markets by Market Type but is prefiltered to the Player (Fighter) Props
         type only. Ideal if your application will only ever require Player Props, but if you also want Fight Props etc.
         it is recommended to use the by Market Type endpoint.
@@ -1025,14 +1046,18 @@ class AsyncMmaV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             path_params=[param[FormatOrStr]("format", format_), param[str]("eventId", event_id)],
             query_params=[param[IncludeOrStr | None]("include", include)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BettingMarket4]],
+            decoder=async_json_decoder[list[BettingMarketMmaApi]],
             error_mapper=mma_v3_odds_betting_fighter_props_by_event_error_mapper,
             request_options=request_options,
         )
 
     async def mma_v3_odds_betting_market(
-        self, market_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[BettingMarket4, MmaV3OddsBettingMarketErrorBody]:
+        self,
+        market_id: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[BettingMarketMmaApi, MmaV3OddsBettingMarketErrorBody]:
         """Returns full line movement for a given BettingMarket. Due to the sheer size of the output and the level of
         detail, it is intended for historical data purposes and not for the most up-to-the-second lines.
 
@@ -1049,7 +1074,7 @@ class AsyncMmaV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             url_template=self._server.default("/v3/mma/odds/{format}/BettingMarket/{marketId}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("marketId", market_id)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[BettingMarket4],
+            decoder=async_json_decoder[BettingMarketMmaApi],
             error_mapper=mma_v3_odds_betting_market_error_mapper,
             request_options=request_options,
         )
@@ -1060,8 +1085,8 @@ class AsyncMmaV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket4], MmaV3OddsBettingMarketsByEventErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[BettingMarketMmaApi], MmaV3OddsBettingMarketsByEventErrorBody]:
         """Returns the markets of all available types (e.g. Player Props, Fight Props) and available outcomes for a
         given BettingEventID.
 
@@ -1090,7 +1115,7 @@ class AsyncMmaV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             path_params=[param[FormatOrStr]("format", format_), param[str]("bettingEventId", betting_event_id)],
             query_params=[param[IncludeOrStr | None]("include", include)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BettingMarket4]],
+            decoder=async_json_decoder[list[BettingMarketMmaApi]],
             error_mapper=mma_v3_odds_betting_markets_by_event_error_mapper,
             request_options=request_options,
         )
@@ -1102,8 +1127,8 @@ class AsyncMmaV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         *,
         format_: FormatOrStr = Format.JSON,
         include: IncludeOrStr | None = Include.AVAILABLE,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[BettingMarket4], MmaV3OddsBettingMarketsByMarketTypeErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[BettingMarketMmaApi], MmaV3OddsBettingMarketsByMarketTypeErrorBody]:
         """Returns Markets and available outcomes for a given event and market type requested. A lighter call than by
         BettingEventID as it only includes markets tagged with the specific MarketType, a full list of which is
         available for each sport in its Betting Metadata endpoint.
@@ -1141,14 +1166,14 @@ class AsyncMmaV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             ],
             query_params=[param[IncludeOrStr | None]("include", include)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[BettingMarket4]],
+            decoder=async_json_decoder[list[BettingMarketMmaApi]],
             error_mapper=mma_v3_odds_betting_markets_by_market_type_error_mapper,
             request_options=request_options,
         )
 
     async def mma_v3_odds_betting_metadata(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[BettingEntityMetadataCollection4, MmaV3OddsBettingMetadataErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[BettingEntityMetadataCollectionMmaApi, MmaV3OddsBettingMetadataErrorBody]:
         """Returns the list of MarketTypes, BetTypes, PeriodTypes, OutcomeTypes, and ResultTypes to map the IDs to
         descriptive names. Also includes a list of the MarketType, BetType & PeriodType combinations which we will have
         resulting for.
@@ -1165,13 +1190,17 @@ class AsyncMmaV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             url_template=self._server.default("/v3/mma/odds/{format}/BettingMetadata"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[BettingEntityMetadataCollection4],
+            decoder=async_json_decoder[BettingEntityMetadataCollectionMmaApi],
             error_mapper=mma_v3_odds_betting_metadata_error_mapper,
             request_options=request_options,
         )
 
     async def mma_v3_odds_event_fight_odds(
-        self, eventid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        eventid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[EventOdds, MmaV3OddsEventFightOddsErrorBody]:
         """Returns basic fight odds (e.g. moneyline) for all fights in a given event. Only returns the most recently
         seen odds, not inclusive of line movement.
@@ -1195,7 +1224,11 @@ class AsyncMmaV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         )
 
     async def mma_v3_odds_event_fight_odds_line_movement(
-        self, eventid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        eventid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[EventOdds, MmaV3OddsEventFightOddsLineMovementErrorBody]:
         """Returns basic fight odds (e.g. moneyline) for all fights in a given event. Returns the full line movement for
         the fights. This endpoint has a longer cache as it is meant for historical data/line movement rather than the
@@ -1220,8 +1253,8 @@ class AsyncMmaV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
         )
 
     async def mma_v3_odds_sportsbooks_by_active(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Sportsbook], MmaV3OddsSportsbooksByActiveErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[SportsbookWnbaApi], MmaV3OddsSportsbooksByActiveErrorBody]:
         """A list of all available sportsbooks with their associated unique IDs.
 
         Args:
@@ -1236,7 +1269,7 @@ class AsyncMmaV3OddsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, A
             url_template=self._server.default("/v3/mma/odds/{format}/ActiveSportsbooks"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Sportsbook]],
+            decoder=async_json_decoder[list[SportsbookWnbaApi]],
             error_mapper=mma_v3_odds_sportsbooks_by_active_error_mapper,
             request_options=request_options,
         )

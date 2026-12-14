@@ -6,6 +6,7 @@ from ..core import (
     ApiResult,
     AsyncAnySchemes,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -23,7 +24,7 @@ from ..errors.golf_v3_news_rotoballer_premium_news_error import (
     golf_v3_news_rotoballer_premium_news_error_mapper,
 )
 from ..models.enums.format import Format, FormatOrStr
-from ..models.news2 import News2
+from ..models.news_golf_api import NewsGolfApi
 from ..server.server import Server
 
 
@@ -33,7 +34,7 @@ class GolfV3RotoBallerPremiumNews:
 
     def golf_v3_news_rotoballer_premium_news(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[News2]:
+    ) -> list[NewsGolfApi]:
         """RotoBaller's Premium News feed, with the latest updated stories in greater detail.
 
         Args:
@@ -54,7 +55,7 @@ class GolfV3RotoBallerPremiumNews:
 
     def golf_v3_news_rotoballer_premium_news_by_date(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[News2]:
+    ) -> list[NewsGolfApi]:
         """RotoBaller's Premium News feed, with the latest updated stories in greater detail called by date.
 
         Args:
@@ -84,8 +85,8 @@ class AsyncGolfV3RotoBallerPremiumNews:
         self._with_raw_response = AsyncGolfV3RotoBallerPremiumNewsWithRawResponse(client, server, auth)
 
     async def golf_v3_news_rotoballer_premium_news(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[News2]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[NewsGolfApi]:
         """RotoBaller's Premium News feed, with the latest updated stories in greater detail.
 
         Args:
@@ -105,8 +106,8 @@ class AsyncGolfV3RotoBallerPremiumNews:
         )
 
     async def golf_v3_news_rotoballer_premium_news_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[News2]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[NewsGolfApi]:
         """RotoBaller's Premium News feed, with the latest updated stories in greater detail called by date.
 
         Args:
@@ -134,7 +135,7 @@ class AsyncGolfV3RotoBallerPremiumNews:
 class GolfV3RotoBallerPremiumNewsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def golf_v3_news_rotoballer_premium_news(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[News2], GolfV3NewsRotoballerPremiumNewsErrorBody]:
+    ) -> ApiResult[list[NewsGolfApi], GolfV3NewsRotoballerPremiumNewsErrorBody]:
         """RotoBaller's Premium News feed, with the latest updated stories in greater detail.
 
         Args:
@@ -149,14 +150,14 @@ class GolfV3RotoBallerPremiumNewsWithRawResponse(SecuredRawResponse[RawClient, S
             url_template=self._server.default("/v3/golf/news-rotoballer/{format}/RotoBallerPremiumNews"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[News2]],
+            decoder=json_decoder[list[NewsGolfApi]],
             error_mapper=golf_v3_news_rotoballer_premium_news_error_mapper,
             request_options=request_options,
         )
 
     def golf_v3_news_rotoballer_premium_news_by_date(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[News2], GolfV3NewsRotoballerPremiumNewsByDateErrorBody]:
+    ) -> ApiResult[list[NewsGolfApi], GolfV3NewsRotoballerPremiumNewsByDateErrorBody]:
         """RotoBaller's Premium News feed, with the latest updated stories in greater detail called by date.
 
         Args:
@@ -172,7 +173,7 @@ class GolfV3RotoBallerPremiumNewsWithRawResponse(SecuredRawResponse[RawClient, S
             url_template=self._server.default("/v3/golf/news-rotoballer/{format}/RotoBallerPremiumNewsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[News2]],
+            decoder=json_decoder[list[NewsGolfApi]],
             error_mapper=golf_v3_news_rotoballer_premium_news_by_date_error_mapper,
             request_options=request_options,
         )
@@ -180,8 +181,8 @@ class GolfV3RotoBallerPremiumNewsWithRawResponse(SecuredRawResponse[RawClient, S
 
 class AsyncGolfV3RotoBallerPremiumNewsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def golf_v3_news_rotoballer_premium_news(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[News2], GolfV3NewsRotoballerPremiumNewsErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[NewsGolfApi], GolfV3NewsRotoballerPremiumNewsErrorBody]:
         """RotoBaller's Premium News feed, with the latest updated stories in greater detail.
 
         Args:
@@ -196,14 +197,14 @@ class AsyncGolfV3RotoBallerPremiumNewsWithRawResponse(SecuredRawResponse[AsyncRa
             url_template=self._server.default("/v3/golf/news-rotoballer/{format}/RotoBallerPremiumNews"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[News2]],
+            decoder=async_json_decoder[list[NewsGolfApi]],
             error_mapper=golf_v3_news_rotoballer_premium_news_error_mapper,
             request_options=request_options,
         )
 
     async def golf_v3_news_rotoballer_premium_news_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[News2], GolfV3NewsRotoballerPremiumNewsByDateErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[NewsGolfApi], GolfV3NewsRotoballerPremiumNewsByDateErrorBody]:
         """RotoBaller's Premium News feed, with the latest updated stories in greater detail called by date.
 
         Args:
@@ -219,7 +220,7 @@ class AsyncGolfV3RotoBallerPremiumNewsWithRawResponse(SecuredRawResponse[AsyncRa
             url_template=self._server.default("/v3/golf/news-rotoballer/{format}/RotoBallerPremiumNewsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[News2]],
+            decoder=async_json_decoder[list[NewsGolfApi]],
             error_mapper=golf_v3_news_rotoballer_premium_news_by_date_error_mapper,
             request_options=request_options,
         )

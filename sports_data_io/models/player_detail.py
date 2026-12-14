@@ -5,11 +5,11 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
 from .news import News, NewsDict
-from .player_season2 import PlayerSeason2, PlayerSeason2Dict
+from .player_season_player_detail import PlayerSeasonPlayerDetail, PlayerSeasonPlayerDetailDict
 
 
 class PlayerDetail(SdkBaseModel):
-    player_season: Optional[PlayerSeason2] = Field(default=UNSET, alias="PlayerSeason")
+    player_season: Optional[PlayerSeasonPlayerDetail] = Field(default=UNSET, alias="PlayerSeason")
     """This field is expected to be NULL"""
 
     latest_news: Optional[list[News]] = Field(default=UNSET, alias="LatestNews")
@@ -265,7 +265,7 @@ class PlayerDetail(SdkBaseModel):
 
 
 class PlayerDetailDict(TypedDict):
-    player_season: NotRequired[PlayerSeason2Dict]
+    player_season: NotRequired[PlayerSeasonPlayerDetailDict]
     latest_news: NotRequired[list[NewsDict]]
     player_id: NotRequired[int]
     team: NotRequired[str | None]

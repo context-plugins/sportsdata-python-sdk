@@ -5,13 +5,13 @@ from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, SdkBaseModel
 from .score import Score, ScoreDict
-from .score2 import Score2, Score2Dict
+from .score_matchup_trends import ScoreMatchupTrends, ScoreMatchupTrendsDict
 from .team_game_trends import TeamGameTrends, TeamGameTrendsDict
 from .team_trends import TeamTrends, TeamTrendsDict
 
 
 class MatchupTrends(SdkBaseModel):
-    upcoming_game: Optional[Score2] = Field(default=UNSET, alias="UpcomingGame")
+    upcoming_game: Optional[ScoreMatchupTrends] = Field(default=UNSET, alias="UpcomingGame")
     """Upcoming game between the team and the opponent"""
 
     team_trends: Optional[list[TeamTrends]] = Field(default=UNSET, alias="TeamTrends")
@@ -28,7 +28,7 @@ class MatchupTrends(SdkBaseModel):
 
 
 class MatchupTrendsDict(TypedDict):
-    upcoming_game: NotRequired[Score2Dict]
+    upcoming_game: NotRequired[ScoreMatchupTrendsDict]
     team_trends: NotRequired[list[TeamTrendsDict]]
     team_matchup_trends: NotRequired[list[TeamGameTrendsDict]]
     opponent_matchup_trends: NotRequired[list[TeamGameTrendsDict]]

@@ -7,10 +7,6 @@ from ..core import UNSET, Optional, SdkBaseModel
 
 
 class Series(SdkBaseModel):
-    """Contains relevant series data for postseason series only - HomeTeamWins; AwayTeamWins; GameNumber; and MaxLength,
-    Contains relevant series data for playoff series only - HomeTeamWins, AwayTeamWins, GameNumber, and MaxLength,
-    Contains relevant series data for playoff series only - HomeTeamWins, AwayTeamWins, GameNumber, and MaxLength"""
-
     home_team_wins: Optional[int] = Field(default=UNSET, alias="HomeTeamWins")
     """Total number of wins by the home team in the series"""
 

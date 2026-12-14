@@ -6,6 +6,7 @@ from ..core import (
     ApiResult,
     AsyncAnySchemes,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -114,17 +115,17 @@ from ..errors.cfb_v3_scores_week_current_error import (
 )
 from ..models.conference import Conference
 from ..models.enums.format import Format, FormatOrStr
-from ..models.game8 import Game8
-from ..models.player4 import Player4
-from ..models.player_basic4 import PlayerBasic4
-from ..models.schedule_basic4 import ScheduleBasic4
-from ..models.score_basic4 import ScoreBasic4
-from ..models.season2 import Season2
-from ..models.stadium5 import Stadium5
-from ..models.team4 import Team4
-from ..models.team_basic1 import TeamBasic1
-from ..models.team_game4 import TeamGame4
-from ..models.team_season4 import TeamSeason4
+from ..models.game_cfb_api import GameCfbApi
+from ..models.player_basic_cfb_api import PlayerBasicCfbApi
+from ..models.player_cfb_api import PlayerCfbApi
+from ..models.schedule_basic_cfb_api import ScheduleBasicCfbApi
+from ..models.score_basic_cfb_api import ScoreBasicCfbApi
+from ..models.season_cfb_api import SeasonCfbApi
+from ..models.stadium_cfb_api import StadiumCfbApi
+from ..models.team_basic_cfb_api import TeamBasicCfbApi
+from ..models.team_cfb_api import TeamCfbApi
+from ..models.team_game_cfb_api import TeamGameCfbApi
+from ..models.team_season_cfb_api import TeamSeasonCfbApi
 from ..server.server import Server
 
 
@@ -175,7 +176,7 @@ class CfbV3Scores:
 
     def cfb_v3_scores_games_by_date_live_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Game8]:
+    ) -> list[GameCfbApi]:
         """Full scores and gameday info delivered live and post-game for a given date. Live data includes down and
         distance, as well as game clock. Gameday info includes referee, weather, TV channel etc.
 
@@ -203,7 +204,7 @@ class CfbV3Scores:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[Game8]:
+    ) -> list[GameCfbApi]:
         """Full scores and gameday info, including weather, referee, infotainment odds, as well as all of the quarter
         scores and full-time score, delivered as the game ends.
 
@@ -232,7 +233,7 @@ class CfbV3Scores:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[Game8]:
+    ) -> list[GameCfbApi]:
         """Full scores and gameday info delivered live and post-game for a given gameweek. Live data includes down and
         distance, as well as game clock. Gameday info includes referee, weather, TV channel etc.
 
@@ -256,7 +257,7 @@ class CfbV3Scores:
 
     def cfb_v3_scores_games_basic_by_date_live_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[ScoreBasic4]:
+    ) -> list[ScoreBasicCfbApi]:
         """This endpoint simply delivers quarter, clock, and total score live; no down and distance and no gameday info
         such as weather.
 
@@ -284,7 +285,7 @@ class CfbV3Scores:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[ScoreBasic4]:
+    ) -> list[ScoreBasicCfbApi]:
         """A slimmed-down score endpoint, giving just the quarter scores and final score, for simple applications,
         delivered as the game ends, called by week.
 
@@ -308,7 +309,7 @@ class CfbV3Scores:
 
     def cfb_v3_scores_games_basic_by_date_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[ScoreBasic4]:
+    ) -> list[ScoreBasicCfbApi]:
         """A slimmed-down score endpoint, giving just the quarter scores and final score, for simple applications,
         delivered as the game ends, called by date.
 
@@ -331,7 +332,7 @@ class CfbV3Scores:
 
     def cfb_v3_scores_games_by_date_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Game8]:
+    ) -> list[GameCfbApi]:
         """Full scores and gameday info, including weather, referee, infotainment odds, as well as all of the quarter
         scores and full-time score as the game ends.
 
@@ -354,7 +355,7 @@ class CfbV3Scores:
 
     def cfb_v3_scores_player_details_by_active(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Player4]:
+    ) -> list[PlayerCfbApi]:
         """Full player bio and details, including injury notes, for all active players.
 
         Args:
@@ -375,7 +376,7 @@ class CfbV3Scores:
 
     def cfb_v3_scores_player_details_by_active2(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerBasic4]:
+    ) -> list[PlayerBasicCfbApi]:
         """Full player bio and details, including injury notes, for all active players.
 
         Args:
@@ -396,7 +397,7 @@ class CfbV3Scores:
 
     def cfb_v3_scores_player_details_by_injured(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Player4]:
+    ) -> list[PlayerCfbApi]:
         """This endpoint provides all currently injured college football players, along with injury details.
 
         Args:
@@ -417,7 +418,7 @@ class CfbV3Scores:
 
     def cfb_v3_scores_player_details_by_team(
         self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Player4]:
+    ) -> list[PlayerCfbApi]:
         """Full player bio and details, including injury notes, for all available players by team.
 
         Args:
@@ -439,7 +440,7 @@ class CfbV3Scores:
 
     def cfb_v3_scores_player_profiles_by_team(
         self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerBasic4]:
+    ) -> list[PlayerBasicCfbApi]:
         """Roster information for a given team. Player profiles include basic biographical information, position,
         college, and current team (if attached to a team.) Specify a team tricode parameter to receive all players
         currently on that team.
@@ -463,7 +464,7 @@ class CfbV3Scores:
 
     def cfb_v3_scores_schedules(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Game8]:
+    ) -> list[GameCfbApi]:
         """Home and away teams, date and time, season type and week etc. are included. Also includes gameday
         information. This includes full stadium information (capacity, lat/long, surface etc.), top-line betting
         information (spread, moneyline, total), weather conditions, and broadcast information.
@@ -486,7 +487,7 @@ class CfbV3Scores:
 
     def cfb_v3_scores_schedules_basic(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[ScheduleBasic4]:
+    ) -> list[ScheduleBasicCfbApi]:
         """A lightweight schedule endpoint without gameday information. Home and away teams, the date and time of the
         game, and season type, week etc. are included. Ideal for the most basic information required to build a
         schedule.
@@ -531,7 +532,7 @@ class CfbV3Scores:
 
     def cfb_v3_scores_season_current_details(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> Season2:
+    ) -> SeasonCfbApi:
         """The current season year, its start and end years, season type, week etc.
 
         Args:
@@ -571,7 +572,7 @@ class CfbV3Scores:
 
     def cfb_v3_scores_stadiums(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Stadium5]:
+    ) -> list[StadiumCfbApi]:
         """Returns all stadiums in the league with capacity, surface, latitude/longitude, city and state (and where
         applicable country.)
 
@@ -595,7 +596,7 @@ class CfbV3Scores:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[TeamGame4]:
+    ) -> list[TeamGameCfbApi]:
         """Game by game log of total team statistics.
 
         Args:
@@ -624,7 +625,7 @@ class CfbV3Scores:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[TeamGame4]:
+    ) -> list[TeamGameCfbApi]:
         """Returns the box score statistical record team-wide (aggregated from all players) for a all teams' games in a
         given week, both live and post-game.
 
@@ -648,7 +649,7 @@ class CfbV3Scores:
 
     def cfb_v3_scores_team_profiles_all(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Team4]:
+    ) -> list[TeamCfbApi]:
         """Full team information: team name, school and city, conference and division, and colors. Also contains basic
         fantasy info such as IDs as well as full stadium data. This endpoint returns all teams regardless of current
         active status.
@@ -669,7 +670,7 @@ class CfbV3Scores:
 
     def cfb_v3_scores_team_season_stats_standings(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[TeamSeason4]:
+    ) -> list[TeamSeasonCfbApi]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for all teams
         (aggregated from all players) for a given season. Also includes their standing information.
 
@@ -693,7 +694,7 @@ class CfbV3Scores:
 
     def cfb_v3_scores_teams_basic_all(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[TeamBasic1]:
+    ) -> list[TeamBasicCfbApi]:
         """The most basic top-line team information, such as team name and city, conference and division, stadium ID,
         coach info, and team colors. Returns all teams regardless of current active status.
 
@@ -741,7 +742,7 @@ class AsyncCfbV3Scores:
         self._with_raw_response = AsyncCfbV3ScoresWithRawResponse(client, server, auth)
 
     async def cfb_v3_scores_are_games_in_progress(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> bool:
         """Returns <code>true</code> if there is at least one game being played at the time of the request or
         <code>false</code> if there are none.
@@ -763,7 +764,7 @@ class AsyncCfbV3Scores:
         )
 
     async def cfb_v3_scores_conference_hierarchy(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> list[Conference]:
         """A list of all conferences and their associated teams. Standings can be found here for each conference.
 
@@ -784,8 +785,8 @@ class AsyncCfbV3Scores:
         )
 
     async def cfb_v3_scores_games_by_date_live_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Game8]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[GameCfbApi]:
         """Full scores and gameday info delivered live and post-game for a given date. Live data includes down and
         distance, as well as game clock. Gameday info includes referee, weather, TV channel etc.
 
@@ -812,8 +813,8 @@ class AsyncCfbV3Scores:
         week: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[Game8]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[GameCfbApi]:
         """Full scores and gameday info, including weather, referee, infotainment odds, as well as all of the quarter
         scores and full-time score, delivered as the game ends.
 
@@ -841,8 +842,8 @@ class AsyncCfbV3Scores:
         week: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[Game8]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[GameCfbApi]:
         """Full scores and gameday info delivered live and post-game for a given gameweek. Live data includes down and
         distance, as well as game clock. Gameday info includes referee, weather, TV channel etc.
 
@@ -865,8 +866,8 @@ class AsyncCfbV3Scores:
         )
 
     async def cfb_v3_scores_games_basic_by_date_live_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[ScoreBasic4]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[ScoreBasicCfbApi]:
         """This endpoint simply delivers quarter, clock, and total score live; no down and distance and no gameday info
         such as weather.
 
@@ -893,8 +894,8 @@ class AsyncCfbV3Scores:
         week: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[ScoreBasic4]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[ScoreBasicCfbApi]:
         """A slimmed-down score endpoint, giving just the quarter scores and final score, for simple applications,
         delivered as the game ends, called by week.
 
@@ -917,8 +918,8 @@ class AsyncCfbV3Scores:
         )
 
     async def cfb_v3_scores_games_basic_by_date_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[ScoreBasic4]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[ScoreBasicCfbApi]:
         """A slimmed-down score endpoint, giving just the quarter scores and final score, for simple applications,
         delivered as the game ends, called by date.
 
@@ -940,8 +941,8 @@ class AsyncCfbV3Scores:
         )
 
     async def cfb_v3_scores_games_by_date_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Game8]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[GameCfbApi]:
         """Full scores and gameday info, including weather, referee, infotainment odds, as well as all of the quarter
         scores and full-time score as the game ends.
 
@@ -963,8 +964,8 @@ class AsyncCfbV3Scores:
         )
 
     async def cfb_v3_scores_player_details_by_active(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Player4]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[PlayerCfbApi]:
         """Full player bio and details, including injury notes, for all active players.
 
         Args:
@@ -984,8 +985,8 @@ class AsyncCfbV3Scores:
         )
 
     async def cfb_v3_scores_player_details_by_active2(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerBasic4]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[PlayerBasicCfbApi]:
         """Full player bio and details, including injury notes, for all active players.
 
         Args:
@@ -1005,8 +1006,8 @@ class AsyncCfbV3Scores:
         )
 
     async def cfb_v3_scores_player_details_by_injured(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Player4]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[PlayerCfbApi]:
         """This endpoint provides all currently injured college football players, along with injury details.
 
         Args:
@@ -1026,8 +1027,8 @@ class AsyncCfbV3Scores:
         )
 
     async def cfb_v3_scores_player_details_by_team(
-        self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Player4]:
+        self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[PlayerCfbApi]:
         """Full player bio and details, including injury notes, for all available players by team.
 
         Args:
@@ -1048,8 +1049,8 @@ class AsyncCfbV3Scores:
         )
 
     async def cfb_v3_scores_player_profiles_by_team(
-        self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[PlayerBasic4]:
+        self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[PlayerBasicCfbApi]:
         """Roster information for a given team. Player profiles include basic biographical information, position,
         college, and current team (if attached to a team.) Specify a team tricode parameter to receive all players
         currently on that team.
@@ -1072,8 +1073,12 @@ class AsyncCfbV3Scores:
         )
 
     async def cfb_v3_scores_schedules(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Game8]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[GameCfbApi]:
         """Home and away teams, date and time, season type and week etc. are included. Also includes gameday
         information. This includes full stadium information (capacity, lat/long, surface etc.), top-line betting
         information (spread, moneyline, total), weather conditions, and broadcast information.
@@ -1097,8 +1102,12 @@ class AsyncCfbV3Scores:
         )
 
     async def cfb_v3_scores_schedules_basic(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[ScheduleBasic4]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[ScheduleBasicCfbApi]:
         """A lightweight schedule endpoint without gameday information. Home and away teams, the date and time of the
         game, and season type, week etc. are included. Ideal for the most basic information required to build a
         schedule.
@@ -1122,7 +1131,7 @@ class AsyncCfbV3Scores:
         )
 
     async def cfb_v3_scores_season_current(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> int:
         """Year of the current season. This value changes at the start of the new league year. For leagues that run over
         two years, this is the year the season starts, not ends.
@@ -1142,8 +1151,8 @@ class AsyncCfbV3Scores:
         )
 
     async def cfb_v3_scores_season_current_details(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> Season2:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> SeasonCfbApi:
         """The current season year, its start and end years, season type, week etc.
 
         Args:
@@ -1163,7 +1172,7 @@ class AsyncCfbV3Scores:
         )
 
     async def cfb_v3_scores_season_type_current(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> str | None:
         """The current type of season (e.g. REG, POST for regular or playoff.)
 
@@ -1184,8 +1193,8 @@ class AsyncCfbV3Scores:
         )
 
     async def cfb_v3_scores_stadiums(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Stadium5]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[StadiumCfbApi]:
         """Returns all stadiums in the league with capacity, surface, latitude/longitude, city and state (and where
         applicable country.)
 
@@ -1210,8 +1219,8 @@ class AsyncCfbV3Scores:
         numberofgames: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[TeamGame4]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[TeamGameCfbApi]:
         """Game by game log of total team statistics.
 
         Args:
@@ -1239,8 +1248,8 @@ class AsyncCfbV3Scores:
         week: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[TeamGame4]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[TeamGameCfbApi]:
         """Returns the box score statistical record team-wide (aggregated from all players) for a all teams' games in a
         given week, both live and post-game.
 
@@ -1263,8 +1272,8 @@ class AsyncCfbV3Scores:
         )
 
     async def cfb_v3_scores_team_profiles_all(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[Team4]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[TeamCfbApi]:
         """Full team information: team name, school and city, conference and division, and colors. Also contains basic
         fantasy info such as IDs as well as full stadium data. This endpoint returns all teams regardless of current
         active status.
@@ -1286,8 +1295,12 @@ class AsyncCfbV3Scores:
         )
 
     async def cfb_v3_scores_team_season_stats_standings(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[TeamSeason4]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[TeamSeasonCfbApi]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for all teams
         (aggregated from all players) for a given season. Also includes their standing information.
 
@@ -1310,8 +1323,8 @@ class AsyncCfbV3Scores:
         )
 
     async def cfb_v3_scores_teams_basic_all(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[TeamBasic1]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[TeamBasicCfbApi]:
         """The most basic top-line team information, such as team name and city, conference and division, stadium ID,
         coach info, and team colors. Returns all teams regardless of current active status.
 
@@ -1332,7 +1345,7 @@ class AsyncCfbV3Scores:
         )
 
     async def cfb_v3_scores_week_current(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> int | None:
         """Number of the current week of the season. This value usually changes on Saturday into Sunday overnight, but
         in the rare case of a rescheduled or special game with a non-standard gameday this could change.
@@ -1404,7 +1417,7 @@ class CfbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
 
     def cfb_v3_scores_games_by_date_live_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Game8], CfbV3ScoresGamesByDateLiveFinalErrorBody]:
+    ) -> ApiResult[list[GameCfbApi], CfbV3ScoresGamesByDateLiveFinalErrorBody]:
         """Full scores and gameday info delivered live and post-game for a given date. Live data includes down and
         distance, as well as game clock. Gameday info includes referee, weather, TV channel etc.
 
@@ -1421,7 +1434,7 @@ class CfbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/cfb/scores/{format}/GamesByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Game8]],
+            decoder=json_decoder[list[GameCfbApi]],
             error_mapper=cfb_v3_scores_games_by_date_live_final_error_mapper,
             request_options=request_options,
         )
@@ -1433,7 +1446,7 @@ class CfbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[Game8], CfbV3ScoresGamesByWeekFinalErrorBody]:
+    ) -> ApiResult[list[GameCfbApi], CfbV3ScoresGamesByWeekFinalErrorBody]:
         """Full scores and gameday info, including weather, referee, infotainment odds, as well as all of the quarter
         scores and full-time score, delivered as the game ends.
 
@@ -1451,7 +1464,7 @@ class CfbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/cfb/scores/{format}/GamesByWeekFinal/{season}/{week}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season), param[str]("week", week)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Game8]],
+            decoder=json_decoder[list[GameCfbApi]],
             error_mapper=cfb_v3_scores_games_by_week_final_error_mapper,
             request_options=request_options,
         )
@@ -1463,7 +1476,7 @@ class CfbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[Game8], CfbV3ScoresGamesByWeekLiveFinalErrorBody]:
+    ) -> ApiResult[list[GameCfbApi], CfbV3ScoresGamesByWeekLiveFinalErrorBody]:
         """Full scores and gameday info delivered live and post-game for a given gameweek. Live data includes down and
         distance, as well as game clock. Gameday info includes referee, weather, TV channel etc.
 
@@ -1481,14 +1494,14 @@ class CfbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/cfb/scores/{format}/GamesByWeek/{season}/{week}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season), param[str]("week", week)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Game8]],
+            decoder=json_decoder[list[GameCfbApi]],
             error_mapper=cfb_v3_scores_games_by_week_live_final_error_mapper,
             request_options=request_options,
         )
 
     def cfb_v3_scores_games_basic_by_date_live_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[ScoreBasic4], CfbV3ScoresGamesBasicByDateLiveFinalErrorBody]:
+    ) -> ApiResult[list[ScoreBasicCfbApi], CfbV3ScoresGamesBasicByDateLiveFinalErrorBody]:
         """This endpoint simply delivers quarter, clock, and total score live; no down and distance and no gameday info
         such as weather.
 
@@ -1505,7 +1518,7 @@ class CfbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/cfb/scores/{format}/ScoresBasic/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[ScoreBasic4]],
+            decoder=json_decoder[list[ScoreBasicCfbApi]],
             error_mapper=cfb_v3_scores_games_basic_by_date_live_final_error_mapper,
             request_options=request_options,
         )
@@ -1517,7 +1530,7 @@ class CfbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[ScoreBasic4], CfbV3ScoresGamesBasicByWeekFinalErrorBody]:
+    ) -> ApiResult[list[ScoreBasicCfbApi], CfbV3ScoresGamesBasicByWeekFinalErrorBody]:
         """A slimmed-down score endpoint, giving just the quarter scores and final score, for simple applications,
         delivered as the game ends, called by week.
 
@@ -1535,14 +1548,14 @@ class CfbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/cfb/scores/{format}/ScoresBasicFinal/{season}/{week}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season), param[str]("week", week)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[ScoreBasic4]],
+            decoder=json_decoder[list[ScoreBasicCfbApi]],
             error_mapper=cfb_v3_scores_games_basic_by_week_final_error_mapper,
             request_options=request_options,
         )
 
     def cfb_v3_scores_games_basic_by_date_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[ScoreBasic4], CfbV3ScoresGamesBasicByDateFinalErrorBody]:
+    ) -> ApiResult[list[ScoreBasicCfbApi], CfbV3ScoresGamesBasicByDateFinalErrorBody]:
         """A slimmed-down score endpoint, giving just the quarter scores and final score, for simple applications,
         delivered as the game ends, called by date.
 
@@ -1559,14 +1572,14 @@ class CfbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/cfb/scores/{format}/ScoresBasicFinal/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[ScoreBasic4]],
+            decoder=json_decoder[list[ScoreBasicCfbApi]],
             error_mapper=cfb_v3_scores_games_basic_by_date_final_error_mapper,
             request_options=request_options,
         )
 
     def cfb_v3_scores_games_by_date_final(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Game8], CfbV3ScoresGamesByDateFinalErrorBody]:
+    ) -> ApiResult[list[GameCfbApi], CfbV3ScoresGamesByDateFinalErrorBody]:
         """Full scores and gameday info, including weather, referee, infotainment odds, as well as all of the quarter
         scores and full-time score as the game ends.
 
@@ -1583,14 +1596,14 @@ class CfbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/cfb/scores/{format}/GamesByDateFinal/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Game8]],
+            decoder=json_decoder[list[GameCfbApi]],
             error_mapper=cfb_v3_scores_games_by_date_final_error_mapper,
             request_options=request_options,
         )
 
     def cfb_v3_scores_player_details_by_active(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Player4], CfbV3ScoresPlayerDetailsByActiveErrorBody]:
+    ) -> ApiResult[list[PlayerCfbApi], CfbV3ScoresPlayerDetailsByActiveErrorBody]:
         """Full player bio and details, including injury notes, for all active players.
 
         Args:
@@ -1605,14 +1618,14 @@ class CfbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/cfb/scores/{format}/Players"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Player4]],
+            decoder=json_decoder[list[PlayerCfbApi]],
             error_mapper=cfb_v3_scores_player_details_by_active_error_mapper,
             request_options=request_options,
         )
 
     def cfb_v3_scores_player_details_by_active2(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerBasic4], CfbV3ScoresPlayerDetailsByActive2ErrorBody]:
+    ) -> ApiResult[list[PlayerBasicCfbApi], CfbV3ScoresPlayerDetailsByActive2ErrorBody]:
         """Full player bio and details, including injury notes, for all active players.
 
         Args:
@@ -1627,14 +1640,14 @@ class CfbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/cfb/scores/{format}/PlayersByActive"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[PlayerBasic4]],
+            decoder=json_decoder[list[PlayerBasicCfbApi]],
             error_mapper=cfb_v3_scores_player_details_by_active2_error_mapper,
             request_options=request_options,
         )
 
     def cfb_v3_scores_player_details_by_injured(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Player4], CfbV3ScoresPlayerDetailsByInjuredErrorBody]:
+    ) -> ApiResult[list[PlayerCfbApi], CfbV3ScoresPlayerDetailsByInjuredErrorBody]:
         """This endpoint provides all currently injured college football players, along with injury details.
 
         Args:
@@ -1649,14 +1662,14 @@ class CfbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/cfb/scores/{format}/InjuredPlayers"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Player4]],
+            decoder=json_decoder[list[PlayerCfbApi]],
             error_mapper=cfb_v3_scores_player_details_by_injured_error_mapper,
             request_options=request_options,
         )
 
     def cfb_v3_scores_player_details_by_team(
         self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Player4], CfbV3ScoresPlayerDetailsByTeamErrorBody]:
+    ) -> ApiResult[list[PlayerCfbApi], CfbV3ScoresPlayerDetailsByTeamErrorBody]:
         """Full player bio and details, including injury notes, for all available players by team.
 
         Args:
@@ -1672,14 +1685,14 @@ class CfbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/cfb/scores/{format}/Players/{team}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("team", team)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Player4]],
+            decoder=json_decoder[list[PlayerCfbApi]],
             error_mapper=cfb_v3_scores_player_details_by_team_error_mapper,
             request_options=request_options,
         )
 
     def cfb_v3_scores_player_profiles_by_team(
         self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerBasic4], CfbV3ScoresPlayerProfilesByTeamErrorBody]:
+    ) -> ApiResult[list[PlayerBasicCfbApi], CfbV3ScoresPlayerProfilesByTeamErrorBody]:
         """Roster information for a given team. Player profiles include basic biographical information, position,
         college, and current team (if attached to a team.) Specify a team tricode parameter to receive all players
         currently on that team.
@@ -1697,14 +1710,14 @@ class CfbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/cfb/scores/{format}/PlayersBasic/{team}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("team", team)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[PlayerBasic4]],
+            decoder=json_decoder[list[PlayerBasicCfbApi]],
             error_mapper=cfb_v3_scores_player_profiles_by_team_error_mapper,
             request_options=request_options,
         )
 
     def cfb_v3_scores_schedules(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Game8], CfbV3ScoresSchedulesErrorBody]:
+    ) -> ApiResult[list[GameCfbApi], CfbV3ScoresSchedulesErrorBody]:
         """Home and away teams, date and time, season type and week etc. are included. Also includes gameday
         information. This includes full stadium information (capacity, lat/long, surface etc.), top-line betting
         information (spread, moneyline, total), weather conditions, and broadcast information.
@@ -1723,14 +1736,14 @@ class CfbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/cfb/scores/{format}/Games/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Game8]],
+            decoder=json_decoder[list[GameCfbApi]],
             error_mapper=cfb_v3_scores_schedules_error_mapper,
             request_options=request_options,
         )
 
     def cfb_v3_scores_schedules_basic(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[ScheduleBasic4], CfbV3ScoresSchedulesBasicErrorBody]:
+    ) -> ApiResult[list[ScheduleBasicCfbApi], CfbV3ScoresSchedulesBasicErrorBody]:
         """A lightweight schedule endpoint without gameday information. Home and away teams, the date and time of the
         game, and season type, week etc. are included. Ideal for the most basic information required to build a
         schedule.
@@ -1749,7 +1762,7 @@ class CfbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/cfb/scores/{format}/SchedulesBasic/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[ScheduleBasic4]],
+            decoder=json_decoder[list[ScheduleBasicCfbApi]],
             error_mapper=cfb_v3_scores_schedules_basic_error_mapper,
             request_options=request_options,
         )
@@ -1779,7 +1792,7 @@ class CfbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
 
     def cfb_v3_scores_season_current_details(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Season2, CfbV3ScoresSeasonCurrentDetailsErrorBody]:
+    ) -> ApiResult[SeasonCfbApi, CfbV3ScoresSeasonCurrentDetailsErrorBody]:
         """The current season year, its start and end years, season type, week etc.
 
         Args:
@@ -1794,7 +1807,7 @@ class CfbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/cfb/scores/{format}/CurrentSeasonDetails"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[Season2],
+            decoder=json_decoder[SeasonCfbApi],
             error_mapper=cfb_v3_scores_season_current_details_error_mapper,
             request_options=request_options,
         )
@@ -1823,7 +1836,7 @@ class CfbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
 
     def cfb_v3_scores_stadiums(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Stadium5], CfbV3ScoresStadiumsErrorBody]:
+    ) -> ApiResult[list[StadiumCfbApi], CfbV3ScoresStadiumsErrorBody]:
         """Returns all stadiums in the league with capacity, surface, latitude/longitude, city and state (and where
         applicable country.)
 
@@ -1839,7 +1852,7 @@ class CfbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/cfb/scores/{format}/Stadiums"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Stadium5]],
+            decoder=json_decoder[list[StadiumCfbApi]],
             error_mapper=cfb_v3_scores_stadiums_error_mapper,
             request_options=request_options,
         )
@@ -1852,7 +1865,7 @@ class CfbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[TeamGame4], CfbV3ScoresTeamGameLogsBySeasonErrorBody]:
+    ) -> ApiResult[list[TeamGameCfbApi], CfbV3ScoresTeamGameLogsBySeasonErrorBody]:
         """Game by game log of total team statistics.
 
         Args:
@@ -1877,7 +1890,7 @@ class CfbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
                 param[str]("numberofgames", numberofgames),
             ],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[TeamGame4]],
+            decoder=json_decoder[list[TeamGameCfbApi]],
             error_mapper=cfb_v3_scores_team_game_logs_by_season_error_mapper,
             request_options=request_options,
         )
@@ -1889,7 +1902,7 @@ class CfbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[TeamGame4], CfbV3ScoresTeamGameStatsByWeekLiveFinalErrorBody]:
+    ) -> ApiResult[list[TeamGameCfbApi], CfbV3ScoresTeamGameStatsByWeekLiveFinalErrorBody]:
         """Returns the box score statistical record team-wide (aggregated from all players) for a all teams' games in a
         given week, both live and post-game.
 
@@ -1907,14 +1920,14 @@ class CfbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/cfb/scores/{format}/TeamGameStatsByWeek/{season}/{week}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season), param[str]("week", week)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[TeamGame4]],
+            decoder=json_decoder[list[TeamGameCfbApi]],
             error_mapper=cfb_v3_scores_team_game_stats_by_week_live_final_error_mapper,
             request_options=request_options,
         )
 
     def cfb_v3_scores_team_profiles_all(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Team4], CfbV3ScoresTeamProfilesAllErrorBody]:
+    ) -> ApiResult[list[TeamCfbApi], CfbV3ScoresTeamProfilesAllErrorBody]:
         """Full team information: team name, school and city, conference and division, and colors. Also contains basic
         fantasy info such as IDs as well as full stadium data. This endpoint returns all teams regardless of current
         active status.
@@ -1931,14 +1944,14 @@ class CfbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/cfb/scores/{format}/Teams"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Team4]],
+            decoder=json_decoder[list[TeamCfbApi]],
             error_mapper=cfb_v3_scores_team_profiles_all_error_mapper,
             request_options=request_options,
         )
 
     def cfb_v3_scores_team_season_stats_standings(
         self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[TeamSeason4], CfbV3ScoresTeamSeasonStatsStandingsErrorBody]:
+    ) -> ApiResult[list[TeamSeasonCfbApi], CfbV3ScoresTeamSeasonStatsStandingsErrorBody]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for all teams
         (aggregated from all players) for a given season. Also includes their standing information.
 
@@ -1956,14 +1969,14 @@ class CfbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/cfb/scores/{format}/TeamSeasonStats/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[TeamSeason4]],
+            decoder=json_decoder[list[TeamSeasonCfbApi]],
             error_mapper=cfb_v3_scores_team_season_stats_standings_error_mapper,
             request_options=request_options,
         )
 
     def cfb_v3_scores_teams_basic_all(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[TeamBasic1], CfbV3ScoresTeamsBasicAllErrorBody]:
+    ) -> ApiResult[list[TeamBasicCfbApi], CfbV3ScoresTeamsBasicAllErrorBody]:
         """The most basic top-line team information, such as team name and city, conference and division, stadium ID,
         coach info, and team colors. Returns all teams regardless of current active status.
 
@@ -1979,7 +1992,7 @@ class CfbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
             url_template=self._server.default("/v3/cfb/scores/{format}/TeamsBasic"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[TeamBasic1]],
+            decoder=json_decoder[list[TeamBasicCfbApi]],
             error_mapper=cfb_v3_scores_teams_basic_all_error_mapper,
             request_options=request_options,
         )
@@ -2010,7 +2023,7 @@ class CfbV3ScoresWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchem
 
 class AsyncCfbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def cfb_v3_scores_are_games_in_progress(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[bool, CfbV3ScoresAreGamesInProgressErrorBody]:
         """Returns <code>true</code> if there is at least one game being played at the time of the request or
         <code>false</code> if there are none.
@@ -2033,7 +2046,7 @@ class AsyncCfbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         )
 
     async def cfb_v3_scores_conference_hierarchy(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[list[Conference], CfbV3ScoresConferenceHierarchyErrorBody]:
         """A list of all conferences and their associated teams. Standings can be found here for each conference.
 
@@ -2055,8 +2068,8 @@ class AsyncCfbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         )
 
     async def cfb_v3_scores_games_by_date_live_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Game8], CfbV3ScoresGamesByDateLiveFinalErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[GameCfbApi], CfbV3ScoresGamesByDateLiveFinalErrorBody]:
         """Full scores and gameday info delivered live and post-game for a given date. Live data includes down and
         distance, as well as game clock. Gameday info includes referee, weather, TV channel etc.
 
@@ -2073,7 +2086,7 @@ class AsyncCfbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/cfb/scores/{format}/GamesByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Game8]],
+            decoder=async_json_decoder[list[GameCfbApi]],
             error_mapper=cfb_v3_scores_games_by_date_live_final_error_mapper,
             request_options=request_options,
         )
@@ -2084,8 +2097,8 @@ class AsyncCfbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         week: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[Game8], CfbV3ScoresGamesByWeekFinalErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[GameCfbApi], CfbV3ScoresGamesByWeekFinalErrorBody]:
         """Full scores and gameday info, including weather, referee, infotainment odds, as well as all of the quarter
         scores and full-time score, delivered as the game ends.
 
@@ -2103,7 +2116,7 @@ class AsyncCfbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/cfb/scores/{format}/GamesByWeekFinal/{season}/{week}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season), param[str]("week", week)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Game8]],
+            decoder=async_json_decoder[list[GameCfbApi]],
             error_mapper=cfb_v3_scores_games_by_week_final_error_mapper,
             request_options=request_options,
         )
@@ -2114,8 +2127,8 @@ class AsyncCfbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         week: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[Game8], CfbV3ScoresGamesByWeekLiveFinalErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[GameCfbApi], CfbV3ScoresGamesByWeekLiveFinalErrorBody]:
         """Full scores and gameday info delivered live and post-game for a given gameweek. Live data includes down and
         distance, as well as game clock. Gameday info includes referee, weather, TV channel etc.
 
@@ -2133,14 +2146,14 @@ class AsyncCfbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/cfb/scores/{format}/GamesByWeek/{season}/{week}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season), param[str]("week", week)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Game8]],
+            decoder=async_json_decoder[list[GameCfbApi]],
             error_mapper=cfb_v3_scores_games_by_week_live_final_error_mapper,
             request_options=request_options,
         )
 
     async def cfb_v3_scores_games_basic_by_date_live_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[ScoreBasic4], CfbV3ScoresGamesBasicByDateLiveFinalErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[ScoreBasicCfbApi], CfbV3ScoresGamesBasicByDateLiveFinalErrorBody]:
         """This endpoint simply delivers quarter, clock, and total score live; no down and distance and no gameday info
         such as weather.
 
@@ -2157,7 +2170,7 @@ class AsyncCfbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/cfb/scores/{format}/ScoresBasic/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[ScoreBasic4]],
+            decoder=async_json_decoder[list[ScoreBasicCfbApi]],
             error_mapper=cfb_v3_scores_games_basic_by_date_live_final_error_mapper,
             request_options=request_options,
         )
@@ -2168,8 +2181,8 @@ class AsyncCfbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         week: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[ScoreBasic4], CfbV3ScoresGamesBasicByWeekFinalErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[ScoreBasicCfbApi], CfbV3ScoresGamesBasicByWeekFinalErrorBody]:
         """A slimmed-down score endpoint, giving just the quarter scores and final score, for simple applications,
         delivered as the game ends, called by week.
 
@@ -2187,14 +2200,14 @@ class AsyncCfbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/cfb/scores/{format}/ScoresBasicFinal/{season}/{week}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season), param[str]("week", week)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[ScoreBasic4]],
+            decoder=async_json_decoder[list[ScoreBasicCfbApi]],
             error_mapper=cfb_v3_scores_games_basic_by_week_final_error_mapper,
             request_options=request_options,
         )
 
     async def cfb_v3_scores_games_basic_by_date_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[ScoreBasic4], CfbV3ScoresGamesBasicByDateFinalErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[ScoreBasicCfbApi], CfbV3ScoresGamesBasicByDateFinalErrorBody]:
         """A slimmed-down score endpoint, giving just the quarter scores and final score, for simple applications,
         delivered as the game ends, called by date.
 
@@ -2211,14 +2224,14 @@ class AsyncCfbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/cfb/scores/{format}/ScoresBasicFinal/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[ScoreBasic4]],
+            decoder=async_json_decoder[list[ScoreBasicCfbApi]],
             error_mapper=cfb_v3_scores_games_basic_by_date_final_error_mapper,
             request_options=request_options,
         )
 
     async def cfb_v3_scores_games_by_date_final(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Game8], CfbV3ScoresGamesByDateFinalErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[GameCfbApi], CfbV3ScoresGamesByDateFinalErrorBody]:
         """Full scores and gameday info, including weather, referee, infotainment odds, as well as all of the quarter
         scores and full-time score as the game ends.
 
@@ -2235,14 +2248,14 @@ class AsyncCfbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/cfb/scores/{format}/GamesByDateFinal/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Game8]],
+            decoder=async_json_decoder[list[GameCfbApi]],
             error_mapper=cfb_v3_scores_games_by_date_final_error_mapper,
             request_options=request_options,
         )
 
     async def cfb_v3_scores_player_details_by_active(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Player4], CfbV3ScoresPlayerDetailsByActiveErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[PlayerCfbApi], CfbV3ScoresPlayerDetailsByActiveErrorBody]:
         """Full player bio and details, including injury notes, for all active players.
 
         Args:
@@ -2257,14 +2270,14 @@ class AsyncCfbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/cfb/scores/{format}/Players"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Player4]],
+            decoder=async_json_decoder[list[PlayerCfbApi]],
             error_mapper=cfb_v3_scores_player_details_by_active_error_mapper,
             request_options=request_options,
         )
 
     async def cfb_v3_scores_player_details_by_active2(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerBasic4], CfbV3ScoresPlayerDetailsByActive2ErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[PlayerBasicCfbApi], CfbV3ScoresPlayerDetailsByActive2ErrorBody]:
         """Full player bio and details, including injury notes, for all active players.
 
         Args:
@@ -2279,14 +2292,14 @@ class AsyncCfbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/cfb/scores/{format}/PlayersByActive"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[PlayerBasic4]],
+            decoder=async_json_decoder[list[PlayerBasicCfbApi]],
             error_mapper=cfb_v3_scores_player_details_by_active2_error_mapper,
             request_options=request_options,
         )
 
     async def cfb_v3_scores_player_details_by_injured(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Player4], CfbV3ScoresPlayerDetailsByInjuredErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[PlayerCfbApi], CfbV3ScoresPlayerDetailsByInjuredErrorBody]:
         """This endpoint provides all currently injured college football players, along with injury details.
 
         Args:
@@ -2301,14 +2314,14 @@ class AsyncCfbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/cfb/scores/{format}/InjuredPlayers"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Player4]],
+            decoder=async_json_decoder[list[PlayerCfbApi]],
             error_mapper=cfb_v3_scores_player_details_by_injured_error_mapper,
             request_options=request_options,
         )
 
     async def cfb_v3_scores_player_details_by_team(
-        self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Player4], CfbV3ScoresPlayerDetailsByTeamErrorBody]:
+        self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[PlayerCfbApi], CfbV3ScoresPlayerDetailsByTeamErrorBody]:
         """Full player bio and details, including injury notes, for all available players by team.
 
         Args:
@@ -2324,14 +2337,14 @@ class AsyncCfbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/cfb/scores/{format}/Players/{team}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("team", team)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Player4]],
+            decoder=async_json_decoder[list[PlayerCfbApi]],
             error_mapper=cfb_v3_scores_player_details_by_team_error_mapper,
             request_options=request_options,
         )
 
     async def cfb_v3_scores_player_profiles_by_team(
-        self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[PlayerBasic4], CfbV3ScoresPlayerProfilesByTeamErrorBody]:
+        self, team: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[PlayerBasicCfbApi], CfbV3ScoresPlayerProfilesByTeamErrorBody]:
         """Roster information for a given team. Player profiles include basic biographical information, position,
         college, and current team (if attached to a team.) Specify a team tricode parameter to receive all players
         currently on that team.
@@ -2349,14 +2362,18 @@ class AsyncCfbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/cfb/scores/{format}/PlayersBasic/{team}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("team", team)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[PlayerBasic4]],
+            decoder=async_json_decoder[list[PlayerBasicCfbApi]],
             error_mapper=cfb_v3_scores_player_profiles_by_team_error_mapper,
             request_options=request_options,
         )
 
     async def cfb_v3_scores_schedules(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Game8], CfbV3ScoresSchedulesErrorBody]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[GameCfbApi], CfbV3ScoresSchedulesErrorBody]:
         """Home and away teams, date and time, season type and week etc. are included. Also includes gameday
         information. This includes full stadium information (capacity, lat/long, surface etc.), top-line betting
         information (spread, moneyline, total), weather conditions, and broadcast information.
@@ -2375,14 +2392,18 @@ class AsyncCfbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/cfb/scores/{format}/Games/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Game8]],
+            decoder=async_json_decoder[list[GameCfbApi]],
             error_mapper=cfb_v3_scores_schedules_error_mapper,
             request_options=request_options,
         )
 
     async def cfb_v3_scores_schedules_basic(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[ScheduleBasic4], CfbV3ScoresSchedulesBasicErrorBody]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[ScheduleBasicCfbApi], CfbV3ScoresSchedulesBasicErrorBody]:
         """A lightweight schedule endpoint without gameday information. Home and away teams, the date and time of the
         game, and season type, week etc. are included. Ideal for the most basic information required to build a
         schedule.
@@ -2401,13 +2422,13 @@ class AsyncCfbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/cfb/scores/{format}/SchedulesBasic/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[ScheduleBasic4]],
+            decoder=async_json_decoder[list[ScheduleBasicCfbApi]],
             error_mapper=cfb_v3_scores_schedules_basic_error_mapper,
             request_options=request_options,
         )
 
     async def cfb_v3_scores_season_current(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[int, CfbV3ScoresSeasonCurrentErrorBody]:
         """Year of the current season. This value changes at the start of the new league year. For leagues that run over
         two years, this is the year the season starts, not ends.
@@ -2430,8 +2451,8 @@ class AsyncCfbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         )
 
     async def cfb_v3_scores_season_current_details(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[Season2, CfbV3ScoresSeasonCurrentDetailsErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[SeasonCfbApi, CfbV3ScoresSeasonCurrentDetailsErrorBody]:
         """The current season year, its start and end years, season type, week etc.
 
         Args:
@@ -2446,13 +2467,13 @@ class AsyncCfbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/cfb/scores/{format}/CurrentSeasonDetails"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[Season2],
+            decoder=async_json_decoder[SeasonCfbApi],
             error_mapper=cfb_v3_scores_season_current_details_error_mapper,
             request_options=request_options,
         )
 
     async def cfb_v3_scores_season_type_current(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[str | None, CfbV3ScoresSeasonTypeCurrentErrorBody]:
         """The current type of season (e.g. REG, POST for regular or playoff.)
 
@@ -2474,8 +2495,8 @@ class AsyncCfbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         )
 
     async def cfb_v3_scores_stadiums(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Stadium5], CfbV3ScoresStadiumsErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[StadiumCfbApi], CfbV3ScoresStadiumsErrorBody]:
         """Returns all stadiums in the league with capacity, surface, latitude/longitude, city and state (and where
         applicable country.)
 
@@ -2491,7 +2512,7 @@ class AsyncCfbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/cfb/scores/{format}/Stadiums"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Stadium5]],
+            decoder=async_json_decoder[list[StadiumCfbApi]],
             error_mapper=cfb_v3_scores_stadiums_error_mapper,
             request_options=request_options,
         )
@@ -2503,8 +2524,8 @@ class AsyncCfbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         numberofgames: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[TeamGame4], CfbV3ScoresTeamGameLogsBySeasonErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[TeamGameCfbApi], CfbV3ScoresTeamGameLogsBySeasonErrorBody]:
         """Game by game log of total team statistics.
 
         Args:
@@ -2529,7 +2550,7 @@ class AsyncCfbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
                 param[str]("numberofgames", numberofgames),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[TeamGame4]],
+            decoder=async_json_decoder[list[TeamGameCfbApi]],
             error_mapper=cfb_v3_scores_team_game_logs_by_season_error_mapper,
             request_options=request_options,
         )
@@ -2540,8 +2561,8 @@ class AsyncCfbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
         week: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[TeamGame4], CfbV3ScoresTeamGameStatsByWeekLiveFinalErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[TeamGameCfbApi], CfbV3ScoresTeamGameStatsByWeekLiveFinalErrorBody]:
         """Returns the box score statistical record team-wide (aggregated from all players) for a all teams' games in a
         given week, both live and post-game.
 
@@ -2559,14 +2580,14 @@ class AsyncCfbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/cfb/scores/{format}/TeamGameStatsByWeek/{season}/{week}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season), param[str]("week", week)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[TeamGame4]],
+            decoder=async_json_decoder[list[TeamGameCfbApi]],
             error_mapper=cfb_v3_scores_team_game_stats_by_week_live_final_error_mapper,
             request_options=request_options,
         )
 
     async def cfb_v3_scores_team_profiles_all(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[Team4], CfbV3ScoresTeamProfilesAllErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[TeamCfbApi], CfbV3ScoresTeamProfilesAllErrorBody]:
         """Full team information: team name, school and city, conference and division, and colors. Also contains basic
         fantasy info such as IDs as well as full stadium data. This endpoint returns all teams regardless of current
         active status.
@@ -2583,14 +2604,18 @@ class AsyncCfbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/cfb/scores/{format}/Teams"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Team4]],
+            decoder=async_json_decoder[list[TeamCfbApi]],
             error_mapper=cfb_v3_scores_team_profiles_all_error_mapper,
             request_options=request_options,
         )
 
     async def cfb_v3_scores_team_season_stats_standings(
-        self, season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[TeamSeason4], CfbV3ScoresTeamSeasonStatsStandingsErrorBody]:
+        self,
+        season: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[TeamSeasonCfbApi], CfbV3ScoresTeamSeasonStatsStandingsErrorBody]:
         """Returns all season-long stats (i.e. the season total, not each individual game record) for all teams
         (aggregated from all players) for a given season. Also includes their standing information.
 
@@ -2608,14 +2633,14 @@ class AsyncCfbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/cfb/scores/{format}/TeamSeasonStats/{season}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("season", season)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[TeamSeason4]],
+            decoder=async_json_decoder[list[TeamSeasonCfbApi]],
             error_mapper=cfb_v3_scores_team_season_stats_standings_error_mapper,
             request_options=request_options,
         )
 
     async def cfb_v3_scores_teams_basic_all(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[TeamBasic1], CfbV3ScoresTeamsBasicAllErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[TeamBasicCfbApi], CfbV3ScoresTeamsBasicAllErrorBody]:
         """The most basic top-line team information, such as team name and city, conference and division, stadium ID,
         coach info, and team colors. Returns all teams regardless of current active status.
 
@@ -2631,13 +2656,13 @@ class AsyncCfbV3ScoresWithRawResponse(SecuredRawResponse[AsyncRawClient, Server,
             url_template=self._server.default("/v3/cfb/scores/{format}/TeamsBasic"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[TeamBasic1]],
+            decoder=async_json_decoder[list[TeamBasicCfbApi]],
             error_mapper=cfb_v3_scores_teams_basic_all_error_mapper,
             request_options=request_options,
         )
 
     async def cfb_v3_scores_week_current(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[int | None, CfbV3ScoresWeekCurrentErrorBody]:
         """Number of the current week of the season. This value usually changes on Saturday into Sunday overnight, but
         in the rare case of a rescheduled or special game with a non-standard gameday this could change.

@@ -4,8 +4,8 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
-from .fighter1 import Fighter1, Fighter1Dict
-from .fighter2 import Fighter2, Fighter2Dict
+from .fighter_fight_odds import FighterFightOdds, FighterFightOddsDict
+from .fighter_fight_odds_variant_galshe import FighterFightOddsVariantGalshe, FighterFightOddsVariantGalsheDict
 
 
 class FightOdds(SdkBaseModel):
@@ -24,10 +24,10 @@ class FightOdds(SdkBaseModel):
     fight_id: OptionalNullable[int] = Field(default=UNSET, alias="FightId")
     """The unique ID of this Fight"""
 
-    fighter_a: Optional[Fighter1] = Field(default=UNSET, alias="FighterA")
+    fighter_a: Optional[FighterFightOdds] = Field(default=UNSET, alias="FighterA")
     """The details of Fighter A"""
 
-    fighter_b: Optional[Fighter2] = Field(default=UNSET, alias="FighterB")
+    fighter_b: Optional[FighterFightOddsVariantGalshe] = Field(default=UNSET, alias="FighterB")
     """The details of Fighter B"""
 
     fighter_a_moneyline: OptionalNullable[int] = Field(default=UNSET, alias="FighterAMoneyline")
@@ -52,8 +52,8 @@ class FightOddsDict(TypedDict):
     sportsbook_name: NotRequired[str | None]
     event_id: NotRequired[int | None]
     fight_id: NotRequired[int | None]
-    fighter_a: NotRequired[Fighter1Dict]
-    fighter_b: NotRequired[Fighter2Dict]
+    fighter_a: NotRequired[FighterFightOddsDict]
+    fighter_b: NotRequired[FighterFightOddsVariantGalsheDict]
     fighter_a_moneyline: NotRequired[int | None]
     fighter_b_moneyline: NotRequired[int | None]
     created: NotRequired[str | None]

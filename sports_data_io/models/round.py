@@ -4,10 +4,10 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
-from .game17 import Game17, Game17Dict
-from .player_season8 import PlayerSeason8, PlayerSeason8Dict
-from .standing4 import Standing4, Standing4Dict
-from .team_season7 import TeamSeason7, TeamSeason7Dict
+from .game_soccer_api import GameSoccerApi, GameSoccerApiDict
+from .player_season_soccer_api import PlayerSeasonSoccerApi, PlayerSeasonSoccerApiDict
+from .standing_soccer_api import StandingSoccerApi, StandingSoccerApiDict
+from .team_season_soccer_api import TeamSeasonSoccerApi, TeamSeasonSoccerApiDict
 
 
 class Round(SdkBaseModel):
@@ -42,16 +42,16 @@ class Round(SdkBaseModel):
     current_round: Optional[bool] = Field(default=UNSET, alias="CurrentRound")
     """Indicates whether or not this round is the current round of the competition/season"""
 
-    games: Optional[list[Game17]] = Field(default=UNSET, alias="Games")
+    games: Optional[list[GameSoccerApi]] = Field(default=UNSET, alias="Games")
     """The games and their details that are apart of this round"""
 
-    standings: Optional[list[Standing4]] = Field(default=UNSET, alias="Standings")
+    standings: Optional[list[StandingSoccerApi]] = Field(default=UNSET, alias="Standings")
     """The standings details associated with this round of the competition"""
 
-    team_seasons: Optional[list[TeamSeason7]] = Field(default=UNSET, alias="TeamSeasons")
+    team_seasons: Optional[list[TeamSeasonSoccerApi]] = Field(default=UNSET, alias="TeamSeasons")
     """The team stat records associated with this round"""
 
-    player_seasons: Optional[list[PlayerSeason8]] = Field(default=UNSET, alias="PlayerSeasons")
+    player_seasons: Optional[list[PlayerSeasonSoccerApi]] = Field(default=UNSET, alias="PlayerSeasons")
     """Player Season stat records associated with this round"""
 
 
@@ -66,7 +66,7 @@ class RoundDict(TypedDict):
     end_date: NotRequired[str | None]
     current_week: NotRequired[int | None]
     current_round: NotRequired[bool]
-    games: NotRequired[list[Game17Dict]]
-    standings: NotRequired[list[Standing4Dict]]
-    team_seasons: NotRequired[list[TeamSeason7Dict]]
-    player_seasons: NotRequired[list[PlayerSeason8Dict]]
+    games: NotRequired[list[GameSoccerApiDict]]
+    standings: NotRequired[list[StandingSoccerApiDict]]
+    team_seasons: NotRequired[list[TeamSeasonSoccerApiDict]]
+    player_seasons: NotRequired[list[PlayerSeasonSoccerApiDict]]

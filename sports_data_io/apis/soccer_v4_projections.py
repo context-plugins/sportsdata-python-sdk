@@ -6,6 +6,7 @@ from ..core import (
     ApiResult,
     AsyncAnySchemes,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -30,10 +31,10 @@ from ..errors.soccer_v4_projections_upcoming_dfs_slates_by_competition_error imp
     SoccerV4ProjectionsUpcomingDfsSlatesByCompetitionErrorBody,
     soccer_v4_projections_upcoming_dfs_slates_by_competition_error_mapper,
 )
-from ..models.dfs_slate1 import DfsSlate1
+from ..models.dfs_slate_soccer_api import DfsSlateSoccerApi
 from ..models.enums.format import Format, FormatOrStr
-from ..models.player7 import Player7
-from ..models.player_game_projection4 import PlayerGameProjection4
+from ..models.player_game_projection_soccer_api import PlayerGameProjectionSoccerApi
+from ..models.player_soccer_api import PlayerSoccerApi
 from ..server.server import Server
 
 
@@ -48,7 +49,7 @@ class SoccerV4Projections:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[DfsSlate1]:
+    ) -> list[DfsSlateSoccerApi]:
         """Returns DFS Slates which have not yet started, with their player and salary information.
 
         Args:
@@ -77,7 +78,7 @@ class SoccerV4Projections:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[Player7]:
+    ) -> list[PlayerSoccerApi]:
         """This endpoint provides all currently injured soccer players by competition, along with injury details.
 
         Args:
@@ -106,7 +107,7 @@ class SoccerV4Projections:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[PlayerGameProjection4]:
+    ) -> list[PlayerGameProjectionSoccerApi]:
         """SportsDataIO's proprietary projections, including DFS salary information and injuries, for fantasy players,
         called by date.
 
@@ -136,7 +137,7 @@ class SoccerV4Projections:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[DfsSlate1]:
+    ) -> list[DfsSlateSoccerApi]:
         """Returns upcoming DFS Slates which have not yet started, with their player and salary information, by
         competition.
 
@@ -174,8 +175,8 @@ class AsyncSoccerV4Projections:
         date: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[DfsSlate1]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[DfsSlateSoccerApi]:
         """Returns DFS Slates which have not yet started, with their player and salary information.
 
         Args:
@@ -203,8 +204,8 @@ class AsyncSoccerV4Projections:
         competition: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[Player7]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[PlayerSoccerApi]:
         """This endpoint provides all currently injured soccer players by competition, along with injury details.
 
         Args:
@@ -232,8 +233,8 @@ class AsyncSoccerV4Projections:
         date: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[PlayerGameProjection4]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[PlayerGameProjectionSoccerApi]:
         """SportsDataIO's proprietary projections, including DFS salary information and injuries, for fantasy players,
         called by date.
 
@@ -262,8 +263,8 @@ class AsyncSoccerV4Projections:
         competition: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[DfsSlate1]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[DfsSlateSoccerApi]:
         """Returns upcoming DFS Slates which have not yet started, with their player and salary information, by
         competition.
 
@@ -299,7 +300,7 @@ class SoccerV4ProjectionsWithRawResponse(SecuredRawResponse[RawClient, Server, A
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[DfsSlate1], SoccerV4ProjectionsDfsSlatesByDateErrorBody]:
+    ) -> ApiResult[list[DfsSlateSoccerApi], SoccerV4ProjectionsDfsSlatesByDateErrorBody]:
         """Returns DFS Slates which have not yet started, with their player and salary information.
 
         Args:
@@ -317,10 +318,12 @@ class SoccerV4ProjectionsWithRawResponse(SecuredRawResponse[RawClient, Server, A
             http_method="GET",
             url_template=self._server.default("/v4/soccer/projections/{format}/DfsSlatesByDate/{competition}/{date}"),
             path_params=[
-                param[FormatOrStr]("format", format_), param[str]("competition", competition), param[str]("date", date)
+                param[FormatOrStr]("format", format_),
+                param[str]("competition", competition),
+                param[str]("date", date),
             ],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[DfsSlate1]],
+            decoder=json_decoder[list[DfsSlateSoccerApi]],
             error_mapper=soccer_v4_projections_dfs_slates_by_date_error_mapper,
             request_options=request_options,
         )
@@ -331,7 +334,7 @@ class SoccerV4ProjectionsWithRawResponse(SecuredRawResponse[RawClient, Server, A
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[Player7], SoccerV4ProjectionsPlayerDetailsByInjuredErrorBody]:
+    ) -> ApiResult[list[PlayerSoccerApi], SoccerV4ProjectionsPlayerDetailsByInjuredErrorBody]:
         """This endpoint provides all currently injured soccer players by competition, along with injury details.
 
         Args:
@@ -349,7 +352,7 @@ class SoccerV4ProjectionsWithRawResponse(SecuredRawResponse[RawClient, Server, A
             url_template=self._server.default("/v4/soccer/projections/{format}/InjuredPlayers/{competition}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("competition", competition)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[Player7]],
+            decoder=json_decoder[list[PlayerSoccerApi]],
             error_mapper=soccer_v4_projections_player_details_by_injured_error_mapper,
             request_options=request_options,
         )
@@ -361,7 +364,7 @@ class SoccerV4ProjectionsWithRawResponse(SecuredRawResponse[RawClient, Server, A
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[PlayerGameProjection4], SoccerV4ProjectionsProjectedPlayerGameStatsByDateErrorBody]:
+    ) -> ApiResult[list[PlayerGameProjectionSoccerApi], SoccerV4ProjectionsProjectedPlayerGameStatsByDateErrorBody]:
         """SportsDataIO's proprietary projections, including DFS salary information and injuries, for fantasy players,
         called by date.
 
@@ -382,10 +385,12 @@ class SoccerV4ProjectionsWithRawResponse(SecuredRawResponse[RawClient, Server, A
                 "/v4/soccer/projections/{format}/PlayerGameProjectionStatsByDate/{competition}/{date}"
             ),
             path_params=[
-                param[FormatOrStr]("format", format_), param[str]("competition", competition), param[str]("date", date)
+                param[FormatOrStr]("format", format_),
+                param[str]("competition", competition),
+                param[str]("date", date),
             ],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[PlayerGameProjection4]],
+            decoder=json_decoder[list[PlayerGameProjectionSoccerApi]],
             error_mapper=soccer_v4_projections_projected_player_game_stats_by_date_error_mapper,
             request_options=request_options,
         )
@@ -396,7 +401,7 @@ class SoccerV4ProjectionsWithRawResponse(SecuredRawResponse[RawClient, Server, A
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[DfsSlate1], SoccerV4ProjectionsUpcomingDfsSlatesByCompetitionErrorBody]:
+    ) -> ApiResult[list[DfsSlateSoccerApi], SoccerV4ProjectionsUpcomingDfsSlatesByCompetitionErrorBody]:
         """Returns upcoming DFS Slates which have not yet started, with their player and salary information, by
         competition.
 
@@ -417,7 +422,7 @@ class SoccerV4ProjectionsWithRawResponse(SecuredRawResponse[RawClient, Server, A
             ),
             path_params=[param[FormatOrStr]("format", format_), param[str]("competition", competition)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[DfsSlate1]],
+            decoder=json_decoder[list[DfsSlateSoccerApi]],
             error_mapper=soccer_v4_projections_upcoming_dfs_slates_by_competition_error_mapper,
             request_options=request_options,
         )
@@ -430,8 +435,8 @@ class AsyncSoccerV4ProjectionsWithRawResponse(SecuredRawResponse[AsyncRawClient,
         date: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[DfsSlate1], SoccerV4ProjectionsDfsSlatesByDateErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[DfsSlateSoccerApi], SoccerV4ProjectionsDfsSlatesByDateErrorBody]:
         """Returns DFS Slates which have not yet started, with their player and salary information.
 
         Args:
@@ -449,10 +454,12 @@ class AsyncSoccerV4ProjectionsWithRawResponse(SecuredRawResponse[AsyncRawClient,
             http_method="GET",
             url_template=self._server.default("/v4/soccer/projections/{format}/DfsSlatesByDate/{competition}/{date}"),
             path_params=[
-                param[FormatOrStr]("format", format_), param[str]("competition", competition), param[str]("date", date)
+                param[FormatOrStr]("format", format_),
+                param[str]("competition", competition),
+                param[str]("date", date),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[DfsSlate1]],
+            decoder=async_json_decoder[list[DfsSlateSoccerApi]],
             error_mapper=soccer_v4_projections_dfs_slates_by_date_error_mapper,
             request_options=request_options,
         )
@@ -462,8 +469,8 @@ class AsyncSoccerV4ProjectionsWithRawResponse(SecuredRawResponse[AsyncRawClient,
         competition: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[Player7], SoccerV4ProjectionsPlayerDetailsByInjuredErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[PlayerSoccerApi], SoccerV4ProjectionsPlayerDetailsByInjuredErrorBody]:
         """This endpoint provides all currently injured soccer players by competition, along with injury details.
 
         Args:
@@ -481,7 +488,7 @@ class AsyncSoccerV4ProjectionsWithRawResponse(SecuredRawResponse[AsyncRawClient,
             url_template=self._server.default("/v4/soccer/projections/{format}/InjuredPlayers/{competition}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("competition", competition)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[Player7]],
+            decoder=async_json_decoder[list[PlayerSoccerApi]],
             error_mapper=soccer_v4_projections_player_details_by_injured_error_mapper,
             request_options=request_options,
         )
@@ -492,8 +499,8 @@ class AsyncSoccerV4ProjectionsWithRawResponse(SecuredRawResponse[AsyncRawClient,
         date: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[PlayerGameProjection4], SoccerV4ProjectionsProjectedPlayerGameStatsByDateErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[PlayerGameProjectionSoccerApi], SoccerV4ProjectionsProjectedPlayerGameStatsByDateErrorBody]:
         """SportsDataIO's proprietary projections, including DFS salary information and injuries, for fantasy players,
         called by date.
 
@@ -514,10 +521,12 @@ class AsyncSoccerV4ProjectionsWithRawResponse(SecuredRawResponse[AsyncRawClient,
                 "/v4/soccer/projections/{format}/PlayerGameProjectionStatsByDate/{competition}/{date}"
             ),
             path_params=[
-                param[FormatOrStr]("format", format_), param[str]("competition", competition), param[str]("date", date)
+                param[FormatOrStr]("format", format_),
+                param[str]("competition", competition),
+                param[str]("date", date),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[PlayerGameProjection4]],
+            decoder=async_json_decoder[list[PlayerGameProjectionSoccerApi]],
             error_mapper=soccer_v4_projections_projected_player_game_stats_by_date_error_mapper,
             request_options=request_options,
         )
@@ -527,8 +536,8 @@ class AsyncSoccerV4ProjectionsWithRawResponse(SecuredRawResponse[AsyncRawClient,
         competition: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[DfsSlate1], SoccerV4ProjectionsUpcomingDfsSlatesByCompetitionErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[DfsSlateSoccerApi], SoccerV4ProjectionsUpcomingDfsSlatesByCompetitionErrorBody]:
         """Returns upcoming DFS Slates which have not yet started, with their player and salary information, by
         competition.
 
@@ -549,7 +558,7 @@ class AsyncSoccerV4ProjectionsWithRawResponse(SecuredRawResponse[AsyncRawClient,
             ),
             path_params=[param[FormatOrStr]("format", format_), param[str]("competition", competition)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[DfsSlate1]],
+            decoder=async_json_decoder[list[DfsSlateSoccerApi]],
             error_mapper=soccer_v4_projections_upcoming_dfs_slates_by_competition_error_mapper,
             request_options=request_options,
         )

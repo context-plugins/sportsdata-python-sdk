@@ -6,6 +6,7 @@ from ..core import (
     ApiResult,
     AsyncAnySchemes,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -133,7 +134,11 @@ class AsyncMmaV3Stats:
         self._with_raw_response = AsyncMmaV3StatsWithRawResponse(client, server, auth)
 
     async def mma_v3_stats_fight_basic_final(
-        self, fightid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        fightid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> FightBasic:
         """Simple fight information, such as the number of rounds, the clock etc., delivered after the fight only.
 
@@ -155,7 +160,11 @@ class AsyncMmaV3Stats:
         )
 
     async def mma_v3_stats_fight_basic_live_final(
-        self, fightid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        fightid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> FightBasic:
         """Simple fight information, such as the number of rounds, the clock etc., delivered live and after the fight.
 
@@ -177,7 +186,11 @@ class AsyncMmaV3Stats:
         )
 
     async def mma_v3_stats_fight_final(
-        self, fightid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        fightid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> FightDetail:
         """Statistical, round-by-round data for a given FightId, delivered after the fight ends.
 
@@ -199,7 +212,11 @@ class AsyncMmaV3Stats:
         )
 
     async def mma_v3_stats_fight_live_final(
-        self, fightid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        fightid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> FightDetail:
         """Statistical, round-by-round data for a given FightId, delivered round-by-round and confirmed post-fight.
 
@@ -321,7 +338,11 @@ class MmaV3StatsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthScheme
 
 class AsyncMmaV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def mma_v3_stats_fight_basic_final(
-        self, fightid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        fightid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[FightBasic, MmaV3StatsFightBasicFinalErrorBody]:
         """Simple fight information, such as the number of rounds, the clock etc., delivered after the fight only.
 
@@ -344,7 +365,11 @@ class AsyncMmaV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         )
 
     async def mma_v3_stats_fight_basic_live_final(
-        self, fightid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        fightid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[FightBasic, MmaV3StatsFightBasicLiveFinalErrorBody]:
         """Simple fight information, such as the number of rounds, the clock etc., delivered live and after the fight.
 
@@ -367,7 +392,11 @@ class AsyncMmaV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         )
 
     async def mma_v3_stats_fight_final(
-        self, fightid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        fightid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[FightDetail, MmaV3StatsFightFinalErrorBody]:
         """Statistical, round-by-round data for a given FightId, delivered after the fight ends.
 
@@ -390,7 +419,11 @@ class AsyncMmaV3StatsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, 
         )
 
     async def mma_v3_stats_fight_live_final(
-        self, fightid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self,
+        fightid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
     ) -> ApiResult[FightDetail, MmaV3StatsFightLiveFinalErrorBody]:
         """Statistical, round-by-round data for a given FightId, delivered round-by-round and confirmed post-fight.
 

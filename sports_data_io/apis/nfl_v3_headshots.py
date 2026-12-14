@@ -6,6 +6,7 @@ from ..core import (
     ApiResult,
     AsyncAnySchemes,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -57,7 +58,7 @@ class AsyncNflV3Headshots:
         self._with_raw_response = AsyncNflV3HeadshotsWithRawResponse(client, server, auth)
 
     async def nfl_v3_headshots_headshots(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> list[Headshot]:
         """USA Today/IMAGN cropped action headshots for all active NFL players, delivered shortly after the season
         starts.
@@ -108,7 +109,7 @@ class NflV3HeadshotsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSc
 
 class AsyncNflV3HeadshotsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def nfl_v3_headshots_headshots(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
     ) -> ApiResult[list[Headshot], NflV3HeadshotsHeadshotsErrorBody]:
         """USA Today/IMAGN cropped action headshots for all active NFL players, delivered shortly after the season
         starts.

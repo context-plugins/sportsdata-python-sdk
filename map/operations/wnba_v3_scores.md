@@ -4,7 +4,7 @@
 
 Accessor: `client.wnba_v3_scores` · Source: `sports_data_io/apis/wnba_v3_scores.py` · 40 operations
 
-Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameters (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
+Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omit what its invariants table covers and are otherwise self-contained, so chunk at block level. Signatures are the sync parsed spelling; the async and raw spellings take the same parameter names, the async ones typing `request_options` as `AsyncRequestOptionsOrDict` (see sdk-map.md). **Type sources** names the module declaring each type an operation mentions, so resolving a body, return or error payload is a lookup rather than a search; the runtime types `RawError` and `ApiResult` are excluded.
 
 ### client.wnba_v3_scores.wnba_v3_scores_are_games_in_progress
 
@@ -30,15 +30,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def wnba_v3_scores_betting_events_by_date(date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `date`
 - **Params**: `format_` — path `format` · `date` — path
-- **Returns (parsed)**: `list[BettingEvent1]`
-- **Returns (raw)**: `ApiResult[list[BettingEvent1], WnbaV3ScoresBettingEventsByDateErrorBody]`
+- **Returns (parsed)**: `list[BettingEventWnbaApi]`
+- **Returns (raw)**: `ApiResult[list[BettingEventWnbaApi], WnbaV3ScoresBettingEventsByDateErrorBody]`
 - **Error**: `WnbaV3ScoresBettingEventsByDateErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `BettingEvent1` | `sports_data_io/models/betting_event1.py` |
+| `BettingEventWnbaApi` | `sports_data_io/models/betting_event_wnba_api.py` |
 | `WnbaV3ScoresBettingEventsByDateErrorBody` | `sports_data_io/errors/wnba_v3_scores_betting_events_by_date_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -49,15 +49,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def wnba_v3_scores_betting_events_by_season(season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `season`
 - **Params**: `format_` — path `format` · `season` — path
-- **Returns (parsed)**: `list[BettingEvent1]`
-- **Returns (raw)**: `ApiResult[list[BettingEvent1], WnbaV3ScoresBettingEventsBySeasonErrorBody]`
+- **Returns (parsed)**: `list[BettingEventWnbaApi]`
+- **Returns (raw)**: `ApiResult[list[BettingEventWnbaApi], WnbaV3ScoresBettingEventsBySeasonErrorBody]`
 - **Error**: `WnbaV3ScoresBettingEventsBySeasonErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `BettingEvent1` | `sports_data_io/models/betting_event1.py` |
+| `BettingEventWnbaApi` | `sports_data_io/models/betting_event_wnba_api.py` |
 | `WnbaV3ScoresBettingEventsBySeasonErrorBody` | `sports_data_io/errors/wnba_v3_scores_betting_events_by_season_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -68,15 +68,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def wnba_v3_scores_betting_futures_by_season(season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `season`
 - **Params**: `format_` — path `format` · `season` — path
-- **Returns (parsed)**: `list[BettingEvent1]`
-- **Returns (raw)**: `ApiResult[list[BettingEvent1], WnbaV3ScoresBettingFuturesBySeasonErrorBody]`
+- **Returns (parsed)**: `list[BettingEventWnbaApi]`
+- **Returns (raw)**: `ApiResult[list[BettingEventWnbaApi], WnbaV3ScoresBettingFuturesBySeasonErrorBody]`
 - **Error**: `WnbaV3ScoresBettingFuturesBySeasonErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `BettingEvent1` | `sports_data_io/models/betting_event1.py` |
+| `BettingEventWnbaApi` | `sports_data_io/models/betting_event_wnba_api.py` |
 | `WnbaV3ScoresBettingFuturesBySeasonErrorBody` | `sports_data_io/errors/wnba_v3_scores_betting_futures_by_season_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -87,15 +87,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def wnba_v3_scores_betting_futures_by_season_sportsbook_group(season: str, sportsbookgroup: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `season`, `sportsbookgroup`
 - **Params**: `format_` — path `format` · `season` — path · `sportsbookgroup` — path
-- **Returns (parsed)**: `list[BettingEvent1]`
-- **Returns (raw)**: `ApiResult[list[BettingEvent1], WnbaV3ScoresBettingFuturesBySeasonSportsbookGroupErrorBody]`
+- **Returns (parsed)**: `list[BettingEventWnbaApi]`
+- **Returns (raw)**: `ApiResult[list[BettingEventWnbaApi], WnbaV3ScoresBettingFuturesBySeasonSportsbookGroupErrorBody]`
 - **Error**: `WnbaV3ScoresBettingFuturesBySeasonSportsbookGroupErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `BettingEvent1` | `sports_data_io/models/betting_event1.py` |
+| `BettingEventWnbaApi` | `sports_data_io/models/betting_event_wnba_api.py` |
 | `WnbaV3ScoresBettingFuturesBySeasonSportsbookGroupErrorBody` | `sports_data_io/errors/wnba_v3_scores_betting_futures_by_season_sportsbook_group_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -106,15 +106,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def wnba_v3_scores_betting_market(market_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `market_id`
 - **Params**: `format_` — path `format` · `market_id` — path `marketId`
-- **Returns (parsed)**: `BettingMarket`
-- **Returns (raw)**: `ApiResult[BettingMarket, WnbaV3ScoresBettingMarketErrorBody]`
+- **Returns (parsed)**: `BettingMarketWnbaApi`
+- **Returns (raw)**: `ApiResult[BettingMarketWnbaApi, WnbaV3ScoresBettingMarketErrorBody]`
 - **Error**: `WnbaV3ScoresBettingMarketErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `BettingMarket` | `sports_data_io/models/betting_market.py` |
+| `BettingMarketWnbaApi` | `sports_data_io/models/betting_market_wnba_api.py` |
 | `WnbaV3ScoresBettingMarketErrorBody` | `sports_data_io/errors/wnba_v3_scores_betting_market_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -125,15 +125,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def wnba_v3_scores_betting_market_sportsbook_group(market_id: str, sportsbookgroup: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `market_id`, `sportsbookgroup`
 - **Params**: `format_` — path `format` · `market_id` — path `marketId` · `sportsbookgroup` — path
-- **Returns (parsed)**: `BettingMarket`
-- **Returns (raw)**: `ApiResult[BettingMarket, WnbaV3ScoresBettingMarketSportsbookGroupErrorBody]`
+- **Returns (parsed)**: `BettingMarketWnbaApi`
+- **Returns (raw)**: `ApiResult[BettingMarketWnbaApi, WnbaV3ScoresBettingMarketSportsbookGroupErrorBody]`
 - **Error**: `WnbaV3ScoresBettingMarketSportsbookGroupErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `BettingMarket` | `sports_data_io/models/betting_market.py` |
+| `BettingMarketWnbaApi` | `sports_data_io/models/betting_market_wnba_api.py` |
 | `WnbaV3ScoresBettingMarketSportsbookGroupErrorBody` | `sports_data_io/errors/wnba_v3_scores_betting_market_sportsbook_group_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -144,15 +144,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def wnba_v3_scores_betting_markets_by_event(event_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `event_id`
 - **Params**: `format_` — path `format` · `event_id` — path `eventId`
-- **Returns (parsed)**: `list[BettingMarket]`
-- **Returns (raw)**: `ApiResult[list[BettingMarket], WnbaV3ScoresBettingMarketsByEventErrorBody]`
+- **Returns (parsed)**: `list[BettingMarketWnbaApi]`
+- **Returns (raw)**: `ApiResult[list[BettingMarketWnbaApi], WnbaV3ScoresBettingMarketsByEventErrorBody]`
 - **Error**: `WnbaV3ScoresBettingMarketsByEventErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `BettingMarket` | `sports_data_io/models/betting_market.py` |
+| `BettingMarketWnbaApi` | `sports_data_io/models/betting_market_wnba_api.py` |
 | `WnbaV3ScoresBettingMarketsByEventErrorBody` | `sports_data_io/errors/wnba_v3_scores_betting_markets_by_event_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -163,15 +163,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def wnba_v3_scores_betting_markets_by_event_sportsbook_group(event_id: str, sportsbookgroup: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `event_id`, `sportsbookgroup`
 - **Params**: `format_` — path `format` · `event_id` — path `eventId` · `sportsbookgroup` — path
-- **Returns (parsed)**: `list[BettingMarket]`
-- **Returns (raw)**: `ApiResult[list[BettingMarket], WnbaV3ScoresBettingMarketsByEventSportsbookGroupErrorBody]`
+- **Returns (parsed)**: `list[BettingMarketWnbaApi]`
+- **Returns (raw)**: `ApiResult[list[BettingMarketWnbaApi], WnbaV3ScoresBettingMarketsByEventSportsbookGroupErrorBody]`
 - **Error**: `WnbaV3ScoresBettingMarketsByEventSportsbookGroupErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `BettingMarket` | `sports_data_io/models/betting_market.py` |
+| `BettingMarketWnbaApi` | `sports_data_io/models/betting_market_wnba_api.py` |
 | `WnbaV3ScoresBettingMarketsByEventSportsbookGroupErrorBody` | `sports_data_io/errors/wnba_v3_scores_betting_markets_by_event_sportsbook_group_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -182,15 +182,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def wnba_v3_scores_betting_markets_by_game(game_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `game_id`
 - **Params**: `format_` — path `format` · `game_id` — path `gameID`
-- **Returns (parsed)**: `list[BettingMarket]`
-- **Returns (raw)**: `ApiResult[list[BettingMarket], WnbaV3ScoresBettingMarketsByGameErrorBody]`
+- **Returns (parsed)**: `list[BettingMarketWnbaApi]`
+- **Returns (raw)**: `ApiResult[list[BettingMarketWnbaApi], WnbaV3ScoresBettingMarketsByGameErrorBody]`
 - **Error**: `WnbaV3ScoresBettingMarketsByGameErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `BettingMarket` | `sports_data_io/models/betting_market.py` |
+| `BettingMarketWnbaApi` | `sports_data_io/models/betting_market_wnba_api.py` |
 | `WnbaV3ScoresBettingMarketsByGameErrorBody` | `sports_data_io/errors/wnba_v3_scores_betting_markets_by_game_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -201,15 +201,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def wnba_v3_scores_betting_markets_by_game_sportsbook_group(game_id: str, sportsbookgroup: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `game_id`, `sportsbookgroup`
 - **Params**: `format_` — path `format` · `game_id` — path `gameID` · `sportsbookgroup` — path
-- **Returns (parsed)**: `list[BettingMarket]`
-- **Returns (raw)**: `ApiResult[list[BettingMarket], WnbaV3ScoresBettingMarketsByGameSportsbookGroupErrorBody]`
+- **Returns (parsed)**: `list[BettingMarketWnbaApi]`
+- **Returns (raw)**: `ApiResult[list[BettingMarketWnbaApi], WnbaV3ScoresBettingMarketsByGameSportsbookGroupErrorBody]`
 - **Error**: `WnbaV3ScoresBettingMarketsByGameSportsbookGroupErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `BettingMarket` | `sports_data_io/models/betting_market.py` |
+| `BettingMarketWnbaApi` | `sports_data_io/models/betting_market_wnba_api.py` |
 | `WnbaV3ScoresBettingMarketsByGameSportsbookGroupErrorBody` | `sports_data_io/errors/wnba_v3_scores_betting_markets_by_game_sportsbook_group_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -220,15 +220,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def wnba_v3_scores_betting_markets_by_market_type(event_id: str, market_type_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `event_id`, `market_type_id`
 - **Params**: `format_` — path `format` · `event_id` — path `eventId` · `market_type_id` — path `marketTypeID`
-- **Returns (parsed)**: `list[BettingMarket]`
-- **Returns (raw)**: `ApiResult[list[BettingMarket], WnbaV3ScoresBettingMarketsByMarketTypeErrorBody]`
+- **Returns (parsed)**: `list[BettingMarketWnbaApi]`
+- **Returns (raw)**: `ApiResult[list[BettingMarketWnbaApi], WnbaV3ScoresBettingMarketsByMarketTypeErrorBody]`
 - **Error**: `WnbaV3ScoresBettingMarketsByMarketTypeErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `BettingMarket` | `sports_data_io/models/betting_market.py` |
+| `BettingMarketWnbaApi` | `sports_data_io/models/betting_market_wnba_api.py` |
 | `WnbaV3ScoresBettingMarketsByMarketTypeErrorBody` | `sports_data_io/errors/wnba_v3_scores_betting_markets_by_market_type_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -239,15 +239,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def wnba_v3_scores_betting_markets_by_market_type_sportsbook_group(event_id: str, market_type_id: str, sportsbookgroup: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `event_id`, `market_type_id`, `sportsbookgroup`
 - **Params**: `format_` — path `format` · `event_id` — path `eventId` · `market_type_id` — path `marketTypeID` · `sportsbookgroup` — path
-- **Returns (parsed)**: `list[BettingMarket]`
-- **Returns (raw)**: `ApiResult[list[BettingMarket], WnbaV3ScoresBettingMarketsByMarketTypeSportsbookGroupErrorBody]`
+- **Returns (parsed)**: `list[BettingMarketWnbaApi]`
+- **Returns (raw)**: `ApiResult[list[BettingMarketWnbaApi], WnbaV3ScoresBettingMarketsByMarketTypeSportsbookGroupErrorBody]`
 - **Error**: `WnbaV3ScoresBettingMarketsByMarketTypeSportsbookGroupErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `BettingMarket` | `sports_data_io/models/betting_market.py` |
+| `BettingMarketWnbaApi` | `sports_data_io/models/betting_market_wnba_api.py` |
 | `WnbaV3ScoresBettingMarketsByMarketTypeSportsbookGroupErrorBody` | `sports_data_io/errors/wnba_v3_scores_betting_markets_by_market_type_sportsbook_group_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -257,15 +257,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Auth**: `api_key_header` OR `api_key_query`
 - **Signature**: `def wnba_v3_scores_betting_metadata(*, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `format_` — path `format`
-- **Returns (parsed)**: `BettingEntityMetadataCollection`
-- **Returns (raw)**: `ApiResult[BettingEntityMetadataCollection, WnbaV3ScoresBettingMetadataErrorBody]`
+- **Returns (parsed)**: `BettingEntityMetadataCollectionWnbaApi`
+- **Returns (raw)**: `ApiResult[BettingEntityMetadataCollectionWnbaApi, WnbaV3ScoresBettingMetadataErrorBody]`
 - **Error**: `WnbaV3ScoresBettingMetadataErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `BettingEntityMetadataCollection` | `sports_data_io/models/betting_entity_metadata_collection.py` |
+| `BettingEntityMetadataCollectionWnbaApi` | `sports_data_io/models/betting_entity_metadata_collection_wnba_api.py` |
 | `WnbaV3ScoresBettingMetadataErrorBody` | `sports_data_io/errors/wnba_v3_scores_betting_metadata_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -276,15 +276,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def wnba_v3_scores_betting_player_props_by_game(game_id: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `game_id`
 - **Params**: `format_` — path `format` · `game_id` — path `gameId`
-- **Returns (parsed)**: `list[BettingMarket]`
-- **Returns (raw)**: `ApiResult[list[BettingMarket], WnbaV3ScoresBettingPlayerPropsByGameErrorBody]`
+- **Returns (parsed)**: `list[BettingMarketWnbaApi]`
+- **Returns (raw)**: `ApiResult[list[BettingMarketWnbaApi], WnbaV3ScoresBettingPlayerPropsByGameErrorBody]`
 - **Error**: `WnbaV3ScoresBettingPlayerPropsByGameErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `BettingMarket` | `sports_data_io/models/betting_market.py` |
+| `BettingMarketWnbaApi` | `sports_data_io/models/betting_market_wnba_api.py` |
 | `WnbaV3ScoresBettingPlayerPropsByGameErrorBody` | `sports_data_io/errors/wnba_v3_scores_betting_player_props_by_game_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -295,15 +295,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def wnba_v3_scores_betting_player_props_by_game_sportsbook_group(game_id: str, sportsbookgroup: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `game_id`, `sportsbookgroup`
 - **Params**: `format_` — path `format` · `game_id` — path `gameId` · `sportsbookgroup` — path
-- **Returns (parsed)**: `list[BettingMarket]`
-- **Returns (raw)**: `ApiResult[list[BettingMarket], WnbaV3ScoresBettingPlayerPropsByGameSportsbookGroupErrorBody]`
+- **Returns (parsed)**: `list[BettingMarketWnbaApi]`
+- **Returns (raw)**: `ApiResult[list[BettingMarketWnbaApi], WnbaV3ScoresBettingPlayerPropsByGameSportsbookGroupErrorBody]`
 - **Error**: `WnbaV3ScoresBettingPlayerPropsByGameSportsbookGroupErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `BettingMarket` | `sports_data_io/models/betting_market.py` |
+| `BettingMarketWnbaApi` | `sports_data_io/models/betting_market_wnba_api.py` |
 | `WnbaV3ScoresBettingPlayerPropsByGameSportsbookGroupErrorBody` | `sports_data_io/errors/wnba_v3_scores_betting_player_props_by_game_sportsbook_group_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -314,15 +314,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def wnba_v3_scores_box_score_final(gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `gameid`
 - **Params**: `format_` — path `format` · `gameid` — path
-- **Returns (parsed)**: `BoxScore5`
-- **Returns (raw)**: `ApiResult[BoxScore5, WnbaV3ScoresBoxScoreFinalErrorBody]`
+- **Returns (parsed)**: `BoxScoreWnbaApi`
+- **Returns (raw)**: `ApiResult[BoxScoreWnbaApi, WnbaV3ScoresBoxScoreFinalErrorBody]`
 - **Error**: `WnbaV3ScoresBoxScoreFinalErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `BoxScore5` | `sports_data_io/models/box_score5.py` |
+| `BoxScoreWnbaApi` | `sports_data_io/models/box_score_wnba_api.py` |
 | `WnbaV3ScoresBoxScoreFinalErrorBody` | `sports_data_io/errors/wnba_v3_scores_box_score_final_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -333,15 +333,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def wnba_v3_scores_box_score_live_final(gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `gameid`
 - **Params**: `format_` — path `format` · `gameid` — path
-- **Returns (parsed)**: `BoxScore5`
-- **Returns (raw)**: `ApiResult[BoxScore5, WnbaV3ScoresBoxScoreLiveFinalErrorBody]`
+- **Returns (parsed)**: `BoxScoreWnbaApi`
+- **Returns (raw)**: `ApiResult[BoxScoreWnbaApi, WnbaV3ScoresBoxScoreLiveFinalErrorBody]`
 - **Error**: `WnbaV3ScoresBoxScoreLiveFinalErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `BoxScore5` | `sports_data_io/models/box_score5.py` |
+| `BoxScoreWnbaApi` | `sports_data_io/models/box_score_wnba_api.py` |
 | `WnbaV3ScoresBoxScoreLiveFinalErrorBody` | `sports_data_io/errors/wnba_v3_scores_box_score_live_final_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -352,15 +352,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def wnba_v3_scores_box_scores_by_date_final(date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `date`
 - **Params**: `format_` — path `format` · `date` — path
-- **Returns (parsed)**: `list[BoxScore5]`
-- **Returns (raw)**: `ApiResult[list[BoxScore5], WnbaV3ScoresBoxScoresByDateFinalErrorBody]`
+- **Returns (parsed)**: `list[BoxScoreWnbaApi]`
+- **Returns (raw)**: `ApiResult[list[BoxScoreWnbaApi], WnbaV3ScoresBoxScoresByDateFinalErrorBody]`
 - **Error**: `WnbaV3ScoresBoxScoresByDateFinalErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `BoxScore5` | `sports_data_io/models/box_score5.py` |
+| `BoxScoreWnbaApi` | `sports_data_io/models/box_score_wnba_api.py` |
 | `WnbaV3ScoresBoxScoresByDateFinalErrorBody` | `sports_data_io/errors/wnba_v3_scores_box_scores_by_date_final_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -371,15 +371,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def wnba_v3_scores_box_scores_by_date_live_final(date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `date`
 - **Params**: `format_` — path `format` · `date` — path
-- **Returns (parsed)**: `list[BoxScore5]`
-- **Returns (raw)**: `ApiResult[list[BoxScore5], WnbaV3ScoresBoxScoresByDateLiveFinalErrorBody]`
+- **Returns (parsed)**: `list[BoxScoreWnbaApi]`
+- **Returns (raw)**: `ApiResult[list[BoxScoreWnbaApi], WnbaV3ScoresBoxScoresByDateLiveFinalErrorBody]`
 - **Error**: `WnbaV3ScoresBoxScoresByDateLiveFinalErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `BoxScore5` | `sports_data_io/models/box_score5.py` |
+| `BoxScoreWnbaApi` | `sports_data_io/models/box_score_wnba_api.py` |
 | `WnbaV3ScoresBoxScoresByDateLiveFinalErrorBody` | `sports_data_io/errors/wnba_v3_scores_box_scores_by_date_live_final_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -390,15 +390,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def wnba_v3_scores_games_by_date_final(date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `date`
 - **Params**: `format_` — path `format` · `date` — path
-- **Returns (parsed)**: `list[Game10]`
-- **Returns (raw)**: `ApiResult[list[Game10], WnbaV3ScoresGamesByDateFinalErrorBody]`
+- **Returns (parsed)**: `list[GameWnbaApi]`
+- **Returns (raw)**: `ApiResult[list[GameWnbaApi], WnbaV3ScoresGamesByDateFinalErrorBody]`
 - **Error**: `WnbaV3ScoresGamesByDateFinalErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `Game10` | `sports_data_io/models/game10.py` |
+| `GameWnbaApi` | `sports_data_io/models/game_wnba_api.py` |
 | `WnbaV3ScoresGamesByDateFinalErrorBody` | `sports_data_io/errors/wnba_v3_scores_games_by_date_final_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -409,15 +409,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def wnba_v3_scores_games_by_date_live_final(date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `date`
 - **Params**: `format_` — path `format` · `date` — path
-- **Returns (parsed)**: `list[Game10]`
-- **Returns (raw)**: `ApiResult[list[Game10], WnbaV3ScoresGamesByDateLiveFinalErrorBody]`
+- **Returns (parsed)**: `list[GameWnbaApi]`
+- **Returns (raw)**: `ApiResult[list[GameWnbaApi], WnbaV3ScoresGamesByDateLiveFinalErrorBody]`
 - **Error**: `WnbaV3ScoresGamesByDateLiveFinalErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `Game10` | `sports_data_io/models/game10.py` |
+| `GameWnbaApi` | `sports_data_io/models/game_wnba_api.py` |
 | `WnbaV3ScoresGamesByDateLiveFinalErrorBody` | `sports_data_io/errors/wnba_v3_scores_games_by_date_live_final_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -428,15 +428,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def wnba_v3_scores_games_basic_by_date_final(date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `date`
 - **Params**: `format_` — path `format` · `date` — path
-- **Returns (parsed)**: `list[ScoreBasic6]`
-- **Returns (raw)**: `ApiResult[list[ScoreBasic6], WnbaV3ScoresGamesBasicByDateFinalErrorBody]`
+- **Returns (parsed)**: `list[ScoreBasicWnbaApi]`
+- **Returns (raw)**: `ApiResult[list[ScoreBasicWnbaApi], WnbaV3ScoresGamesBasicByDateFinalErrorBody]`
 - **Error**: `WnbaV3ScoresGamesBasicByDateFinalErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `ScoreBasic6` | `sports_data_io/models/score_basic6.py` |
+| `ScoreBasicWnbaApi` | `sports_data_io/models/score_basic_wnba_api.py` |
 | `WnbaV3ScoresGamesBasicByDateFinalErrorBody` | `sports_data_io/errors/wnba_v3_scores_games_basic_by_date_final_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -447,15 +447,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def wnba_v3_scores_games_basic_by_date_live_final(date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `date`
 - **Params**: `format_` — path `format` · `date` — path
-- **Returns (parsed)**: `list[ScoreBasic6]`
-- **Returns (raw)**: `ApiResult[list[ScoreBasic6], WnbaV3ScoresGamesBasicByDateLiveFinalErrorBody]`
+- **Returns (parsed)**: `list[ScoreBasicWnbaApi]`
+- **Returns (raw)**: `ApiResult[list[ScoreBasicWnbaApi], WnbaV3ScoresGamesBasicByDateLiveFinalErrorBody]`
 - **Error**: `WnbaV3ScoresGamesBasicByDateLiveFinalErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `ScoreBasic6` | `sports_data_io/models/score_basic6.py` |
+| `ScoreBasicWnbaApi` | `sports_data_io/models/score_basic_wnba_api.py` |
 | `WnbaV3ScoresGamesBasicByDateLiveFinalErrorBody` | `sports_data_io/errors/wnba_v3_scores_games_basic_by_date_live_final_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -465,15 +465,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Auth**: `api_key_header` OR `api_key_query`
 - **Signature**: `def wnba_v3_scores_player_details_by_active(*, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `format_` — path `format`
-- **Returns (parsed)**: `list[Player6]`
-- **Returns (raw)**: `ApiResult[list[Player6], WnbaV3ScoresPlayerDetailsByActiveErrorBody]`
+- **Returns (parsed)**: `list[PlayerWnbaApi]`
+- **Returns (raw)**: `ApiResult[list[PlayerWnbaApi], WnbaV3ScoresPlayerDetailsByActiveErrorBody]`
 - **Error**: `WnbaV3ScoresPlayerDetailsByActiveErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `Player6` | `sports_data_io/models/player6.py` |
+| `PlayerWnbaApi` | `sports_data_io/models/player_wnba_api.py` |
 | `WnbaV3ScoresPlayerDetailsByActiveErrorBody` | `sports_data_io/errors/wnba_v3_scores_player_details_by_active_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -484,15 +484,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def wnba_v3_scores_player_details_by_team(team: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `team`
 - **Params**: `format_` — path `format` · `team` — path
-- **Returns (parsed)**: `list[Player6]`
-- **Returns (raw)**: `ApiResult[list[Player6], WnbaV3ScoresPlayerDetailsByTeamErrorBody]`
+- **Returns (parsed)**: `list[PlayerWnbaApi]`
+- **Returns (raw)**: `ApiResult[list[PlayerWnbaApi], WnbaV3ScoresPlayerDetailsByTeamErrorBody]`
 - **Error**: `WnbaV3ScoresPlayerDetailsByTeamErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `Player6` | `sports_data_io/models/player6.py` |
+| `PlayerWnbaApi` | `sports_data_io/models/player_wnba_api.py` |
 | `WnbaV3ScoresPlayerDetailsByTeamErrorBody` | `sports_data_io/errors/wnba_v3_scores_player_details_by_team_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -503,15 +503,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def wnba_v3_scores_player_season_stats(season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `season`
 - **Params**: `format_` — path `format` · `season` — path
-- **Returns (parsed)**: `list[PlayerSeason7]`
-- **Returns (raw)**: `ApiResult[list[PlayerSeason7], WnbaV3ScoresPlayerSeasonStatsErrorBody]`
+- **Returns (parsed)**: `list[PlayerSeasonWnbaApi]`
+- **Returns (raw)**: `ApiResult[list[PlayerSeasonWnbaApi], WnbaV3ScoresPlayerSeasonStatsErrorBody]`
 - **Error**: `WnbaV3ScoresPlayerSeasonStatsErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `PlayerSeason7` | `sports_data_io/models/player_season7.py` |
+| `PlayerSeasonWnbaApi` | `sports_data_io/models/player_season_wnba_api.py` |
 | `WnbaV3ScoresPlayerSeasonStatsErrorBody` | `sports_data_io/errors/wnba_v3_scores_player_season_stats_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -522,15 +522,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def wnba_v3_scores_player_season_stats_by_team(season: str, team: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `season`, `team`
 - **Params**: `format_` — path `format` · `season` — path · `team` — path
-- **Returns (parsed)**: `list[PlayerSeason7]`
-- **Returns (raw)**: `ApiResult[list[PlayerSeason7], WnbaV3ScoresPlayerSeasonStatsByTeamErrorBody]`
+- **Returns (parsed)**: `list[PlayerSeasonWnbaApi]`
+- **Returns (raw)**: `ApiResult[list[PlayerSeasonWnbaApi], WnbaV3ScoresPlayerSeasonStatsByTeamErrorBody]`
 - **Error**: `WnbaV3ScoresPlayerSeasonStatsByTeamErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `PlayerSeason7` | `sports_data_io/models/player_season7.py` |
+| `PlayerSeasonWnbaApi` | `sports_data_io/models/player_season_wnba_api.py` |
 | `WnbaV3ScoresPlayerSeasonStatsByTeamErrorBody` | `sports_data_io/errors/wnba_v3_scores_player_season_stats_by_team_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -541,15 +541,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def wnba_v3_scores_pre_game_odds_by_date(date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `date`
 - **Params**: `format_` — path `format` · `date` — path
-- **Returns (parsed)**: `list[GameInfo6]`
-- **Returns (raw)**: `ApiResult[list[GameInfo6], WnbaV3ScoresPreGameOddsByDateErrorBody]`
+- **Returns (parsed)**: `list[GameInfoWnbaApi]`
+- **Returns (raw)**: `ApiResult[list[GameInfoWnbaApi], WnbaV3ScoresPreGameOddsByDateErrorBody]`
 - **Error**: `WnbaV3ScoresPreGameOddsByDateErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `GameInfo6` | `sports_data_io/models/game_info6.py` |
+| `GameInfoWnbaApi` | `sports_data_io/models/game_info_wnba_api.py` |
 | `WnbaV3ScoresPreGameOddsByDateErrorBody` | `sports_data_io/errors/wnba_v3_scores_pre_game_odds_by_date_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -560,15 +560,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def wnba_v3_scores_pre_game_odds_line_movement(gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `gameid`
 - **Params**: `format_` — path `format` · `gameid` — path
-- **Returns (parsed)**: `list[GameInfo6]`
-- **Returns (raw)**: `ApiResult[list[GameInfo6], WnbaV3ScoresPreGameOddsLineMovementErrorBody]`
+- **Returns (parsed)**: `list[GameInfoWnbaApi]`
+- **Returns (raw)**: `ApiResult[list[GameInfoWnbaApi], WnbaV3ScoresPreGameOddsLineMovementErrorBody]`
 - **Error**: `WnbaV3ScoresPreGameOddsLineMovementErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `GameInfo6` | `sports_data_io/models/game_info6.py` |
+| `GameInfoWnbaApi` | `sports_data_io/models/game_info_wnba_api.py` |
 | `WnbaV3ScoresPreGameOddsLineMovementErrorBody` | `sports_data_io/errors/wnba_v3_scores_pre_game_odds_line_movement_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -579,15 +579,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def wnba_v3_scores_schedules(season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `season`
 - **Params**: `format_` — path `format` · `season` — path `Season`
-- **Returns (parsed)**: `list[Game10]`
-- **Returns (raw)**: `ApiResult[list[Game10], WnbaV3ScoresSchedulesErrorBody]`
+- **Returns (parsed)**: `list[GameWnbaApi]`
+- **Returns (raw)**: `ApiResult[list[GameWnbaApi], WnbaV3ScoresSchedulesErrorBody]`
 - **Error**: `WnbaV3ScoresSchedulesErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `Game10` | `sports_data_io/models/game10.py` |
+| `GameWnbaApi` | `sports_data_io/models/game_wnba_api.py` |
 | `WnbaV3ScoresSchedulesErrorBody` | `sports_data_io/errors/wnba_v3_scores_schedules_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -616,15 +616,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Auth**: `api_key_header` OR `api_key_query`
 - **Signature**: `def wnba_v3_scores_season_current(*, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `format_` — path `format`
-- **Returns (parsed)**: `Season4`
-- **Returns (raw)**: `ApiResult[Season4, WnbaV3ScoresSeasonCurrentErrorBody]`
+- **Returns (parsed)**: `SeasonWnbaApi`
+- **Returns (raw)**: `ApiResult[SeasonWnbaApi, WnbaV3ScoresSeasonCurrentErrorBody]`
 - **Error**: `WnbaV3ScoresSeasonCurrentErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `Season4` | `sports_data_io/models/season4.py` |
+| `SeasonWnbaApi` | `sports_data_io/models/season_wnba_api.py` |
 | `WnbaV3ScoresSeasonCurrentErrorBody` | `sports_data_io/errors/wnba_v3_scores_season_current_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -634,15 +634,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Auth**: `api_key_header` OR `api_key_query`
 - **Signature**: `def wnba_v3_scores_sportsbooks_by_active(*, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `format_` — path `format`
-- **Returns (parsed)**: `list[Sportsbook]`
-- **Returns (raw)**: `ApiResult[list[Sportsbook], WnbaV3ScoresSportsbooksByActiveErrorBody]`
+- **Returns (parsed)**: `list[SportsbookWnbaApi]`
+- **Returns (raw)**: `ApiResult[list[SportsbookWnbaApi], WnbaV3ScoresSportsbooksByActiveErrorBody]`
 - **Error**: `WnbaV3ScoresSportsbooksByActiveErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `Sportsbook` | `sports_data_io/models/sportsbook.py` |
+| `SportsbookWnbaApi` | `sports_data_io/models/sportsbook_wnba_api.py` |
 | `WnbaV3ScoresSportsbooksByActiveErrorBody` | `sports_data_io/errors/wnba_v3_scores_sportsbooks_by_active_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -652,15 +652,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Auth**: `api_key_header` OR `api_key_query`
 - **Signature**: `def wnba_v3_scores_stadiums(*, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `format_` — path `format`
-- **Returns (parsed)**: `list[Stadium6]`
-- **Returns (raw)**: `ApiResult[list[Stadium6], WnbaV3ScoresStadiumsErrorBody]`
+- **Returns (parsed)**: `list[StadiumWnbaApi]`
+- **Returns (raw)**: `ApiResult[list[StadiumWnbaApi], WnbaV3ScoresStadiumsErrorBody]`
 - **Error**: `WnbaV3ScoresStadiumsErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `Stadium6` | `sports_data_io/models/stadium6.py` |
+| `StadiumWnbaApi` | `sports_data_io/models/stadium_wnba_api.py` |
 | `WnbaV3ScoresStadiumsErrorBody` | `sports_data_io/errors/wnba_v3_scores_stadiums_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -689,15 +689,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def wnba_v3_scores_team_game_stats_by_date_final(date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `date`
 - **Params**: `format_` — path `format` · `date` — path
-- **Returns (parsed)**: `list[TeamGame6]`
-- **Returns (raw)**: `ApiResult[list[TeamGame6], WnbaV3ScoresTeamGameStatsByDateFinalErrorBody]`
+- **Returns (parsed)**: `list[TeamGameWnbaApi]`
+- **Returns (raw)**: `ApiResult[list[TeamGameWnbaApi], WnbaV3ScoresTeamGameStatsByDateFinalErrorBody]`
 - **Error**: `WnbaV3ScoresTeamGameStatsByDateFinalErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `TeamGame6` | `sports_data_io/models/team_game6.py` |
+| `TeamGameWnbaApi` | `sports_data_io/models/team_game_wnba_api.py` |
 | `WnbaV3ScoresTeamGameStatsByDateFinalErrorBody` | `sports_data_io/errors/wnba_v3_scores_team_game_stats_by_date_final_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -708,15 +708,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def wnba_v3_scores_team_game_stats_by_date_live_final(date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `date`
 - **Params**: `format_` — path `format` · `date` — path
-- **Returns (parsed)**: `list[TeamGame6]`
-- **Returns (raw)**: `ApiResult[list[TeamGame6], WnbaV3ScoresTeamGameStatsByDateLiveFinalErrorBody]`
+- **Returns (parsed)**: `list[TeamGameWnbaApi]`
+- **Returns (raw)**: `ApiResult[list[TeamGameWnbaApi], WnbaV3ScoresTeamGameStatsByDateLiveFinalErrorBody]`
 - **Error**: `WnbaV3ScoresTeamGameStatsByDateLiveFinalErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `TeamGame6` | `sports_data_io/models/team_game6.py` |
+| `TeamGameWnbaApi` | `sports_data_io/models/team_game_wnba_api.py` |
 | `WnbaV3ScoresTeamGameStatsByDateLiveFinalErrorBody` | `sports_data_io/errors/wnba_v3_scores_team_game_stats_by_date_live_final_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -726,15 +726,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Auth**: `api_key_header` OR `api_key_query`
 - **Signature**: `def wnba_v3_scores_team_profiles_all(*, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
 - **Params**: `format_` — path `format`
-- **Returns (parsed)**: `list[Team6]`
-- **Returns (raw)**: `ApiResult[list[Team6], WnbaV3ScoresTeamProfilesAllErrorBody]`
+- **Returns (parsed)**: `list[TeamWnbaApi]`
+- **Returns (raw)**: `ApiResult[list[TeamWnbaApi], WnbaV3ScoresTeamProfilesAllErrorBody]`
 - **Error**: `WnbaV3ScoresTeamProfilesAllErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `Team6` | `sports_data_io/models/team6.py` |
+| `TeamWnbaApi` | `sports_data_io/models/team_wnba_api.py` |
 | `WnbaV3ScoresTeamProfilesAllErrorBody` | `sports_data_io/errors/wnba_v3_scores_team_profiles_all_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 
@@ -745,15 +745,15 @@ Each `###` block is one operation and assumes `sdk-map.md` is loaded: blocks omi
 - **Signature**: `def wnba_v3_scores_team_season_stats(season: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None)`
   - required, positional: `season`
 - **Params**: `format_` — path `format` · `season` — path
-- **Returns (parsed)**: `list[TeamSeason6]`
-- **Returns (raw)**: `ApiResult[list[TeamSeason6], WnbaV3ScoresTeamSeasonStatsErrorBody]`
+- **Returns (parsed)**: `list[TeamSeasonWnbaApi]`
+- **Returns (raw)**: `ApiResult[list[TeamSeasonWnbaApi], WnbaV3ScoresTeamSeasonStatsErrorBody]`
 - **Error**: `WnbaV3ScoresTeamSeasonStatsErrorBody` — **Case A (typed)**
 - **Error arms**: `Unauthorized` [401] · `RawError` [anything unmapped]
 
 | Type | Source |
 | --- | --- |
 | `FormatOrStr` | `sports_data_io/models/enums/format.py` |
-| `TeamSeason6` | `sports_data_io/models/team_season6.py` |
+| `TeamSeasonWnbaApi` | `sports_data_io/models/team_season_wnba_api.py` |
 | `WnbaV3ScoresTeamSeasonStatsErrorBody` | `sports_data_io/errors/wnba_v3_scores_team_season_stats_error.py` |
 | `Unauthorized` | `sports_data_io/models/unauthorized.py` |
 

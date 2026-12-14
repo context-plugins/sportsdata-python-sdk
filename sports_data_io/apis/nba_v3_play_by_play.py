@@ -6,6 +6,7 @@ from ..core import (
     ApiResult,
     AsyncAnySchemes,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -27,7 +28,7 @@ from ..errors.nba_v3_pbp_play_by_play_live_final_error import (
     nba_v3_pbp_play_by_play_live_final_error_mapper,
 )
 from ..models.enums.format import Format, FormatOrStr
-from ..models.play_by_play1 import PlayByPlay1
+from ..models.play_by_play_nba_api import PlayByPlayNbaApi
 from ..server.server import Server
 
 
@@ -37,7 +38,7 @@ class NbaV3PlayByPlay:
 
     def nba_v3_pbp_play_by_play_final(
         self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> PlayByPlay1:
+    ) -> PlayByPlayNbaApi:
         """Each invididual play, its type and outcome, complete with player and team stats down to the play level,
         delivered final (after the game ends), called by game.
 
@@ -61,7 +62,7 @@ class NbaV3PlayByPlay:
 
     def nba_v3_pbp_play_by_play_live_final(
         self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> PlayByPlay1:
+    ) -> PlayByPlayNbaApi:
         """Each invididual play, its type and outcome, complete with player and team stats down to the play level,
         delivered live in real-time, called by game.
 
@@ -90,7 +91,7 @@ class NbaV3PlayByPlay:
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> list[PlayByPlay1]:
+    ) -> list[PlayByPlayNbaApi]:
         """This method returns all play-by-plays for a given season and week, but only returns plays that have changed
         in the last X minutes as specified in your API call. By definition this is a live endpoint, not final.
 
@@ -123,8 +124,12 @@ class AsyncNbaV3PlayByPlay:
         self._with_raw_response = AsyncNbaV3PlayByPlayWithRawResponse(client, server, auth)
 
     async def nba_v3_pbp_play_by_play_final(
-        self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> PlayByPlay1:
+        self,
+        gameid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> PlayByPlayNbaApi:
         """Each invididual play, its type and outcome, complete with player and team stats down to the play level,
         delivered final (after the game ends), called by game.
 
@@ -147,8 +152,12 @@ class AsyncNbaV3PlayByPlay:
         )
 
     async def nba_v3_pbp_play_by_play_live_final(
-        self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> PlayByPlay1:
+        self,
+        gameid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> PlayByPlayNbaApi:
         """Each invididual play, its type and outcome, complete with player and team stats down to the play level,
         delivered live in real-time, called by game.
 
@@ -176,8 +185,8 @@ class AsyncNbaV3PlayByPlay:
         minutes: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> list[PlayByPlay1]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> list[PlayByPlayNbaApi]:
         """This method returns all play-by-plays for a given season and week, but only returns plays that have changed
         in the last X minutes as specified in your API call. By definition this is a live endpoint, not final.
 
@@ -208,7 +217,7 @@ class AsyncNbaV3PlayByPlay:
 class NbaV3PlayByPlayWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def nba_v3_pbp_play_by_play_final(
         self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[PlayByPlay1, NbaV3PbpPlayByPlayFinalErrorBody]:
+    ) -> ApiResult[PlayByPlayNbaApi, NbaV3PbpPlayByPlayFinalErrorBody]:
         """Each invididual play, its type and outcome, complete with player and team stats down to the play level,
         delivered final (after the game ends), called by game.
 
@@ -226,14 +235,14 @@ class NbaV3PlayByPlayWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             url_template=self._server.default("/v3/nba/pbp/{format}/PlayByPlayFinal/{gameid}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("gameid", gameid)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[PlayByPlay1],
+            decoder=json_decoder[PlayByPlayNbaApi],
             error_mapper=nba_v3_pbp_play_by_play_final_error_mapper,
             request_options=request_options,
         )
 
     def nba_v3_pbp_play_by_play_live_final(
         self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[PlayByPlay1, NbaV3PbpPlayByPlayLiveFinalErrorBody]:
+    ) -> ApiResult[PlayByPlayNbaApi, NbaV3PbpPlayByPlayLiveFinalErrorBody]:
         """Each invididual play, its type and outcome, complete with player and team stats down to the play level,
         delivered live in real-time, called by game.
 
@@ -251,7 +260,7 @@ class NbaV3PlayByPlayWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             url_template=self._server.default("/v3/nba/pbp/{format}/PlayByPlay/{gameid}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("gameid", gameid)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[PlayByPlay1],
+            decoder=json_decoder[PlayByPlayNbaApi],
             error_mapper=nba_v3_pbp_play_by_play_live_final_error_mapper,
             request_options=request_options,
         )
@@ -263,7 +272,7 @@ class NbaV3PlayByPlayWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
         *,
         format_: FormatOrStr = Format.JSON,
         request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[PlayByPlay1], NbaV3PbpPlayByPlayDeltaErrorBody]:
+    ) -> ApiResult[list[PlayByPlayNbaApi], NbaV3PbpPlayByPlayDeltaErrorBody]:
         """This method returns all play-by-plays for a given season and week, but only returns plays that have changed
         in the last X minutes as specified in your API call. By definition this is a live endpoint, not final.
 
@@ -281,10 +290,12 @@ class NbaV3PlayByPlayWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
             http_method="GET",
             url_template=self._server.default("/v3/nba/pbp/{format}/PlayByPlayDelta/{date}/{minutes}"),
             path_params=[
-                param[FormatOrStr]("format", format_), param[str]("date", date), param[str]("minutes", minutes)
+                param[FormatOrStr]("format", format_),
+                param[str]("date", date),
+                param[str]("minutes", minutes),
             ],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[PlayByPlay1]],
+            decoder=json_decoder[list[PlayByPlayNbaApi]],
             error_mapper=nba_v3_pbp_play_by_play_delta_error_mapper,
             request_options=request_options,
         )
@@ -292,8 +303,12 @@ class NbaV3PlayByPlayWithRawResponse(SecuredRawResponse[RawClient, Server, AuthS
 
 class AsyncNbaV3PlayByPlayWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def nba_v3_pbp_play_by_play_final(
-        self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[PlayByPlay1, NbaV3PbpPlayByPlayFinalErrorBody]:
+        self,
+        gameid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[PlayByPlayNbaApi, NbaV3PbpPlayByPlayFinalErrorBody]:
         """Each invididual play, its type and outcome, complete with player and team stats down to the play level,
         delivered final (after the game ends), called by game.
 
@@ -311,14 +326,18 @@ class AsyncNbaV3PlayByPlayWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             url_template=self._server.default("/v3/nba/pbp/{format}/PlayByPlayFinal/{gameid}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("gameid", gameid)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[PlayByPlay1],
+            decoder=async_json_decoder[PlayByPlayNbaApi],
             error_mapper=nba_v3_pbp_play_by_play_final_error_mapper,
             request_options=request_options,
         )
 
     async def nba_v3_pbp_play_by_play_live_final(
-        self, gameid: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[PlayByPlay1, NbaV3PbpPlayByPlayLiveFinalErrorBody]:
+        self,
+        gameid: str,
+        *,
+        format_: FormatOrStr = Format.JSON,
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[PlayByPlayNbaApi, NbaV3PbpPlayByPlayLiveFinalErrorBody]:
         """Each invididual play, its type and outcome, complete with player and team stats down to the play level,
         delivered live in real-time, called by game.
 
@@ -336,7 +355,7 @@ class AsyncNbaV3PlayByPlayWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             url_template=self._server.default("/v3/nba/pbp/{format}/PlayByPlay/{gameid}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("gameid", gameid)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[PlayByPlay1],
+            decoder=async_json_decoder[PlayByPlayNbaApi],
             error_mapper=nba_v3_pbp_play_by_play_live_final_error_mapper,
             request_options=request_options,
         )
@@ -347,8 +366,8 @@ class AsyncNbaV3PlayByPlayWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
         minutes: str,
         *,
         format_: FormatOrStr = Format.JSON,
-        request_options: RequestOptionsOrDict | None = None,
-    ) -> ApiResult[list[PlayByPlay1], NbaV3PbpPlayByPlayDeltaErrorBody]:
+        request_options: AsyncRequestOptionsOrDict | None = None,
+    ) -> ApiResult[list[PlayByPlayNbaApi], NbaV3PbpPlayByPlayDeltaErrorBody]:
         """This method returns all play-by-plays for a given season and week, but only returns plays that have changed
         in the last X minutes as specified in your API call. By definition this is a live endpoint, not final.
 
@@ -366,10 +385,12 @@ class AsyncNbaV3PlayByPlayWithRawResponse(SecuredRawResponse[AsyncRawClient, Ser
             http_method="GET",
             url_template=self._server.default("/v3/nba/pbp/{format}/PlayByPlayDelta/{date}/{minutes}"),
             path_params=[
-                param[FormatOrStr]("format", format_), param[str]("date", date), param[str]("minutes", minutes)
+                param[FormatOrStr]("format", format_),
+                param[str]("date", date),
+                param[str]("minutes", minutes),
             ],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[PlayByPlay1]],
+            decoder=async_json_decoder[list[PlayByPlayNbaApi]],
             error_mapper=nba_v3_pbp_play_by_play_delta_error_mapper,
             request_options=request_options,
         )

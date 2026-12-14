@@ -6,6 +6,7 @@ from ..core import (
     ApiResult,
     AsyncAnySchemes,
     AsyncRawClient,
+    AsyncRequestOptionsOrDict,
     RawClient,
     RequestOptionsOrDict,
     SecuredRawResponse,
@@ -23,7 +24,7 @@ from ..errors.nhl_v3_news_rotoballer_premium_news_error import (
     nhl_v3_news_rotoballer_premium_news_error_mapper,
 )
 from ..models.enums.format import Format, FormatOrStr
-from ..models.news1 import News1
+from ..models.news_nhl_api import NewsNhlApi
 from ..server.server import Server
 
 
@@ -33,7 +34,7 @@ class NhlV3RotoBallerPremiumNews:
 
     def nhl_v3_news_rotoballer_premium_news(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[News1]:
+    ) -> list[NewsNhlApi]:
         """RotoBaller's Premium News feed, with the latest updated stories in greater detail.
 
         Args:
@@ -54,7 +55,7 @@ class NhlV3RotoBallerPremiumNews:
 
     def nhl_v3_news_rotoballer_premium_news_by_date(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[News1]:
+    ) -> list[NewsNhlApi]:
         """RotoBaller's Premium News feed, with the latest updated stories in greater detail called by date.
 
         Args:
@@ -84,8 +85,8 @@ class AsyncNhlV3RotoBallerPremiumNews:
         self._with_raw_response = AsyncNhlV3RotoBallerPremiumNewsWithRawResponse(client, server, auth)
 
     async def nhl_v3_news_rotoballer_premium_news(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[News1]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[NewsNhlApi]:
         """RotoBaller's Premium News feed, with the latest updated stories in greater detail.
 
         Args:
@@ -105,8 +106,8 @@ class AsyncNhlV3RotoBallerPremiumNews:
         )
 
     async def nhl_v3_news_rotoballer_premium_news_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> list[News1]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> list[NewsNhlApi]:
         """RotoBaller's Premium News feed, with the latest updated stories in greater detail called by date.
 
         Args:
@@ -134,7 +135,7 @@ class AsyncNhlV3RotoBallerPremiumNews:
 class NhlV3RotoBallerPremiumNewsWithRawResponse(SecuredRawResponse[RawClient, Server, AuthSchemes]):
     def nhl_v3_news_rotoballer_premium_news(
         self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[News1], NhlV3NewsRotoballerPremiumNewsErrorBody]:
+    ) -> ApiResult[list[NewsNhlApi], NhlV3NewsRotoballerPremiumNewsErrorBody]:
         """RotoBaller's Premium News feed, with the latest updated stories in greater detail.
 
         Args:
@@ -149,14 +150,14 @@ class NhlV3RotoBallerPremiumNewsWithRawResponse(SecuredRawResponse[RawClient, Se
             url_template=self._server.default("/v3/nhl/news-rotoballer/{format}/RotoBallerPremiumNews"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[News1]],
+            decoder=json_decoder[list[NewsNhlApi]],
             error_mapper=nhl_v3_news_rotoballer_premium_news_error_mapper,
             request_options=request_options,
         )
 
     def nhl_v3_news_rotoballer_premium_news_by_date(
         self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[News1], NhlV3NewsRotoballerPremiumNewsByDateErrorBody]:
+    ) -> ApiResult[list[NewsNhlApi], NhlV3NewsRotoballerPremiumNewsByDateErrorBody]:
         """RotoBaller's Premium News feed, with the latest updated stories in greater detail called by date.
 
         Args:
@@ -172,7 +173,7 @@ class NhlV3RotoBallerPremiumNewsWithRawResponse(SecuredRawResponse[RawClient, Se
             url_template=self._server.default("/v3/nhl/news-rotoballer/{format}/RotoBallerPremiumNewsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=json_decoder[list[News1]],
+            decoder=json_decoder[list[NewsNhlApi]],
             error_mapper=nhl_v3_news_rotoballer_premium_news_by_date_error_mapper,
             request_options=request_options,
         )
@@ -180,8 +181,8 @@ class NhlV3RotoBallerPremiumNewsWithRawResponse(SecuredRawResponse[RawClient, Se
 
 class AsyncNhlV3RotoBallerPremiumNewsWithRawResponse(SecuredRawResponse[AsyncRawClient, Server, AsyncAuthSchemes]):
     async def nhl_v3_news_rotoballer_premium_news(
-        self, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[News1], NhlV3NewsRotoballerPremiumNewsErrorBody]:
+        self, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[NewsNhlApi], NhlV3NewsRotoballerPremiumNewsErrorBody]:
         """RotoBaller's Premium News feed, with the latest updated stories in greater detail.
 
         Args:
@@ -196,14 +197,14 @@ class AsyncNhlV3RotoBallerPremiumNewsWithRawResponse(SecuredRawResponse[AsyncRaw
             url_template=self._server.default("/v3/nhl/news-rotoballer/{format}/RotoBallerPremiumNews"),
             path_params=[param[FormatOrStr]("format", format_)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[News1]],
+            decoder=async_json_decoder[list[NewsNhlApi]],
             error_mapper=nhl_v3_news_rotoballer_premium_news_error_mapper,
             request_options=request_options,
         )
 
     async def nhl_v3_news_rotoballer_premium_news_by_date(
-        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: RequestOptionsOrDict | None = None
-    ) -> ApiResult[list[News1], NhlV3NewsRotoballerPremiumNewsByDateErrorBody]:
+        self, date: str, *, format_: FormatOrStr = Format.JSON, request_options: AsyncRequestOptionsOrDict | None = None
+    ) -> ApiResult[list[NewsNhlApi], NhlV3NewsRotoballerPremiumNewsByDateErrorBody]:
         """RotoBaller's Premium News feed, with the latest updated stories in greater detail called by date.
 
         Args:
@@ -219,7 +220,7 @@ class AsyncNhlV3RotoBallerPremiumNewsWithRawResponse(SecuredRawResponse[AsyncRaw
             url_template=self._server.default("/v3/nhl/news-rotoballer/{format}/RotoBallerPremiumNewsByDate/{date}"),
             path_params=[param[FormatOrStr]("format", format_), param[str]("date", date)],
             auth_scheme=AsyncAnySchemes(self._auth.api_key_header, self._auth.api_key_query),
-            decoder=async_json_decoder[list[News1]],
+            decoder=async_json_decoder[list[NewsNhlApi]],
             error_mapper=nhl_v3_news_rotoballer_premium_news_by_date_error_mapper,
             request_options=request_options,
         )

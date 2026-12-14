@@ -4,7 +4,7 @@ from pydantic import Field
 from typing_extensions import NotRequired, TypedDict
 
 from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
-from .career_stat2 import CareerStat2, CareerStat2Dict
+from .career_stat_fighter import CareerStatFighter, CareerStatFighterDict
 
 
 class Fighter(SdkBaseModel):
@@ -68,7 +68,7 @@ class Fighter(SdkBaseModel):
     title_draws: OptionalNullable[int] = Field(default=UNSET, alias="TitleDraws")
     """The fighter's title draws"""
 
-    career_stats: Optional[CareerStat2] = Field(default=UNSET, alias="CareerStats")
+    career_stats: Optional[CareerStatFighter] = Field(default=UNSET, alias="CareerStats")
     """The fighter's overall career stats"""
 
 
@@ -93,4 +93,4 @@ class FighterDict(TypedDict):
     title_wins: NotRequired[int | None]
     title_losses: NotRequired[int | None]
     title_draws: NotRequired[int | None]
-    career_stats: NotRequired[CareerStat2Dict]
+    career_stats: NotRequired[CareerStatFighterDict]

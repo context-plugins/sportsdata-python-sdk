@@ -7,12 +7,6 @@ from ..core import UNSET, Optional, OptionalNullable, SdkBaseModel
 
 
 class Sportsbook(SdkBaseModel):
-    """The sportsbook offering this outcome for betting, Name of sportsbook, The sportsbook offering this outcome for
-    betting, The sportsbook offering this outcome for betting, The name of the sportsbook that is offering this outcome
-    for betting, The sportsbook offering this outcome for betting, The sportsbook offering this outcome for betting, The
-    sportsbook offering this outcome for betting, The sportsbook offering this outcome for betting, The sportsbook
-    offering this outcome for betting"""
-
     sportsbook_id: Optional[int] = Field(default=UNSET, alias="SportsbookID")
     """Unique ID of the sportsbook"""
 
